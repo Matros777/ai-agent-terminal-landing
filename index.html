@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Hosted AI Agent in Docker: 35 Tools, MCP, Telegram</title>
+  <meta name="description" content="Open-source self-hosted AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram, cron. Runs on Ollama and local models. Install in 4 commands.">
+  <meta name="keywords" content="local ai agent, self-hosted ai agent, open source ai agent, ai agent docker, ai agent ollama, mcp agent, playwright ai agent, ai agent telegram bot, cron ai agent, ai agent terminal">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Canonical / social: replace ai-agent-terminal.pages.dev with your domain before/after deploy -->
+  <link rel="canonical" href="https://ai-agent-terminal.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://ai-agent-terminal.pages.dev/">
+  <link rel="alternate" hreflang="ru" href="https://ai-agent-terminal.pages.dev/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://ai-agent-terminal.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://ai-agent-terminal.pages.dev/">
+  <meta property="og:title" content="Self-Hosted AI Agent in Docker: 35 Tools, MCP, Telegram">
+  <meta property="og:description" content="Open-source self-hosted AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram, cron. Runs on Ollama and local models. Install in 4 commands.">
+  <meta property="og:image" content="https://ai-agent-terminal.pages.dev/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Terminal — a local AI agent in one Docker container">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Hosted AI Agent in Docker: 35 Tools, MCP, Telegram">
+  <meta name="twitter:description" content="Self-hosted AI agent: 35 built-in tools, MCP, Playwright, Telegram bot, cron and Ollama. Open source, install in 4 commands.">
+  <meta name="twitter:image" content="https://ai-agent-terminal.pages.dev/assets/og.png">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Why self-hosted</a>
+      <a href="#tools">Tools</a>
+      <a href="#models">Local models</a>
+      <a href="#install">Install</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">SELF-HOSTED AI AGENT · DOCKER · OPEN SOURCE</div>
+      <h1>Local AI Agent <span class="grad-text">in One Docker Container</span></h1>
+      <p class="lead">AI Agent Terminal is a ready-to-use self-hosted AI agent: 35 built-in tools, MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. It runs on Ollama and local models — keys, chats and data stay on your machine.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">Install in 4 commands</a>
+        <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href="https://x402-ai-agent.space/blog/ai-agent-terminal?lang=en" target="_blank" rel="noopener">Read the article <span class="arrow">↗</span></a>
+      </div>
+      <div class="hero-meta">
+        <span>AGPL-3.0</span><span>·</span><span>no telemetry</span><span>·</span><span>runs on modest hardware</span><span>·</span><span>PWA · EN / RU</span>
+      </div>
+
+      <figure class="hero-shot reveal">
+        <div class="shot">
+          <div class="shot-bar">
+            <span class="shot-dots"><i></i><i></i><i></i></span>
+            <span class="shot-url">localhost:8020 — AI Agent Terminal</span>
+            <span class="shot-pill">PWA · EN / RU</span>
+          </div>
+          <img src="/assets/chat-1.webp" alt="AI Agent Terminal interface: local AI agent chat with a task input" width="1600" height="834" fetchpriority="high">
+        </div>
+        <figcaption class="shot-caption">Dark terminal-style UI · installs as a PWA on desktop and mobile</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-wrap">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><div class="num cy">35</div><div class="lbl">built-in tools</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Docker container</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">commands to launch</div></div>
+        <div class="stat"><div class="num mg">0</div><div class="lbl">telemetry</div></div>
+        <div class="stat"><div class="num">AGPL-3.0</div><div class="lbl">open source</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">WHY SELF-HOSTED</div>
+        <h2>Your agent. Your data. Your tools.</h2>
+        <p class="lead">Cloud agents charge a subscription and keep your context on their servers. Frameworks start from an empty chat. AI Agent Terminal is a ready-made local AI agent that ships in a single container and runs on your hardware.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <div class="idx">01</div>
+          <h3>Data never leaves the container</h3>
+          <p>Chats, keys and files live in SQLite and Docker volumes next to you. No telemetry, no accounts, no external dashboards.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.7 5 3.3 5 1.4 5 3.4-2.2 3.3-5 3.3-5-1.2-5-3.2"/></svg></div>
+          <div class="idx">02</div>
+          <h3>Free and open source</h3>
+          <p>Licensed under AGPL-3.0. No agent subscription: you pay only for the model you choose — or nothing at all with Ollama.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></div>
+          <div class="idx">03</div>
+          <h3>35 tools out of the box</h3>
+          <p>Shell, files, web search, crypto, memory, git, media, MCP, skills and cron — already inside the image. Nothing to wire up.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <div class="idx">04</div>
+          <h3>MCP servers and Playwright</h3>
+          <p>Connect MCP over stdio or streamable HTTP. Headless Chromium opens pages, clicks, fills forms and sends screenshots straight into the chat.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 4-5 4 3 2-13z"/></svg></div>
+          <div class="idx">05</div>
+          <h3>Telegram bot and schedules</h3>
+          <p>The same agent answers in Telegram: text, photos for vision, voice messages. Cron tasks save each report into a dedicated chat and send it to the bot.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div class="idx">06</div>
+          <h3>Secure by default</h3>
+          <p>Files are limited to <code>workspace/</code>, shell runs as the <code>sandbox</code> user, full access is off. Dangerous switches are opt-in.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">TOOL ARSENAL</div>
+        <h2>35 built-in tools</h2>
+        <p class="lead">From shell and files to the browser, crypto and memory. Toggle tools on and off in settings — a shorter list in the prompt makes it easier for a weak local model to pick the right one.</p>
+      </div>
+      <div class="tools-grid">
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Shell &amp; files</h3><span class="tool-count">7</span></div>
+          <p class="desc">Commands as the sandbox user, file read/write, precise edits, workspace search.</p>
+          <div class="chips"><code>shell</code><code>read_file</code><code>write_file</code><code>edit_file</code><code>list_dir</code><code>search_text</code><code>glob</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Web &amp; search</h3><span class="tool-count">6</span></div>
+          <p class="desc">Page and API reading, Exa semantic search, news and crypto RSS, SEO keyword core.</p>
+          <div class="chips"><code>web_fetch</code><code>http_get</code><code>exa_search</code><code>news_search</code><code>crypto_news</code><code>semantic_core</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Crypto · BTC Observer</h3><span class="tool-count">5</span></div>
+          <p class="desc">BTC price, full indicator report, candles, ETF flows, forecast and levels.</p>
+          <div class="chips"><code>btc_price</code><code>btc_report</code><code>btc_klines</code><code>btc_etf</code><code>btc_forecast</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Media &amp; art</h3><span class="tool-count">2</span></div>
+          <p class="desc">Image generation via a provider API and Met Museum art search.</p>
+          <div class="chips"><code>generate_image</code><code>art_search</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Memory &amp; history</h3><span class="tool-count">4</span></div>
+          <p class="desc">User and project facts, full-text search across past chats (FTS5).</p>
+          <div class="chips"><code>remember</code><code>recall</code><code>forget</code><code>chat_history</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Git &amp; tunnel</h3><span class="tool-count">4</span></div>
+          <p class="desc">Git inside the workspace and a public SSH tunnel to a local port.</p>
+          <div class="chips"><code>git_status</code><code>git_diff</code><code>git_commit</code><code>ssh_tunnel</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>Utilities</h3><span class="tool-count">2</span></div>
+          <p class="desc">Current time and math — no extra dependencies.</p>
+          <div class="chips"><code>datetime</code><code>calculate</code></div>
+        </article>
+        <article class="tool-card reveal">
+          <div class="tool-top"><h3>MCP, skills, cron</h3><span class="tool-count">5</span></div>
+          <p class="desc">Approved MCP install/removal, skill listing and reading, scheduled task management.</p>
+          <div class="chips"><code>propose_mcp</code><code>remove_mcp</code><code>skills_list</code><code>skill_view</code><code>cronjob_manage</code></div>
+        </article>
+      </div>
+      <p class="tools-note">Need a custom tool? Connect an <a href="#mcp">MCP server</a> — the agent can even suggest installing one itself, with a confirmation card in chat.</p>
+    </div>
+  </section>
+
+  <!-- LOCAL MODELS -->
+  <section id="models" class="section-line">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <div class="kicker">LOCAL MODELS</div>
+          <h2>Runs on Ollama and weak local models</h2>
+          <p class="lead">The agent does not rely on native function calling: the model replies with a single JSON object and the agent parses the tool call. A simple ReAct loop, forgiving JSON repair, step limits and toggleable tools — everything a local AI agent needs to run even on modest hardware.</p>
+          <ul class="check-list">
+            <li><strong>Any OpenAI-compatible provider:</strong> Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1 — plus your own base URL.</li>
+            <li><strong>Models and context window</strong> are shown right in the picker — the server parses <code>context_length</code> from the provider.</li>
+            <li><strong>For a 4K–8K window:</strong> 0–2 context messages, 5–8 steps and a compact system prompt — fast and without truncation.</li>
+            <li><strong>Clear errors</strong> for 429/401 in the interface language and a fallback planner if the provider is unavailable.</li>
+          </ul>
+        </div>
+        <div class="panel-card reveal">
+          <div class="panel-title">Connecting Ollama <span>env</span></div>
+          <div class="code-block"><span class="cy">LLM_BASE_URL</span>=http://host.docker.internal:<span class="mg">11434</span>/v1
+<span class="cy">LLM_API_KEY</span>=ollama
+<span class="cy">LLM_MODEL</span>=qwen2.5:7b</div>
+          <p class="mini-caption">Linux: use the host IP or add <code>host.docker.internal:host-gateway</code> to <code>docker-compose.yml</code>. Pick a tool-calling model, e.g. <code>ollama pull qwen2.5:7b</code>.</p>
+          <div class="provider-chips">
+            <span>Ollama</span><span>LM Studio</span><span>vLLM</span><span>llama.cpp</span><span>DeepSeek</span><span>OpenRouter</span><span>Groq</span><span>ASI1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MCP + PLAYWRIGHT -->
+  <section id="mcp" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">MCP &amp; PLAYWRIGHT</div>
+        <h2>MCP servers and a Playwright browser</h2>
+        <p class="lead">Extend the agent without rewriting code: MCP servers add tools over stdio or streamable HTTP, while headless Chromium inside the container brings 25 browser tools.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><circle cx="3.5" cy="6" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="3.5" cy="18" r="1.3"/></svg></div>
+          <h3>MCP servers</h3>
+          <p>Transports <code>stdio</code> and <code>streamable HTTP</code>, quick presets: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Every MCP tool becomes its own tool you can toggle; keys are masked in the UI. The agent can suggest installing or removing an MCP server itself — with a confirmation card in chat.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M7 14h4"/></svg></div>
+          <h3>Playwright MCP is preinstalled</h3>
+          <p>Open a page, take a DOM snapshot, click, fill a form, run JS, read console and network, take a screenshot. Screenshots are saved to <code>workspace/uploads</code> and rendered right in the chat — no desktop browser needed.</p>
+        </article>
+      </div>
+      <div class="gallery">
+        <figure class="reveal">
+          <img src="/assets/chat-2.webp" alt="AI Agent Terminal: chat, workspace files panel with seo, skills, uploads and x402-site folders" width="1600" height="847" loading="lazy" decoding="async">
+          <figcaption><b>UI and files.</b> Chat, attachments, workspace files and skills in one window</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="/assets/chat-3.webp" alt="AI Agent Terminal in English: dark terminal-style local AI agent UI" width="1600" height="838" loading="lazy" decoding="async">
+          <figcaption><b>EN / RU.</b> English and Russian interface, statuses and hints in the user's language</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELEGRAM / CRON -->
+  <section id="telegram" class="section-line">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <div class="kicker mag">TELEGRAM &amp; CRON</div>
+          <h2>Telegram bot and scheduled tasks</h2>
+          <p class="lead">The same agent works in the web UI and in Telegram — with the same tools, memory and history.</p>
+          <div class="install-list" style="margin-top:26px">
+            <article class="step" style="grid-template-columns:1fr">
+              <div>
+                <h3>Telegram bot built in</h3>
+                <p>Enter your @BotFather token and chat ID — the bot sets its own name, description, commands and avatar. It understands text, photos (vision) and voice messages, and sends images and screenshots. Commands: <code>/new</code>, <code>/id</code>, <code>/help</code>.</p>
+              </div>
+            </article>
+            <article class="step" style="grid-template-columns:1fr">
+              <div>
+                <h3>Cron with reports</h3>
+                <p>Standard 5-field cron: every run is saved to a dedicated chat (“⏰ …”) and sent to Telegram. Manage tasks with UI buttons or the <code>cronjob_manage</code> tool.</p>
+              </div>
+            </article>
+            <article class="step" style="grid-template-columns:1fr">
+              <div>
+                <h3>Memory and skills</h3>
+                <p><code>remember</code> / <code>recall</code> / <code>forget</code> for facts and Markdown skills in <code>workspace/skills</code>: the agent loads the right instructions and saves reusable recipes itself.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="term-card reveal">
+          <div class="term-head"><i></i> Morning BTC report <span class="badge">0 9 * * *</span></div>
+          <div class="term-body">
+            <div><span class="cy">▸</span> btc_report <span class="dim">→ full report</span></div>
+            <div><span class="cy">▸</span> btc_etf <span class="dim">→ daily ETF flows</span></div>
+            <div><span class="cy">▸</span> write_file <span class="dim">→ workspace/report.md</span></div>
+            <div class="gr">✓ report saved to chat “⏰ Morning BTC report”</div>
+            <div class="gr">✓ sent to Telegram · 1,240 chars</div>
+            <div class="dim">Next run: tomorrow, 09:00</div>
+          </div>
+          <div class="term-foot">⏰ dedicated chat · Telegram · cronjob_manage</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">SECURITY</div>
+        <h2>Secure by default</h2>
+        <p class="lead">Dangerous settings are off and access is restricted: the agent does not need your whole server to be useful.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="idx">01</div>
+          <h3 style="margin-top:12px">Workspace only</h3>
+          <p><code>workspace/</code> is the only place file tools can touch: <code>/etc/passwd</code> and <code>../</code> return an error.</p>
+        </article>
+        <article class="card reveal">
+          <div class="idx">02</div>
+          <h3 style="margin-top:12px">Shell isolation</h3>
+          <p>Commands run as the <code>sandbox</code> user, which cannot read <code>.env</code>, the <code>data/</code> folder with keys and chats, or secret env vars.</p>
+        </article>
+        <article class="card reveal">
+          <div class="idx">03</div>
+          <h3 style="margin-top:12px">Full access is off</h3>
+          <p>Both protections can be lifted deliberately with a switch. Unneeded tools can be disabled in settings to keep the prompt small.</p>
+        </article>
+      </div>
+      <p class="mini-caption reveal" style="margin-top:20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em">data/ — chmod 700 · .env — chmod 600 · MCP keys masked in the UI · optional email OTP + PIN login</p>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">INSTALL</div>
+        <h2>Install in 4 commands</h2>
+        <p class="lead">All you need is Docker. Windows and Linux also get installer scripts: <code>install.ps1</code> and <code>install.sh</code>.</p>
+      </div>
+      <div class="install-list">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Clone the repository</h3>
+            <div class="cmd">
+              <code>git clone https://github.com/Matros777/ai-agent-terminal.git</code>
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Create the environment file</h3>
+            <div class="cmd">
+              <code>cd ai-agent-terminal &amp;&amp; cp .env.example .env</code>
+              <button class="copy-btn" type="button" data-copy="cd ai-agent-terminal && cp .env.example .env">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Start the container</h3>
+            <div class="cmd">
+              <code>docker compose up -d --build</code>
+              <button class="copy-btn" type="button" data-copy="docker compose up -d --build">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Open the UI and connect a model</h3>
+            <div class="cmd">
+              <code>http://localhost:8020</code>
+              <button class="copy-btn" type="button" data-copy="http://localhost:8020">Copy</button>
+            </div>
+            <p style="margin-top:12px">Settings → Providers → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter your own base URL and key → fetch models → press <strong style="color:#fff">Use</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="install-actions reveal">
+        <a class="btn btn-primary" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
+        <a class="btn btn-ghost" href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">OpenClaw skill <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">COMPARE</div>
+        <h2>How it differs from cloud agents and frameworks</h2>
+        <p class="lead">In short: where data lives, what works out of the box and how long it takes to get the first result.</p>
+      </div>
+      <p class="compare-hint">← scroll the table sideways →</p>
+      <div class="compare-wrap reveal">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Criteria</th>
+              <th>Cloud agents (SaaS)</th>
+              <th>Frameworks (n8n, LangChain)</th>
+              <th>AI Agent Terminal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Where data lives</td>
+              <td>On someone else's servers; account required</td>
+              <td>Wherever you deploy it, but flows and keys are on you</td>
+              <td><strong>Your machine.</strong> One Docker container, SQLite and three data volumes</td>
+            </tr>
+            <tr>
+              <td>Cost</td>
+              <td>Subscription and request limits</td>
+              <td>Free, but takes dev and maintenance time</td>
+              <td><strong>Free, AGPL-3.0.</strong> Pay only for the model — or $0 with Ollama</td>
+            </tr>
+            <tr>
+              <td>Built-in tools</td>
+              <td>Depends on the plan</td>
+              <td>You build them or hunt for integrations</td>
+              <td><strong>35 built-in</strong> — shell, files, web, memory, git, media, MCP</td>
+            </tr>
+            <tr>
+              <td>Browser and MCP</td>
+              <td>Rarely, and with limits</td>
+              <td>Manual setup</td>
+              <td><strong>Playwright MCP preinstalled</strong> + MCP stdio/HTTP and presets</td>
+            </tr>
+            <tr>
+              <td>Telegram and cron</td>
+              <td>Separate paid add-ons</td>
+              <td>Node/code work to wire up</td>
+              <td><strong>Telegram bot and cron reports</strong> already included</td>
+            </tr>
+            <tr>
+              <td>Local models</td>
+              <td>Rarely</td>
+              <td>Through code and wrappers</td>
+              <td><strong>Ollama, LM Studio, vLLM, llama.cpp</strong> and any OpenAI-compatible API</td>
+            </tr>
+            <tr>
+              <td>Time to first result</td>
+              <td>Sign up, pick a plan, configure</td>
+              <td>Hours or days for the first flow</td>
+              <td><strong>4 commands</strong> and open <code>http://localhost:8020</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">FAQ</div>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq reveal">
+          <summary>What is a local AI agent in plain terms?</summary>
+          <div class="faq-a">It is a program on your machine that performs tasks with a language model and tools: reads and writes files, runs commands, opens websites in a browser, searches the web and keeps memory. A local AI agent does not send your data to the cloud — the model and tools run next to you. AI Agent Terminal is exactly that: a self-hosted agent in a single Docker container.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>How is AI Agent Terminal different from cloud agents?</summary>
+          <div class="faq-a">Cloud services charge a subscription and keep your context on their side. AI Agent Terminal runs on your server or PC: keys, chats and files stay in Docker volumes, there is no telemetry, and the source code is open under AGPL-3.0.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>Can I run an AI agent locally on my PC for free?</summary>
+          <div class="faq-a">Yes. All you need is Docker. The project is free and open source; if you use Ollama with a local model, you pay nothing for API calls. Installation takes 4 commands.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>Which local models are supported?</summary>
+          <div class="faq-a">Any OpenAI-compatible endpoint: Ollama, LM Studio, vLLM, llama.cpp, plus cloud providers such as DeepSeek, OpenRouter, Groq and ASI1. For weak models there is a JSON ReAct loop, step limits and toggleable tools.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>What is an MCP server and why does an agent need one?</summary>
+          <div class="faq-a">An MCP server is a pluggable source of tools and data: a browser, files, memory, databases, services. AI Agent Terminal supports stdio and streamable HTTP, several presets (including Playwright MCP) and in-chat install confirmation. Playwright MCP with headless Chromium is preinstalled.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>Do I need an API key?</summary>
+          <div class="faq-a">No, if you use local models via Ollama or LM Studio. For cloud providers, a key for the chosen service is enough. Exa search and image generation are optional — the rest of the tools work without keys.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>Is it safe to give an agent access to files and shell?</summary>
+          <div class="faq-a">By default, file tools are restricted to the workspace folder, and commands run as the unprivileged sandbox user with no access to .env or data/. Full access is off and can only be enabled deliberately. Email OTP + PIN login is optional.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>How do I set up the Telegram bot and scheduled tasks?</summary>
+          <div class="faq-a">In Settings → Tasks, paste your @BotFather token, chat ID and timezone, then press “Save” and “Send test”. Tasks use standard 5-field cron (for example, 0 9 * * * — every day at 09:00); each report goes to a dedicated chat in the UI and to Telegram.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div class="kicker">GET STARTED</div>
+        <h2>Your own AI agent.<br>On your machine.</h2>
+        <p class="lead">One container — 35 tools, MCP, Playwright, Telegram and cron. Free, open source, no telemetry.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub <span class="arrow">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
+          <a class="btn btn-ghost" href="#install">Install in 4 commands</a>
+        </div>
+        <div class="cta-cmd">
+          <span>git clone https://github.com/Matros777/ai-agent-terminal.git</span>
+          <button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README (RU)</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Resources</div>
+          <a href="https://x402-ai-agent.space/blog/ai-agent-terminal?lang=en" target="_blank" rel="noopener">Article about the project</a>
+          <a href="https://x402-ai-agent.space/" target="_blank" rel="noopener">x402-ai-agent.space</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#features">Features</a>
+          <a href="#tools">35 tools</a>
+          <a href="#install">Install</a>
+          <a href="#compare">Compare</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AI Agent Terminal",
+      "description": "Open-source self-hosted AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram, cron. Runs on Ollama and local models. Install in 4 commands.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows (Docker)",
+      "url": "https://ai-agent-terminal.pages.dev/",
+      "downloadUrl": "https://github.com/Matros777/ai-agent-terminal",
+      "codeRepository": "https://github.com/Matros777/ai-agent-terminal",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "35 built-in tools",
+        "MCP servers (stdio and streamable HTTP)",
+        "Playwright MCP with headless Chromium",
+        "Telegram bot and scheduled tasks",
+        "Local models: Ollama, LM Studio, vLLM, llama.cpp",
+        "Shell isolation and workspace-only file access"
+      ],
+      "sameAs": [
+        "https://github.com/Matros777/ai-agent-terminal",
+        "https://clawhub.ai/matros777/ai-agent-terminal",
+        "https://x402-ai-agent.space/blog/ai-agent-terminal"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a local AI agent in plain terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a program on your machine that performs tasks with a language model and tools: reads and writes files, runs commands, opens websites in a browser, searches the web and keeps memory. A local AI agent does not send your data to the cloud — the model and tools run next to you. AI Agent Terminal is exactly that: a self-hosted agent in a single Docker container."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is AI Agent Terminal different from cloud agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloud services charge a subscription and keep your context on their side. AI Agent Terminal runs on your server or PC: keys, chats and files stay in Docker volumes, there is no telemetry, and the source code is open under AGPL-3.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run an AI agent locally on my PC for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All you need is Docker. The project is free and open source; if you use Ollama with a local model, you pay nothing for API calls. Installation takes 4 commands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which local models are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any OpenAI-compatible endpoint: Ollama, LM Studio, vLLM, llama.cpp, plus cloud providers such as DeepSeek, OpenRouter, Groq and ASI1. For weak models there is a JSON ReAct loop, step limits and toggleable tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an MCP server and why does an agent need one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An MCP server is a pluggable source of tools and data: a browser, files, memory, databases, services. AI Agent Terminal supports stdio and streamable HTTP, several presets (including Playwright MCP) and in-chat install confirmation. Playwright MCP with headless Chromium is preinstalled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, if you use local models via Ollama or LM Studio. For cloud providers, a key for the chosen service is enough. Exa search and image generation are optional — the rest of the tools work without keys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to give an agent access to files and shell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By default, file tools are restricted to the workspace folder, and commands run as the unprivileged sandbox user with no access to .env or data/. Full access is off and can only be enabled deliberately. Email OTP + PIN login is optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I set up the Telegram bot and scheduled tasks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Settings → Tasks, paste your @BotFather token, chat ID and timezone, then press “Save” and “Send test”. Tasks use standard 5-field cron (for example, 0 9 * * * — every day at 09:00); each report goes to a dedicated chat in the UI and to Telegram."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

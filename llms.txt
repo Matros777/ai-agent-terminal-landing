@@ -1,0 +1,32 @@
+# AI Agent Terminal
+
+> A self-hosted AI agent in a single Docker container: 35 built-in tools, MCP servers, a Playwright browser, a Telegram bot, scheduled cron tasks and skills. Runs on Ollama and local models. Open source (AGPL-3.0), no telemetry, install in 4 commands.
+
+## Key facts
+
+- 35 built-in tools: shell and files, web and search, crypto (BTC Observer), media, memory and history, git and tunnel, utilities, MCP/skills/cron.
+- MCP servers: stdio and streamable HTTP; presets: playwright, filesystem, memory, sequential-thinking, everything, btc-observer.
+- Playwright MCP preinstalled: headless Chromium, 25 browser tools, screenshots straight into the chat.
+- Telegram bot: text, photos (vision), voice messages, reports; commands /new, /id, /help.
+- Cron: standard 5-field cron, reports saved to a dedicated chat and sent to Telegram.
+- Model providers: any OpenAI-compatible endpoint — Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1.
+- Secure by default: files limited to workspace, shell runs as the sandbox user, full access is off.
+- Install: git clone → cp .env.example .env → docker compose up -d --build → http://localhost:8020.
+
+## Pages
+
+- English (default): https://ai-agent-terminal.pages.dev/
+- Russian: https://ai-agent-terminal.pages.dev/ru/
+
+## Links
+
+- GitHub: https://github.com/Matros777/ai-agent-terminal
+- README (EN): https://github.com/Matros777/ai-agent-terminal/blob/main/README.md
+- README (RU): https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md
+- OpenClaw skill: https://clawhub.ai/matros777/ai-agent-terminal
+- Article about the project: https://x402-ai-agent.space/blog/ai-agent-terminal?lang=en
+- x402 website: https://x402-ai-agent.space/
+
+## License
+
+AGPL-3.0. Free and open source.
