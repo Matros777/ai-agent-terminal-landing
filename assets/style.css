@@ -473,3 +473,8 @@
     }
     .lang-link:hover{color:#fff;border-color:rgba(44,229,246,.45);background:rgba(255,255,255,.05)}
     @media (max-width:600px){ .lang-link{padding:7px 10px;font-size:10px} }
+
+    /* ---------- Header fit (RU labels are longer than EN) ---------- */
+    .header-inner { max-width: 1240px; }
+    @media (max-width: 1020px) { .header-inner { gap: 12px; } }
+    @media (max-width: 920px)  { .nav { display: none; } }
