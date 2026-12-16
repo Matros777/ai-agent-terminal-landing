@@ -15,8 +15,8 @@
 
 ## Pages
 
-- English (default): https://ai-agent-terminal.pages.dev/
-- Russian: https://ai-agent-terminal.pages.dev/ru/
+- English (default): https://ai-agent-terminal.ivanbenks7-e96.workers.dev/
+- Russian: https://ai-agent-terminal.ivanbenks7-e96.workers.dev/ru/
 
 ## Links
 

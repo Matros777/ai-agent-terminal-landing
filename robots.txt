@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # При деплое на свой домен замените URL в Sitemap
-Sitemap: https://ai-agent-terminal.pages.dev/sitemap.xml
+Sitemap: https://ai-agent-terminal.ivanbenks7-e96.workers.dev/sitemap.xml
