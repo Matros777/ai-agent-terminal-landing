@@ -41,7 +41,7 @@ npx wrangler@latest pages deploy . --project-name=ai-agent-terminal --branch=mai
 ### Custom domain
 
 1. Cloudflare → Workers & Pages → `ai-agent-terminal` → Settings → Domains & Routes → Add custom domain.
-2. Replace `https://ai-agent-terminal.ivanbenks7-e96.workers.dev` with your final domain in:
+2. Replace `https://aiagentterminal.space` with your final domain in:
    - `index.html` (canonical, hreflang, og:url, og:image, twitter:image, JSON-LD url)
    - `ru/index.html` (same, with `/ru/`)
    - `robots.txt` (Sitemap line)
@@ -51,7 +51,7 @@ PowerShell quick replace:
 
 ```powershell
 $files = "index.html","ru/index.html","robots.txt","sitemap.xml"
-foreach ($f in $files) { (Get-Content $f -Raw -Encoding UTF8).Replace("https://ai-agent-terminal.ivanbenks7-e96.workers.dev", "https://YOUR-DOMAIN") | Set-Content $f -Encoding UTF8 -NoNewline }
+foreach ($f in $files) { (Get-Content $f -Raw -Encoding UTF8).Replace("https://aiagentterminal.space", "https://YOUR-DOMAIN") | Set-Content $f -Encoding UTF8 -NoNewline }
 ```
 
 ## Local preview
