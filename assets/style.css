@@ -343,6 +343,9 @@
     .install-demo-frame img{width:100%;height:auto;display:block}
     .install-demo figcaption{margin:12px 2px 0;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--dim)}
     .install-demo figcaption code{color:var(--cyan);font-family:var(--mono)}
+    .install-note{margin:16px 2px 0;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--dim)}
+    .install-note code{color:var(--cyan);font-family:var(--mono)}
+    .install-note strong{color:var(--muted);font-weight:600}
 
     /* ---------- Compare ---------- */
     .compare-wrap{
