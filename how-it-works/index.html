@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How AI Agent Terminal Works — Local AI Agent Architecture</title>
-  <meta name="description" content="How a self-hosted local AI agent works under the hood: the ReAct loop, 35 built-in tools, MCP, Ollama models, Telegram bot and a sandboxed shell in one lightweight Docker container.">
+  <meta name="description" content="How a self-hosted local AI agent works: the ReAct loop, 35 built-in tools, MCP, local Ollama models, Telegram tasks and a sandbox in one Docker container.">
   <meta name="keywords" content="how a local ai agent works, self-hosted ai agent architecture, react loop ai agent, ai agent docker container, ollama ai agent, mcp agent explained, lightweight ai agent, ai agent without cloud, how does an ai agent use tools">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/how-it-works/">
   <meta property="og:title" content="How AI Agent Terminal Works — Local AI Agent Architecture">
-  <meta property="og:description" content="A plain-language walkthrough of the agent loop, 35 built-in tools, MCP, local Ollama models, Telegram tasks and the sandbox inside one Docker container.">
+  <meta property="og:description" content="How a self-hosted local AI agent works: the ReAct loop, 35 built-in tools, MCP, local Ollama models, Telegram tasks and a sandbox in one Docker container.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
   <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How AI Agent Terminal Works — Local AI Agent Architecture">
-  <meta name="twitter:description" content="The ReAct loop, 35 ready tools, MCP, Ollama, Telegram and a sandboxed shell — explained in plain language.">
+  <meta name="twitter:description" content="How a self-hosted local AI agent works: the ReAct loop, 35 built-in tools, MCP, local Ollama models, Telegram tasks and a sandbox in one Docker container.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261217c">
+  <link rel="stylesheet" href="/assets/style.css?v=20261217d">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
         <a href="/">Home</a><span aria-hidden="true">/</span><span>How it works</span>
       </nav>
       <div class="kicker">UNDER THE HOOD</div>
-      <h1>How AI Agent Terminal Works: <span class="grad-text">a local AI agent in one container</span></h1>
+      <h1>How AI Agent Terminal Works: <span class="grad-text">a local AI agent under the hood</span></h1>
       <p class="lead">Most articles show you where to paste an API key. This one explains what actually happens after you press Enter: how the agent decides which tool to call, where your chats and keys live, how local Ollama models fit in, and why the whole thing runs in a single lightweight Docker container.</p>
       <div class="article-meta">
         <span>Updated 17 Dec 2026</span><span aria-hidden="true">·</span><span>~7 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
@@ -107,6 +107,7 @@
         <a href="#limits">Honest limitations</a>
         <a href="#try">Try it yourself</a>
         <a href="#update">How to update</a>
+        <a href="#remote">From a phone or another network</a>
       </aside>
 
       <article class="article">
@@ -119,7 +120,7 @@
           <li><strong><code>aat-workspace</code></strong> — the agent's working folder: files it reads and writes, uploads, skills, reports;</li>
           <li><strong><code>aat-generated</code></strong> — generated images and other media.</li>
         </ul>
-        <p>The image itself bundles Python 3.12, Node.js 22, headless Chromium, ffmpeg, ImageMagick and an SVG renderer, so tools such as Playwright MCP, image conversion and audio handling work without extra setup. Everything runs locally: conversations, memory, keys and files stay in those volumes on your machine.</p>
+        <p>The image itself bundles Python 3.12, Node.js 22, headless Chromium, ffmpeg, ImageMagick and an SVG renderer, so tools such as Playwright MCP, image conversion and audio handling work without extra setup. The web UI is static HTML/CSS/JS with no runtime bundler, and headless Chromium is started only when the agent actually calls a Playwright tool — an idle container consumes almost nothing. Everything runs locally: conversations, memory, keys and files stay in those volumes on your machine.</p>
 
         <h2 id="loop">The agent loop, step by step</h2>
         <p>When you send a message, the agent does not simply ask a model for prose. It runs a compact <strong>ReAct-style loop</strong>:</p>
@@ -162,6 +163,8 @@
         <p>AI Agent Terminal is provider-agnostic. In Settings → Providers you add a preset or your own base URL and key, fetch the model list, and pick the ones you need; the model selector shows each model's context window. You can mix a free cloud model for serious reasoning with a local Ollama model for private work.</p>
         <p>For a fully local setup, point the agent at <code>http://host.docker.internal:11434/v1</code> (Ollama) with any model you have pulled — for example <code>qwen2.5:7b</code>. On a modern CPU with 16 GB of RAM 7–8B models are usable, and smaller 3–4B models respond noticeably faster; a GPU speeds things up a lot but is not required. The dialog context setting (<code>ctx</code> in the input field) controls how much history is sent: 0, 2 messages, 16, 64, or full history. Shorter context and fewer steps make small models far more reliable.</p>
         <p>If no model is reachable, the agent does not crash: it falls back to a built-in planner for simple actions and tells you that the LLM is unavailable.</p>
+        <p>To pull a local model on the host machine:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen2.5:7b</code></pre></div>
 
         <h2 id="memory">Chats, memory, skills, cron and Telegram</h2>
         <ul>
@@ -209,6 +212,10 @@
 
         <h2 id="try">Try it yourself</h2>
         <p>The fastest way to see whether it fits is to run it. You need Docker; installation is four commands, and a local Ollama model works without any API key.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre></div>
         <div class="article-cta">
           <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="/#faq">Read the FAQ</a>
@@ -218,9 +225,9 @@
 
         <h2 id="update">How to update (no reinstall needed)</h2>
         <p>Updating is not a new installation: you do not need to download a new installer, a new archive or a new container image by hand. Your existing installation is updated in place — the project pulls the latest source and rebuilds its container with the same configuration:</p>
-        <pre><code>cd ai-agent-terminal
+        <div class="code-block"><button class="copy-btn" type="button" data-copy="cd ai-agent-terminal&#10;git pull&#10;docker compose up -d --build">Copy</button><pre><code>cd ai-agent-terminal
 git pull
-docker compose up -d --build</code></pre>
+docker compose up -d --build</code></pre></div>
         <p>Or use the helper script: <code>./update.sh</code> on Linux/macOS or <code>.\update.ps1</code> in Windows PowerShell. Run it in the project folder and nothing else is required.</p>
         <ul>
           <li><strong>Same installation, fresh code.</strong> <code>git pull</code> downloads the latest version from GitHub; <code>docker compose up -d --build</code> rebuilds the image from that code and recreates the container with the same ports, volumes and environment.</li>
@@ -229,6 +236,17 @@ docker compose up -d --build</code></pre>
           <li><strong>First start takes a little longer</strong> while the image builds; afterwards open <code>http://localhost:8020</code> and refresh the page (Ctrl+F5) so the browser picks up the new UI.</li>
         </ul>
         <p>If you installed with the Windows one-click installer or <code>install.sh</code>, re-running it also updates an existing folder (it runs <code>git pull</code> and keeps <code>.env</code>), but the update scripts above are the shortest path. In short: one <code>git pull</code> and one compose rebuild — no new download, no reinstall, no lost settings.</p>
+
+        <h2 id="remote">From a phone or another network</h2>
+        <p>The web UI is responsive and installs as a PWA. While the phone is on the same Wi-Fi as the machine running the container, open <code>http://&lt;IP-of-the-machine&gt;:8020</code> (use <code>ipconfig</code> on Windows or <code>hostname -I</code> on Linux) and choose “Add to Home Screen”. Telegram already works from anywhere once the bot token is set — no domain or port forwarding needed.</p>
+        <p>To reach the agent from the internet, first turn on login (email OTP + PIN in Settings → General): it has shell and file tools, so never expose it without a password. Then pick one of two short paths:</p>
+        <h3>Option A — your domain with Caddy</h3>
+        <p>Point a DNS A record at the server and open ports 80/443; Caddy obtains and renews the Let's Encrypt certificate automatically:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020">Copy</button><pre><code>caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre></div>
+        <h3>Option B — Cloudflare Tunnel, no open ports</h3>
+        <p>Works behind NAT or on a home PC: an outbound connection publishes a public HTTPS address.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="cloudflared tunnel --url http://localhost:8020">Copy</button><pre><code>cloudflared tunnel --url http://localhost:8020</code></pre></div>
+        <p>For a permanent hostname on your own domain, configure a named Cloudflare Tunnel in Zero Trust, or stay with Option A. Then open the address on your phone and add it to the home screen: the same chat, history and tools remain protected by the login.</p>
       </article>
     </div>
   </section>
@@ -281,7 +299,7 @@ docker compose up -d --build</code></pre>
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "How AI Agent Terminal Works: a local AI agent in one container",
+      "headline": "How AI Agent Terminal Works: a local AI agent under the hood",
       "description": "How a self-hosted local AI agent works under the hood: the ReAct loop, 35 built-in tools, MCP, Ollama models, Telegram bot and a sandboxed shell in one lightweight Docker container.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/how-it-works/",

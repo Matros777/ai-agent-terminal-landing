@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Как работает локальный ИИ-агент: устройство AI Agent Terminal</title>
-  <meta name="description" content="Как устроен локальный ИИ-агент под капотом: цикл ReAct, 35 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
+  <meta name="description" content="Как устроен локальный ИИ-агент: цикл ReAct, 35 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
   <meta name="keywords" content="как работает локальный ии агент, устройство self-hosted ии агента, цикл react простыми словами, ии агент в docker, ии агент ollama, mcp сервер как работает, лёгкий ии агент, ии агент без облака, как ии агент использует инструменты">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/how-it-works/">
   <meta property="og:title" content="Как работает локальный ИИ-агент: устройство AI Agent Terminal">
-  <meta property="og:description" content="Понятно о том, как устроен агент: цикл ReAct, 35 инструментов, MCP, локальные модели Ollama, Telegram и sandbox — всё в одном Docker-контейнере.">
+  <meta property="og:description" content="Как устроен локальный ИИ-агент: цикл ReAct, 35 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
   <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Как работает локальный ИИ-агент: устройство AI Agent Terminal">
-  <meta name="twitter:description" content="Цикл ReAct, 35 готовых инструментов, MCP, Ollama, Telegram и изолированный shell — простыми словами.">
+  <meta name="twitter:description" content="Как устроен локальный ИИ-агент: цикл ReAct, 35 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261217c">
+  <link rel="stylesheet" href="/assets/style.css?v=20261217d">
 </head>
 <body>
 
@@ -107,6 +107,7 @@
         <a href="#limits">Честные ограничения</a>
         <a href="#try">Попробовать</a>
         <a href="#update">Как обновлять</a>
+        <a href="#remote">С телефона и из другой сети</a>
       </aside>
 
       <article class="article">
@@ -119,7 +120,7 @@
           <li><strong><code>aat-workspace</code></strong> — рабочая папка агента: файлы, загрузки, скиллы, отчёты;</li>
           <li><strong><code>aat-generated</code></strong> — сгенерированные картинки и медиа.</li>
         </ul>
-        <p>В образ уже включены Python 3.12, Node.js 22, headless Chromium, ffmpeg, ImageMagick и рендерер SVG — поэтому Playwright MCP, конвертация картинок и работа со звуком доступны без ручной настройки. Всё хранится локально: переписка, память, ключи и файлы остаются в этих томах на вашей машине.</p>
+        <p>В образ уже включены Python 3.12, Node.js 22, headless Chromium, ffmpeg, ImageMagick и рендерер SVG — поэтому Playwright MCP, конвертация картинок и работа со звуком доступны без ручной настройки. Веб-интерфейс — статические HTML/CSS/JS без сборки во время работы, а headless Chromium запускается только когда агент реально вызывает Playwright: в простое контейнер почти ничего не потребляет. Всё хранится локально: переписка, память, ключи и файлы остаются в этих томах на вашей машине.</p>
 
         <h2 id="loop">Цикл работы агента по шагам</h2>
         <p>Когда вы отправляете сообщение, агент не просто просит у модели текст. Он запускает компактный <strong>цикл в стиле ReAct</strong>:</p>
@@ -162,6 +163,8 @@
         <p>AI Agent Terminal не привязан к провайдеру. В «Настройки → Провайдеры» вы добавляете пресет или свой base URL и ключ, загружаете список моделей и выбираете нужные; в селекторе моделей видно размер контекста каждой. Можно совмещать: серьёзные задачи — через условно-бесплатную облачную модель, приватные — через локальный Ollama.</p>
         <p>Для полностью локального варианта укажите <code>http://host.docker.internal:11434/v1</code> (Ollama) и любую скачанную модель — например <code>qwen2.5:7b</code>. На современном CPU с 16 ГБ RAM модели 7–8B вполне работоспособны, а 3–4B отвечают заметно быстрее; GPU ускоряет, но не обязателен. Настройка контекста (<code>ctx</code> в поле ввода) задаёт объём истории: 0, 2 сообщения, 16, 64 или вся история. Чем короче контекст и меньше шагов, тем надёжнее работает небольшая модель.</p>
         <p>Если модель недоступна, агент не падает: для простых действий срабатывает встроенный планировщик, а в чате появляется честное сообщение, что LLM недоступна.</p>
+        <p>Чтобы скачать локальную модель на хост-машине:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b">Копировать</button><pre><code>ollama pull qwen2.5:7b</code></pre></div>
 
         <h2 id="memory">Чаты, память, скиллы, cron и Telegram</h2>
         <ul>
@@ -209,6 +212,10 @@
 
         <h2 id="try">Попробовать</h2>
         <p>Быстрее всего проверить, подходит ли инструмент, — запустить его. Нужен Docker; установка — четыре команды, а с локальной моделью Ollama не нужен ни один API-ключ.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre></div>
         <div class="article-cta">
           <a class="btn btn-primary" href="/ru/#install">Установить за 4 команды <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="/ru/#faq">Читать FAQ</a>
@@ -218,9 +225,9 @@
 
         <h2 id="update">Как правильно обновлять (переустанавливать не нужно)</h2>
         <p>Обновление — это не новая установка: не нужно скачивать новый установщик, новый архив или новый контейнер вручную. Ваша существующая установка обновляется на месте — проект забирает свежий код и пересобирает свой контейнер с той же конфигурацией:</p>
-        <pre><code>cd ai-agent-terminal
+        <div class="code-block"><button class="copy-btn" type="button" data-copy="cd ai-agent-terminal&#10;git pull&#10;docker compose up -d --build">Копировать</button><pre><code>cd ai-agent-terminal
 git pull
-docker compose up -d --build</code></pre>
+docker compose up -d --build</code></pre></div>
         <p>Или скриптом: <code>./update.sh</code> на Linux/macOS или <code>.\update.ps1</code> в Windows PowerShell. Запускать в папке проекта — больше ничего делать не нужно.</p>
         <ul>
           <li><strong>Та же установка, свежий код.</strong> <code>git pull</code> забирает последнюю версию с GitHub; <code>docker compose up -d --build</code> пересобирает образ из этого кода и пересоздаёт контейнер с теми же портами, томами и окружением.</li>
@@ -229,6 +236,17 @@ docker compose up -d --build</code></pre>
           <li><strong>Первый запуск чуть дольше</strong> — идёт сборка образа; затем откройте <code>http://localhost:8020</code> и обновите страницу (Ctrl+F5), чтобы браузер подхватил новый интерфейс.</li>
         </ul>
         <p>Если вы ставили установщиком для Windows или <code>install.sh</code>, повторный запуск тоже обновит существующую папку (сделает <code>git pull</code> и сохранит <code>.env</code>), но скрипты обновления выше — самый короткий путь. Короче: один <code>git pull</code> и одна пересборка compose — без нового скачивания, без переустановки и без потери настроек.</p>
+
+        <h2 id="remote">С телефона и из другой сети</h2>
+        <p>Веб-интерфейс адаптивный и устанавливается как PWA. Пока телефон в той же Wi-Fi-сети, что и машина с контейнером, откройте <code>http://&lt;IP-машины&gt;:8020</code> (<code>ipconfig</code> в Windows или <code>hostname -I</code> в Linux) и выберите «Добавить на главный экран». Telegram уже работает откуда угодно после настройки токена бота — ни домен, ни проброс портов не нужны.</p>
+        <p>Чтобы открыть агента из интернета, сначала включите вход по email OTP + PIN в «Настройки → Общие»: у него есть shell и файлы, оставлять его без пароля нельзя. Затем выберите один из двух коротких путей:</p>
+        <h3>Вариант A — свой домен и Caddy</h3>
+        <p>Направьте A-запись домена на сервер и откройте порты 80/443; Caddy сам получит и продлит сертификат Let's Encrypt:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020">Копировать</button><pre><code>caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre></div>
+        <h3>Вариант B — Cloudflare Tunnel, без открытых портов</h3>
+        <p>Подходит за NAT или на домашнем ПК: исходящее соединение публикует HTTPS-адрес.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="cloudflared tunnel --url http://localhost:8020">Копировать</button><pre><code>cloudflared tunnel --url http://localhost:8020</code></pre></div>
+        <p>Для постоянного адреса на своём домене настройте named tunnel в Cloudflare Zero Trust или останьтесь на варианте A. Затем откройте адрес на телефоне и добавьте на главный экран: тот же чат, история и инструменты остаются под защитой логина.</p>
       </article>
     </div>
   </section>
