@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# При деплое на свой домен замените URL в Sitemap
 Sitemap: https://aiagentterminal.space/sitemap.xml

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How AI Agent Terminal Works — Local AI Agent Architecture</title>
+  <meta name="description" content="How a self-hosted local AI agent works under the hood: the ReAct loop, 35 built-in tools, MCP, Ollama models, Telegram bot and a sandboxed shell in one lightweight Docker container.">
+  <meta name="keywords" content="how a local ai agent works, self-hosted ai agent architecture, react loop ai agent, ai agent docker container, ollama ai agent, mcp agent explained, lightweight ai agent, ai agent without cloud, how does an ai agent use tools">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/how-it-works/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/how-it-works/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/how-it-works/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/how-it-works/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/how-it-works/">
+  <meta property="og:title" content="How AI Agent Terminal Works — Local AI Agent Architecture">
+  <meta property="og:description" content="A plain-language walkthrough of the agent loop, 35 built-in tools, MCP, local Ollama models, Telegram tasks and the sandbox inside one Docker container.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Terminal — how a local AI agent works in one Docker container">
+  <meta property="article:published_time" content="2026-12-17T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How AI Agent Terminal Works — Local AI Agent Architecture">
+  <meta name="twitter:description" content="The ReAct loop, 35 ready tools, MCP, Ollama, Telegram and a sandboxed shell — explained in plain language.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261217c">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/" class="active" aria-current="page">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/how-it-works/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>How it works</span>
+      </nav>
+      <div class="kicker">UNDER THE HOOD</div>
+      <h1>How AI Agent Terminal Works: <span class="grad-text">a local AI agent in one container</span></h1>
+      <p class="lead">Most articles show you where to paste an API key. This one explains what actually happens after you press Enter: how the agent decides which tool to call, where your chats and keys live, how local Ollama models fit in, and why the whole thing runs in a single lightweight Docker container.</p>
+      <div class="article-meta">
+        <span>Updated 17 Dec 2026</span><span aria-hidden="true">·</span><span>~7 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/terminal-install.gif" alt="AI Agent Terminal walkthrough: git clone, docker compose up, 35 tools loaded, btc_price tool call and a report saved in workspace" width="960" height="600">
+        <figcaption>Four commands, one container, then the agent calls tools and writes results to your workspace.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#inside">What is inside the container</a>
+        <a href="#loop">The agent loop</a>
+        <a href="#tools">35 built-in tools</a>
+        <a href="#mcp">MCP and the browser</a>
+        <a href="#models">Cloud or local models</a>
+        <a href="#memory">Chats, memory, cron, Telegram</a>
+        <a href="#security">Security model</a>
+        <a href="#why">Why choose it</a>
+        <a href="#limits">Honest limitations</a>
+        <a href="#try">Try it yourself</a>
+        <a href="#update">How to update</a>
+      </aside>
+
+      <article class="article">
+        <p class="article-intro">AI Agent Terminal is a <strong>self-hosted AI agent</strong> that lives in one Docker container. It is not a chat wrapper and not a framework you have to assemble: you start the container, open a browser on <code>localhost:8020</code>, connect a model — cloud or local — and the agent already has 35 working tools, memory, a browser, scheduled tasks and a Telegram bot.</p>
+
+        <h2 id="inside">What is inside the container</h2>
+        <p>There is no cluster, no Redis, no Postgres and no separate queue worker. The entire application is a single Python process, <code>server.py</code>, which serves both the terminal-style web UI and the HTTP API. On first start it creates a SQLite database for chats and search, and Docker mounts three volumes:</p>
+        <ul>
+          <li><strong><code>aat-data</code></strong> — settings, API keys, providers, MCP and cron configs, chat history and the optional login database;</li>
+          <li><strong><code>aat-workspace</code></strong> — the agent's working folder: files it reads and writes, uploads, skills, reports;</li>
+          <li><strong><code>aat-generated</code></strong> — generated images and other media.</li>
+        </ul>
+        <p>The image itself bundles Python 3.12, Node.js 22, headless Chromium, ffmpeg, ImageMagick and an SVG renderer, so tools such as Playwright MCP, image conversion and audio handling work without extra setup. Everything runs locally: conversations, memory, keys and files stay in those volumes on your machine.</p>
+
+        <h2 id="loop">The agent loop, step by step</h2>
+        <p>When you send a message, the agent does not simply ask a model for prose. It runs a compact <strong>ReAct-style loop</strong>:</p>
+        <ol>
+          <li>The server builds a request: the built-in system prompt (tool list, answer format, rules), the recent dialog history according to your context setting, and your new message with attachments.</li>
+          <li>The request goes to the selected provider — ASI1, OpenAI, OpenRouter, Groq, DeepSeek, a local Ollama / LM Studio / vLLM / llama.cpp endpoint, or any OpenAI-compatible API.</li>
+          <li>The model answers with one JSON object: either <code>{"tool": "btc_price", "args": {}}</code> to call a tool, or <code>{"final": "..."}</code> to finish.</li>
+          <li>If it is a tool call, the agent executes the tool <em>locally</em>, appends the result to the conversation and asks the model what to do next.</li>
+          <li>The loop continues until the model returns a final answer or reaches the tool-step limit (10 by default, configurable). The answer streams to the UI token by token over SSE; the Stop button cancels it, and follow-up messages sent while the agent is working are injected into the same loop.</li>
+        </ol>
+        <div class="callout">
+          <strong>No native function calling required.</strong> Because tools are described as plain JSON in the prompt — with forgiving JSON parsing and a small repair fallback — the agent works with local models that do not support OpenAI function calling at all. Simpler models can be given a shorter prompt, fewer enabled tools and fewer steps.
+        </div>
+        <p>You can see the loop in the interface: every tool call appears as a step with its arguments and result, and each finished message also shows which model answered and how many tokens the message text contains (with full request usage in the tooltip).</p>
+
+        <h2 id="tools">35 built-in tools, already wired</h2>
+        <p>Tools are ordinary Python functions with descriptions the model can read and permission checks around them. Out of the box there are 35 across eight groups:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Group</th><th>Count</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Shell &amp; files</td><td>7</td><td><code>shell</code>, read/write/edit files, list folders, search text, glob — all inside the workspace by default</td></tr>
+              <tr><td>Web &amp; search</td><td>6</td><td><code>web_fetch</code>, <code>http_get</code>, Exa semantic search, news search, crypto news, SEO keyword research</td></tr>
+              <tr><td>Crypto · BTC Observer</td><td>5</td><td>BTC price, report, klines, ETF flows, forecast via a public market API</td></tr>
+              <tr><td>Media &amp; art</td><td>2</td><td>Image generation (ASI1-compatible image API) and Met Museum art search</td></tr>
+              <tr><td>Memory &amp; history</td><td>4</td><td>Remember facts, recall, forget, and search past chats via SQLite full-text search</td></tr>
+              <tr><td>Git &amp; tunnel</td><td>4</td><td>Git status/diff/commit inside the workspace and a public SSH tunnel helper</td></tr>
+              <tr><td>Utilities</td><td>2</td><td>Date/time and a calculator</td></tr>
+              <tr><td>MCP, skills, cron</td><td>5</td><td>Propose/remove MCP servers, load skills, manage scheduled tasks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Each tool can be switched off in Settings → Tools; disabled tools disappear from the prompt and cannot be called. Tools that need an external key say so clearly instead of failing silently — for example Exa search tells you to add an <code>EXA_API_KEY</code>, while the rest of the agent keeps working.</p>
+
+        <h2 id="mcp">MCP servers and the preinstalled browser</h2>
+        <p>Beyond the built-in tools, the agent can use any <strong>Model Context Protocol</strong> server. Both transports are supported: <code>stdio</code> (a command such as <code>npx</code>) and streamable HTTP (URL plus headers). Every MCP tool appears to the model as <code>mcp_&lt;server&gt;_&lt;tool&gt;</code> and can be toggled individually.</p>
+        <p><strong>Playwright MCP is preinstalled and enabled by default</strong>, with headless Chromium inside the container. The agent can open pages, read the DOM, click, fill forms, run JavaScript, inspect console and network requests, and take screenshots that are saved to <code>workspace/uploads</code> and displayed right in the chat. Other presets — filesystem, memory, sequential-thinking, everything, btc-observer — fill in the configuration for you. You can also ask the agent in chat to connect a server: it calls <code>propose_mcp</code> and shows a confirmation card — nothing starts until you press Connect.</p>
+
+        <h2 id="models">Cloud or fully local models</h2>
+        <p>AI Agent Terminal is provider-agnostic. In Settings → Providers you add a preset or your own base URL and key, fetch the model list, and pick the ones you need; the model selector shows each model's context window. You can mix a free cloud model for serious reasoning with a local Ollama model for private work.</p>
+        <p>For a fully local setup, point the agent at <code>http://host.docker.internal:11434/v1</code> (Ollama) with any model you have pulled — for example <code>qwen2.5:7b</code>. On a modern CPU with 16 GB of RAM 7–8B models are usable, and smaller 3–4B models respond noticeably faster; a GPU speeds things up a lot but is not required. The dialog context setting (<code>ctx</code> in the input field) controls how much history is sent: 0, 2 messages, 16, 64, or full history. Shorter context and fewer steps make small models far more reliable.</p>
+        <p>If no model is reachable, the agent does not crash: it falls back to a built-in planner for simple actions and tells you that the LLM is unavailable.</p>
+
+        <h2 id="memory">Chats, memory, skills, cron and Telegram</h2>
+        <ul>
+          <li><strong>Chat history</strong> lives in SQLite with full-text search; the model can search old conversations with the <code>chat_history</code> tool, and the UI has a chat list and search box.</li>
+          <li><strong>Memory</strong> is a small JSON store of facts the agent chooses to remember (<code>remember</code>, <code>recall</code>, <code>forget</code>) — visible and editable in the Memory panel.</li>
+          <li><strong>Skills</strong> are markdown recipes in <code>workspace/skills/</code> with a name and description. The agent sees the catalog, loads a skill with <code>skill_view</code> when a task matches, and can write new skills itself.</li>
+          <li><strong>Scheduled tasks</strong> use standard 5-field cron. Each run executes the prompt with the same agent, saves the report in its own chat and — if enabled — sends it to Telegram. The agent can create and manage tasks via <code>cronjob_manage</code>.</li>
+          <li><strong>Telegram bot</strong> accepts text, photos for vision models and voice messages (up to 3 minutes), answers with Markdown, sends generated images/screenshots as photos, GIF and video inline, and turns links to workspace HTML/SVG files into short-lived live preview URLs for your phone.</li>
+        </ul>
+
+        <h2 id="security">Security model: safe by default</h2>
+        <p>An agent that can run shell commands and edit files needs boundaries. Three settings in Settings → General control them, and the defaults are conservative:</p>
+        <ul>
+          <li><strong>Workspace only (ON)</strong> — file tools (<code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>) can only touch files inside the agent's <code>workspace</code> folder. Paths like <code>/etc/passwd</code> or <code>../</code> return an error.</li>
+          <li><strong>Shell isolation (ON)</strong> — shell commands run as a separate unprivileged <code>sandbox</code> user: it sees and writes only inside the workspace, and cannot read <code>.env</code>, the <code>data</code> folder (keys, chats, MCP configs) or the process environment with secrets. This works in the Docker image and on Linux; on a plain non-Docker Windows/macOS run it must be turned off.</li>
+          <li><strong>Full access (OFF)</strong> — a deliberate master switch that removes both protections. Off by default and only meant for trusted local development.</li>
+        </ul>
+        <p>Approvals is also on by default and blocks obviously dangerous shell commands such as recursive deletion or <code>curl | sh</code>. Optional login (email OTP + PIN via Resend) protects an instance exposed to the internet. There is no telemetry and no account: outbound connections go only to your model provider and the tools you enable.</p>
+
+        <h2 id="why">Why AI Agent Terminal, and how it differs</h2>
+        <p>There are dozens of ways to run an AI agent. Most sit at one of two extremes: a cloud SaaS chat with a subscription and your context on someone else's server, or an open-source framework where you assemble the prompt, tool schemas, memory, scheduler and browser yourself. AI Agent Terminal aims at the middle: a ready product that you host yourself.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th></th><th>Cloud agents</th><th>Agent frameworks</th><th>AI Agent Terminal</th></tr></thead>
+            <tbody>
+              <tr><td>Data &amp; keys</td><td>Provider's servers</td><td>Your servers, assembled by you</td><td>Your machine — SQLite and Docker volumes</td></tr>
+              <tr><td>Tools</td><td>Whatever the plan includes</td><td>You find or write integrations</td><td>35 built-in, wired and described to the model</td></tr>
+              <tr><td>Browser &amp; MCP</td><td>Rarely, limited</td><td>Manual setup</td><td>Playwright MCP preinstalled + stdio/HTTP MCP and presets</td></tr>
+              <tr><td>Telegram &amp; cron</td><td>Paid add-ons</td><td>Custom code</td><td>Bot and cron reports included</td></tr>
+              <tr><td>Local models</td><td>Rarely</td><td>Possible via wrappers</td><td>Ollama, LM Studio, vLLM, llama.cpp, any OpenAI API</td></tr>
+              <tr><td>Setup</td><td>Sign up, choose a plan</td><td>Hours or days</td><td>4 commands, one container</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Lightweight by design.</strong> One Python process and one SQLite file instead of a stack of services. The Docker image already carries the runtime and browser. On a low-power Intel N97 laptop with 16 GB of RAM the whole install — clone, build and first start — took about five minutes (314 seconds). It runs comfortably on a mini-PC, a home server, a NAS with Docker or an old laptop; the heavy part is only the model you choose, and local models can run on the same machine.</p>
+        <p>The source code is open under AGPL-3.0, the project ships in one container, and nothing is hidden behind an account or a usage dashboard. You pay only for the model provider you pick — or nothing at all with Ollama.</p>
+
+        <h2 id="limits">Honest limitations</h2>
+        <ul>
+          <li>It is a <strong>single-user, local-first</strong> tool, not a multi-tenant SaaS platform. There is optional login, but it is not built for a large public team.</li>
+          <li><strong>Docker is recommended.</strong> Running from source without Docker works on Python 3.10+, but shell isolation (the <code>sandbox</code> user) is unavailable outside Docker/Linux.</li>
+          <li>Local model quality depends on the model and your hardware: small models need a compact prompt and fewer tools; 7B+ models handle longer chains better, especially with a GPU.</li>
+          <li>Web pages and calendar-style integrations exist as tools, but there is no built-in mobile native app — the web UI is a PWA that installs to your home screen.</li>
+        </ul>
+
+        <h2 id="try">Try it yourself</h2>
+        <p>The fastest way to see whether it fits is to run it. You need Docker; installation is four commands, and a local Ollama model works without any API key.</p>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/#faq">Read the FAQ</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">↗</span></a>
+        </div>
+        <p class="article-note">Still comparing options? The <a href="/#compare">side-by-side table</a> covers cloud agents and frameworks, and the <a href="/#tools">35 tools</a> section lists every built-in capability with descriptions.</p>
+
+        <h2 id="update">How to update (no reinstall needed)</h2>
+        <p>Updating is not a new installation: you do not need to download a new installer, a new archive or a new container image by hand. Your existing installation is updated in place — the project pulls the latest source and rebuilds its container with the same configuration:</p>
+        <pre><code>cd ai-agent-terminal
+git pull
+docker compose up -d --build</code></pre>
+        <p>Or use the helper script: <code>./update.sh</code> on Linux/macOS or <code>.\update.ps1</code> in Windows PowerShell. Run it in the project folder and nothing else is required.</p>
+        <ul>
+          <li><strong>Same installation, fresh code.</strong> <code>git pull</code> downloads the latest version from GitHub; <code>docker compose up -d --build</code> rebuilds the image from that code and recreates the container with the same ports, volumes and environment.</li>
+          <li><strong>Your data stays.</strong> <code>.env</code> is kept, and Docker volumes <code>aat-data</code> (keys, settings, chats, providers, MCP and cron configs), <code>aat-workspace</code> and <code>aat-generated</code> are untouched. You do not need to re-enter API keys, re-add models or delete the old container.</li>
+          <li><strong>Database migrations are automatic.</strong> New tables or columns in the SQLite database are added on the first start of the updated server.</li>
+          <li><strong>First start takes a little longer</strong> while the image builds; afterwards open <code>http://localhost:8020</code> and refresh the page (Ctrl+F5) so the browser picks up the new UI.</li>
+        </ul>
+        <p>If you installed with the Windows one-click installer or <code>install.sh</code>, re-running it also updates an existing folder (it runs <code>git pull</code> and keeps <code>.env</code>), but the update scripts above are the shortest path. In short: one <code>git pull</code> and one compose rebuild — no new download, no reinstall, no lost settings.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README (RU)</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Explore</div>
+          <a href="/">Home</a>
+          <a href="/ru/how-it-works/" hreflang="ru" lang="ru">Как это работает (RU)</a>
+          <a href="/#install">Install</a>
+          <a href="/#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Article</div>
+          <a href="#inside">Inside the container</a>
+          <a href="#loop">The agent loop</a>
+          <a href="#tools">35 tools</a>
+          <a href="#security">Security</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How AI Agent Terminal Works: a local AI agent in one container",
+      "description": "How a self-hosted local AI agent works under the hood: the ReAct loop, 35 built-in tools, MCP, Ollama models, Telegram bot and a sandboxed shell in one lightweight Docker container.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/how-it-works/",
+      "mainEntityOfPage": "https://aiagentterminal.space/how-it-works/",
+      "image": "https://aiagentterminal.space/assets/og.png",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/" },
+      "publisher": { "@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/" },
+      "about": { "@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Docker (Linux, macOS, Windows)" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiagentterminal.space/" },
+        { "@type": "ListItem", "position": 2, "name": "How it works", "item": "https://aiagentterminal.space/how-it-works/" }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

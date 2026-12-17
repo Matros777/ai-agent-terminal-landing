@@ -494,3 +494,57 @@
     .header-inner { max-width: 1240px; }
     @media (max-width: 1020px) { .header-inner { gap: 12px; } }
     @media (max-width: 920px)  { .nav { display: none; } }
+
+/* ---------- How it works article ---------- */
+.article-hero{padding:56px 0 24px}
+.crumbs{display:flex;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--muted)} .crumbs a:hover{color:var(--cyan)}
+.article-hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;margin:10px 0 18px;max-width:960px}
+.article-hero .lead{max-width:780px}
+.article-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.article-meta a{color:var(--cyan)}
+.article-cover{margin:30px auto 0;max-width:960px}
+.article-cover img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);display:block;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.article-cover figcaption{margin:12px 2px 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:center}
+.article-section{padding:34px 0 70px}
+.article-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:38px;align-items:start}
+.article-toc{position:sticky;top:92px;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(12,12,15,.6);font-family:var(--mono);font-size:11.5px}
+.article-toc .toc-title{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.article-toc a{color:var(--muted);line-height:1.45}
+.article-toc a:hover{color:var(--cyan)}
+.article{max-width:820px;font-size:16px;line-height:1.72;color:#cfd3d8;min-width:0}
+.article-intro{font-size:1.07rem;color:var(--text)}
+.article h2{font-size:1.55rem;line-height:1.22;letter-spacing:-.02em;margin:38px 0 12px;color:var(--text);scroll-margin-top:90px}
+.article h2:first-of-type{margin-top:26px}
+.article p{margin:0 0 14px}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin:0 0 7px}
+.article code{font-family:var(--mono);font-size:.86em;color:#c9ecf3;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.14);border-radius:5px;padding:1px 5px}
+.article pre{background:#08080b;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 18px}
+.article pre code{background:none;border:0;padding:0;color:#d6dae0;font-size:12.8px;line-height:1.6}
+.article a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(44,229,246,.35);text-underline-offset:2px}
+.article a:hover{color:#fff}
+.callout{border:1px solid rgba(34,211,238,.25);background:rgba(34,211,238,.06);border-radius:12px;padding:13px 16px;margin:0 0 18px;color:#c4d6dd;font-size:.95rem}
+.callout strong{color:#fff}
+.article-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:0 0 18px;background:#08080b}
+.article-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.article-table th,.article-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.article-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.article-table tr:last-child td{border-bottom:0}
+.article-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 14px}
+.article-note{font-size:.9rem;color:var(--dim)}
+.nav a.active{color:var(--text)}
+/* ---------- How it works promo block on landing ---------- */
+.how-promo{padding:26px 0 0}
+.how-promo-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:var(--radius-lg);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.how-promo-img{margin:0}
+.how-promo-img img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.how-promo-copy h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.18;letter-spacing:-.02em;margin:8px 0 10px}
+.how-promo-copy p{color:var(--muted);margin:0 0 18px;line-height:1.65}
+@media (max-width:900px){
+  .article-grid{grid-template-columns:1fr;gap:18px}
+  .article-toc{position:static}
+  .how-promo-card{grid-template-columns:1fr;gap:18px;padding:18px}
+  .article-hero{padding:38px 0 18px}
+  .article h2{font-size:1.35rem}
+}

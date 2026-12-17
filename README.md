@@ -8,6 +8,8 @@ English is the default at `/`, Russian at `/ru/`. Ready to deploy to **Cloudflar
 ```
 index.html            — English page (default), SEO/OG/Twitter/JSON-LD (SoftwareApplication + FAQPage)
 ru/index.html         — Russian page
+how-it-works/index.html — English "How it works" article (TechArticle + BreadcrumbList)
+ru/how-it-works/index.html — Russian "Как это работает" article
 404.html              — custom 404 (via not_found_handling = "404-page")
 assets/
   style.css           — shared CSS (Grok/xAI-style dark theme)

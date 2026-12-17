@@ -25,6 +25,8 @@
 
 - English (default): https://aiagentterminal.space/
 - Russian: https://aiagentterminal.space/ru/
+- How it works — architecture, agent loop, tools, models, security, updates (EN): https://aiagentterminal.space/how-it-works/
+- How it works (RU): https://aiagentterminal.space/ru/how-it-works/
 
 ## Links
 
