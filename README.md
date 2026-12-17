@@ -16,6 +16,7 @@ assets/
   logo-mark.png       — tight-cropped mark for header/footer
   favicon.ico, favicon-16/32/48/192/512.png, apple-touch-icon.png — cropped so the robot fills ~90% of the icon
   chat-1/2/3.webp     — UI screenshots (1600 px, WebP)
+  terminal-install.gif — install demo animation (Install section, 960×600, 51 frames)
   og.png              — English OG cover 1200×630 (default, used by /)
   og-ru.png           — Russian OG cover 1200×630 (used by /ru/)
 robots.txt, sitemap.xml (en + ru + hreflang), llms.txt, site.webmanifest

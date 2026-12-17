@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=20261217">
 </head>
 <body>
 
@@ -362,6 +362,7 @@
         <h2>Install in 4 commands</h2>
         <p class="lead">All you need is Docker. Windows and Linux also get installer scripts: <code>install.ps1</code> and <code>install.sh</code>.</p>
       </div>
+      <div class="install-grid">
       <div class="install-list">
         <div class="step reveal">
           <div class="step-num">01</div>
@@ -404,6 +405,13 @@
             <p style="margin-top:12px">Settings → Providers → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter your own base URL and key → fetch models → press <strong style="color:#fff">Use</strong>.</p>
           </div>
         </div>
+        </div>
+        <figure class="install-demo reveal">
+          <div class="install-demo-frame">
+            <img src="/assets/terminal-install.gif" alt="Terminal demo: git clone, docker compose up -d --build, then open http://localhost:8020 — AI Agent Terminal starts locally" width="960" height="600" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Installation in real time: 4 commands → running agent on <code>localhost:8020</code> · 100% local, no cloud</figcaption>
+        </figure>
       </div>
       <div class="install-actions reveal">
         <a class="btn btn-primary" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub <span class="arrow">↗</span></a>
