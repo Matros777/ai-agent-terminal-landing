@@ -32,32 +32,38 @@
   })();
 
   // Copy buttons
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy') || '';
-      var done = function () {
-        var orig = btn.textContent;
-        btn.textContent = 'Скопировано';
-        btn.classList.add('done');
-        setTimeout(function () {
-          btn.textContent = orig;
-          btn.classList.remove('done');
-        }, 1800);
-      };
-      var fallback = function () {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(fallback);
-      } else {
-        fallback();
-      }
+  (function () {
+    var copiedLabel = /^ru\b/i.test(document.documentElement.lang || '') ? 'Скопировано' : 'Copied';
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      var origLabel = btn.textContent;
+      var timer = null;
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        var done = function () {
+          if (timer) clearTimeout(timer);
+          btn.textContent = copiedLabel;
+          btn.classList.add('done');
+          timer = setTimeout(function () {
+            btn.textContent = origLabel;
+            btn.classList.remove('done');
+            timer = null;
+          }, 1800);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      });
     });
-  });
+  })();
