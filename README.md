@@ -19,8 +19,12 @@ assets/
   og.png              — English OG cover 1200×630 (default, used by /)
   og-ru.png           — Russian OG cover 1200×630 (used by /ru/)
 robots.txt, sitemap.xml (en + ru + hreflang), llms.txt, site.webmanifest
+api/info.json, api/tools.json — machine-readable project info and tools list (/api/info, /api/tools via _redirects)
+.well-known/ai-plugin.json — AI plugin manifest
+openapi.json — OpenAPI 3.1 description of the public discovery endpoints
+_redirects — clean URLs for /api/info and /api/tools
 wrangler.toml         — Cloudflare Workers Static Assets config
-_headers              — security headers + cache policy
+_headers              — security headers, cache policy and content types for API endpoints
 .assetsignore         — service files not served publicly
 ```
 

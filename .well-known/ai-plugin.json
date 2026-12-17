@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "AI Agent Terminal",
+  "name_for_model": "ai_agent_terminal",
+  "description_for_human": "Self-hosted AI agent in one Docker container with 35 tools, MCP, Playwright, Telegram and cron. Local-first, open source.",
+  "description_for_model": "Discovery information about the open-source self-hosted AI Agent Terminal project. Use for installation instructions, feature list, tools and links. The agent itself runs locally via Docker.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://aiagentterminal.space/openapi.json"
+  },
+  "logo_url": "https://aiagentterminal.space/assets/logo-mark.png",
+  "contact_email": "matros777@users.noreply.github.com",
+  "legal_info_url": "https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE"
+}

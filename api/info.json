@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "AI Agent Terminal",
+  "slug": "ai-agent-terminal",
+  "version": "0.1.1",
+  "description": "Self-hosted AI agent in one Docker container: 35 built-in tools, MCP servers, Playwright browser, Telegram bot, cron tasks and skills. Local-first. Runs on Ollama and any OpenAI-compatible provider. No telemetry.",
+  "description_ru": "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и skills. Работает с Ollama и любым OpenAI-совместимым провайдером. Без телеметрии.",
+  "license": "AGPL-3.0",
+  "homepage": "https://aiagentterminal.space",
+  "repository": "https://github.com/Matros777/ai-agent-terminal",
+  "documentation": "https://github.com/Matros777/ai-agent-terminal#readme",
+  "llms_txt": "https://aiagentterminal.space/llms.txt",
+  "openapi": "https://aiagentterminal.space/openapi.json",
+  "install": {
+    "method": "docker-compose",
+    "commands": [
+      "git clone https://github.com/Matros777/ai-agent-terminal.git",
+      "cd ai-agent-terminal && cp .env.example .env",
+      "docker compose up -d --build"
+    ],
+    "url_after_install": "http://localhost:8020",
+    "one_liner": "git clone https://github.com/Matros777/ai-agent-terminal.git && cd ai-agent-terminal && cp .env.example .env && docker compose up -d --build"
+  },
+  "features": [
+    "35 built-in tools out of the box",
+    "MCP servers (stdio + streamable HTTP) with presets",
+    "Playwright MCP preinstalled (headless Chromium)",
+    "Telegram bot (text, photos, voice) + cron reports",
+    "Skills system (markdown recipes)",
+    "Local models: Ollama, LM Studio, vLLM, llama.cpp",
+    "Any OpenAI-compatible provider",
+    "Workspace isolation + sandbox user by default",
+    "PWA + English / Russian interface"
+  ],
+  "tools": {
+    "total": 35,
+    "categories": {
+      "shell_files": ["shell", "read_file", "write_file", "edit_file", "list_dir", "search_text", "glob"],
+      "web_search": ["web_fetch", "http_get", "exa_search", "news_search", "crypto_news", "semantic_core"],
+      "crypto": ["btc_price", "btc_report", "btc_klines", "btc_etf", "btc_forecast"],
+      "media": ["generate_image", "art_search"],
+      "memory": ["remember", "recall", "forget", "chat_history"],
+      "git_tunnel": ["git_status", "git_diff", "git_commit", "ssh_tunnel"],
+      "utilities": ["datetime", "calculate"],
+      "mcp_skills_cron": ["propose_mcp", "remove_mcp", "skills_list", "skill_view", "cronjob_manage"]
+    }
+  },
+  "providers": [
+    "Ollama",
+    "LM Studio",
+    "vLLM",
+    "llama.cpp",
+    "DeepSeek",
+    "OpenRouter",
+    "Groq",
+    "ASI1",
+    "any OpenAI-compatible"
+  ],
+  "security": {
+    "workspace_only": true,
+    "shell_isolation": true,
+    "full_access_default": false
+  },
+  "sameAs": [
+    "https://github.com/Matros777/ai-agent-terminal",
+    "https://clawhub.ai/matros777/ai-agent-terminal",
+    "https://x402-ai-agent.space/blog/ai-agent-terminal"
+  ],
+  "updated": "2026-12-17T00:00:00Z"
+}

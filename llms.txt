@@ -13,6 +13,14 @@
 - Secure by default: files limited to workspace, shell runs as the sandbox user, full access is off.
 - Install: git clone → cp .env.example .env → docker compose up -d --build → http://localhost:8020.
 
+## Machine-readable endpoints
+
+- Project info (JSON): https://aiagentterminal.space/api/info
+- Tools list (JSON): https://aiagentterminal.space/api/tools
+- OpenAPI 3.1: https://aiagentterminal.space/openapi.json
+- AI plugin manifest: https://aiagentterminal.space/.well-known/ai-plugin.json
+- LLM instructions: https://aiagentterminal.space/llms.txt
+
 ## Pages
 
 - English (default): https://aiagentterminal.space/
