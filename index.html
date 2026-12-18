@@ -731,6 +731,10 @@ docker compose up -d --build</code>
           <div class="faq-a">Any OpenAI-compatible endpoint: Ollama, LM Studio, vLLM, llama.cpp, plus cloud providers such as DeepSeek, OpenRouter, Groq and ASI1. For weak models there is a JSON ReAct loop, step limits and toggleable tools.</div>
         </details>
         <details class="faq reveal">
+          <summary>How do I connect Ollama to AI Agent Terminal?</summary>
+          <div class="faq-a">Install Ollama on the machine that runs Docker, then pull a model — for example <code>ollama pull qwen2.5:7b</code> (or a 3–4B model for a 4 GB GPU). In the agent open Settings → Providers → Ollama, set the base URL to <code>http://host.docker.internal:11434/v1</code> and the API key to <code>ollama</code>, press Fetch models, pick the model and press Use. On Linux add <code>host.docker.internal:host-gateway</code> to <code>docker-compose.yml</code> first. Full walkthrough: <a href="/ollama/">Ollama guide</a>.</div>
+        </details>
+        <details class="faq reveal">
           <summary>What is an MCP server and why does an agent need one?</summary>
           <div class="faq-a">An MCP server is a pluggable source of tools and data: a browser, files, memory, databases, services. AI Agent Terminal supports stdio and streamable HTTP, several presets (including Playwright MCP) and in-chat install confirmation. Playwright MCP with headless Chromium is preinstalled.</div>
         </details>
@@ -809,6 +813,8 @@ docker compose up -d --build</code>
           <a href="https://x402-ai-agent.space/blog/ai-agent-terminal" target="_blank" rel="noopener">x402-ai-agent.space</a>
           <a href="https://www.producthunt.com/products/ai-agent-terminal" target="_blank" rel="noopener">Product Hunt</a>
           <a href="/how-it-works/">How it works</a>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/mcp/">MCP server guide</a>
           <a href="#faq">FAQ</a>
         </div>
         <div class="footer-col">
@@ -917,6 +923,14 @@ docker compose up -d --build</code>
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Any OpenAI-compatible endpoint: Ollama, LM Studio, vLLM, llama.cpp, plus cloud providers such as DeepSeek, OpenRouter, Groq and ASI1. For weak models there is a JSON ReAct loop, step limits and toggleable tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I connect Ollama to AI Agent Terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install Ollama on the machine that runs Docker, then pull a model such as qwen2.5:7b (or a 3–4B model for a 4 GB GPU). In the agent open Settings → Providers → Ollama, set the base URL to http://host.docker.internal:11434/v1 and the API key to ollama, press Fetch models, choose the model and press Use. On Linux add host.docker.internal:host-gateway to docker-compose.yml. Full guide: https://aiagentterminal.space/ollama/"
           }
         },
         {

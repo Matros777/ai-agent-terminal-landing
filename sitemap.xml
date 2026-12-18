@@ -37,4 +37,40 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/how-it-works/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/how-it-works/"/>
   </url>
+  <url>
+    <loc>https://aiagentterminal.space/ollama/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ollama/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/ollama/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ollama/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/mcp/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/mcp/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/mcp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/mcp/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/mcp/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/mcp/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/mcp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/mcp/"/>
+  </url>
 </urlset>

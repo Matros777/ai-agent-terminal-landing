@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is an MCP Server and How to Connect One: Guide</title>
+  <meta name="description" content="What an MCP server is in plain language: how it gives a local AI agent tools, stdio vs HTTP, presets, chat install with confirmation and sandbox safety.">
+  <meta name="keywords" content="what is an mcp server, mcp server explained, model context protocol, how to connect mcp server, mcp server for ai agent, mcp server docker, playwright mcp, stdio mcp http mcp, mcp server github, mcp server security">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/mcp/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/mcp/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/mcp/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/mcp/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/mcp/">
+  <meta property="og:title" content="What Is an MCP Server and How to Connect One: Guide">
+  <meta property="og:description" content="What an MCP server is in plain language: how it gives a local AI agent tools, stdio vs HTTP, presets, chat install with confirmation and sandbox safety.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Terminal — what is an MCP server and how to connect one">
+  <meta property="article:published_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is an MCP Server and How to Connect One: Guide">
+  <meta name="twitter:description" content="What an MCP server is in plain language: how it gives a local AI agent tools, stdio vs HTTP, presets, chat install with confirmation and sandbox safety.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218d">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/mcp/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>MCP server guide</span>
+      </nav>
+      <div class="kicker">MCP GUIDE</div>
+      <h1>What is an MCP server <span class="grad-text">and how to connect one</span></h1>
+      <p class="lead">MCP servers give an AI agent new tools without changing its code. This guide explains the Model Context Protocol in plain language and shows how to connect, test and secure servers in AI Agent Terminal — from the preinstalled Playwright browser to memory, git and remote HTTP APIs.</p>
+      <div class="article-meta">
+        <span>Updated 18 Dec 2026</span><span aria-hidden="true">·</span><span>~8 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/chat-2.webp" alt="AI Agent Terminal: chat with tool calls, workspace files and skills" width="1600" height="847">
+        <figcaption>Built-in tools plus MCP servers in one chat: the agent calls whichever tool the task needs.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#what">MCP in plain terms</a>
+        <a href="#why">Why an agent needs MCP</a>
+        <a href="#how">How MCP works in the agent</a>
+        <a href="#presets">Presets and Playwright MCP</a>
+        <a href="#connect">How to connect a server</a>
+        <a href="#examples">Real examples</a>
+        <a href="#security">Security and confirmation</a>
+        <a href="#tune">Keep context small</a>
+        <a href="#fix">Common issues and fixes</a>
+        <a href="#try">Try it yourself</a>
+        <a href="#next">What to read next</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">An <strong>MCP server</strong> is a small program or remote endpoint that exposes tools and data to an AI agent over the <strong>Model Context Protocol</strong> — one standard interface instead of a custom integration for every service. AI Agent Terminal already ships with 35 built-in tools; MCP servers extend that set with a browser, filesystem, memory, git, databases, exchange APIs or your own internal service. This guide explains MCP in plain terms and shows how to connect, test and secure a server in AI Agent Terminal.</p>
+
+        <h2 id="what">What is an MCP server in plain terms</h2>
+        <p>The Model Context Protocol is an open standard for connecting AI applications to external capabilities. A <strong>server</strong> publishes a list of tools (functions with typed arguments) and, optionally, data resources. A <strong>client</strong> — here, the AI Agent Terminal agent — asks the server for its tool list, describes those tools to the model, and calls them when the model decides to.</p>
+        <p>In everyday terms: a built-in tool is wired into the agent from the start, while an MCP server is a plug with a standard connector — you can add it, replace it or remove it without touching the agent's code. Each MCP tool becomes a normal model tool named <code>mcp_&lt;server&gt;_&lt;tool&gt;</code>, for example <code>mcp_git_git_status</code> or <code>mcp_playwright_browser_navigate</code>.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th></th><th>Built-in tool</th><th>MCP server</th></tr></thead>
+            <tbody>
+              <tr><td>Where it lives</td><td>Inside the agent's Python process</td><td>A separate local process (stdio) or a remote HTTP service</td></tr>
+              <tr><td>How it is added</td><td>Already configured and described in the prompt</td><td>Settings → MCP, a preset, or a chat request with confirmation</td></tr>
+              <tr><td>What it sees</td><td>Workspace, settings, configured APIs</td><td>Only the arguments you pass and its own environment variables</td></tr>
+              <tr><td>Examples</td><td>Shell, files, web search, BTC tools, memory</td><td>Playwright browser, filesystem, memory graph, git, exchange APIs</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="why">Why an agent needs MCP</h2>
+        <p>Every agent ships a fixed set of tools. MCP turns that set into an ecosystem: if a service already has an MCP server, the agent can use it without waiting for a built-in integration. For AI Agent Terminal specifically, MCP adds:</p>
+        <ul>
+          <li><strong>Real browser automation</strong> — Playwright MCP with headless Chromium is preinstalled and enabled by default.</li>
+          <li><strong>Extra memory and data</strong> — knowledge-graph memory, filesystem access inside the workspace, structured reasoning helpers.</li>
+          <li><strong>Git and developer tools</strong> — status, diff, log, add, commit, branch, merge and show through <code>mcp-server-git</code>.</li>
+          <li><strong>Remote APIs</strong> — any streamable HTTP server such as BTC analytics, an exchange or your own service.</li>
+          <li><strong>Fine-grained control</strong> — every MCP tool can be enabled or disabled individually, so it does not overload small local models.</li>
+        </ul>
+
+        <h2 id="how">How AI Agent Terminal works with MCP</h2>
+        <p>Two transports are supported:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th></th><th>stdio</th><th>HTTP (streamable)</th></tr></thead>
+            <tbody>
+              <tr><td>What you configure</td><td>Command, arguments, environment variables</td><td>URL and optional headers</td></tr>
+              <tr><td>Where it runs</td><td>A child process on the same machine / in the container</td><td>A remote server reached over the network</td></tr>
+              <tr><td>Secrets</td><td><code>env</code> keys are passed only to that process</td><td>Headers such as <code>Authorization</code> are sent only to that server</td></tr>
+              <tr><td>Typical examples</td><td>Playwright, filesystem, memory, git, sequential-thinking</td><td>btc-observer, hosted APIs, your own microservice</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When a server is saved, the agent connects to it, fetches its <code>tools/list</code>, caches the tool descriptions and adds them to the system prompt. Server configuration lives in the agent's <code>data</code> Docker volume. With <strong>Shell isolation ON</strong> (the default), stdio MCP servers run as the unprivileged <code>sandbox</code> user with access to the workspace only — they cannot read <code>.env</code> or the <code>data/</code> folder.</p>
+        <p>MCP installation is confirmation-based by default: the model can only <em>propose</em> a server. It calls <code>propose_mcp</code>, and a card appears in the chat with the server name, transport, command or URL, the <strong>names</strong> of keys/headers (never their values) and a warning. Nothing is saved or started until you press <strong>Connect</strong>. Removal works the same way: <code>remove_mcp</code> shows a card with <strong>Delete</strong> / <strong>Cancel</strong>. The alternative mode — “Without confirmation (model installs itself)” — is off by default in <strong>Settings → MCP</strong>.</p>
+
+        <h2 id="presets">Presets and the preinstalled Playwright MCP</h2>
+        <p><strong>Playwright MCP is already enabled</strong> out of the box: it runs headless Chromium inside the container and exposes 25 browser tools. Ask the agent to open a page, click, fill a form, read the DOM or take a screenshot — screenshots are saved to <code>workspace/uploads</code> and shown right in the chat. Other presets fill in the form for you:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Preset</th><th>Transport</th><th>What it adds</th></tr></thead>
+            <tbody>
+              <tr><td><code>playwright</code></td><td>stdio</td><td>Headless Chromium browser: pages, clicks, forms, console, network, screenshots (preinstalled)</td></tr>
+              <tr><td><code>filesystem</code></td><td>stdio</td><td>File tools restricted to the workspace folder (via <code>@modelcontextprotocol/server-filesystem</code>)</td></tr>
+              <tr><td><code>memory</code></td><td>stdio</td><td>Knowledge-graph memory server (<code>@modelcontextprotocol/server-memory</code>)</td></tr>
+              <tr><td><code>sequential-thinking</code></td><td>stdio</td><td>Structured step-by-step reasoning helper</td></tr>
+              <tr><td><code>everything</code></td><td>stdio</td><td>Reference test server with sample tools and resources</td></tr>
+              <tr><td><code>btc-observer</code></td><td>HTTP</td><td>Remote BTC analytics MCP endpoint</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Presets are shortcuts for the form: press a preset, check the fields, press <strong>Check</strong> to see the tool list and then <strong>Save</strong>.</p>
+
+        <h2 id="connect">How to connect an MCP server</h2>
+        <h3>Option A — ask the agent in chat</h3>
+        <ol>
+          <li>Write what you need, for example: “Connect the memory MCP server” or “Install an MCP server for git”.</li>
+          <li>The model calls <code>propose_mcp</code> and a confirmation card appears in the chat.</li>
+          <li>Review the command or URL and the key names, then press <strong>Connect</strong> (or <strong>Cancel</strong> — then nothing is saved or started).</li>
+          <li>After connecting, the card turns green: “Connected: tools — N”, and the agent can use the new tools on the next step.</li>
+        </ol>
+        <p>To disconnect, ask “Remove MCP server memory” — the agent calls <code>remove_mcp</code>, shows a confirmation card and deletes the server only after you press <strong>Delete</strong>.</p>
+        <h3>Option B — configure it manually</h3>
+        <ol>
+          <li>Open <strong>Settings → MCP</strong>.</li>
+          <li>Pick a preset or fill <strong>+ Add MCP server</strong>: <em>Name</em>, <em>Transport</em> (<code>stdio</code> or <code>HTTP</code>), then <em>Command</em> and <em>Arguments</em> (one per line) plus <em>Environment</em> (<code>KEY=VALUE</code>) for stdio, or <em>URL</em> and <em>Headers</em> (<code>Name: value</code>) for HTTP.</li>
+          <li>Press <strong>Check</strong> — the agent connects and shows the tools it found.</li>
+          <li>Press <strong>Save</strong>. On the server card you can toggle the whole server, disable individual tools, edit it, check it again or delete it.</li>
+        </ol>
+        <p>Example of a minimal stdio server configuration (the <code>git</code> preset is not built in, so add it manually to get git tools):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="Name: git&#10;Transport: stdio&#10;Command: uvx&#10;Arguments:&#10;  mcp-server-git">Copy</button><pre><code>Name: git
+Transport: stdio
+Command: uvx
+Arguments:
+  mcp-server-git</code></pre></div>
+
+        <h2 id="examples">Real examples</h2>
+        <ul>
+          <li><strong>Browser (already on).</strong> Ask: “Open example.com and take a screenshot”. The agent uses the Playwright MCP tools, saves the screenshot to the workspace and displays it in the chat.</li>
+          <li><strong>Memory.</strong> Connect the <code>memory</code> preset; the agent gets knowledge-graph tools to store and retrieve notes that persist across chats.</li>
+          <li><strong>Git.</strong> Connect <code>uvx mcp-server-git</code>; the agent gets <code>mcp_git_git_status</code>, <code>git_log</code>, <code>git_diff_unstaged</code>, <code>git_add</code>, <code>git_commit</code>, <code>git_branch</code>, <code>git_show</code>, <code>git_merge</code> and more. Two practical notes: <code>repo_path</code> is relative to the workspace without the <code>workspace/</code> prefix (use <code>my-project</code>, not <code>workspace/my-project</code>), and <code>git_branch</code> requires <code>branch_type</code>: <code>local</code>, <code>remote</code> or <code>all</code>. MCP git does local operations only — push with shell <code>git push</code> and an SSH key added in Settings → Git.</li>
+          <li><strong>Remote HTTP.</strong> The <code>btc-observer</code> preset points to a public MCP endpoint; for private APIs add an <code>Authorization: Bearer …</code> header in the Headers field.</li>
+          <li><strong>Your own server.</strong> Any executable that speaks MCP over stdio (<code>python3 my_server.py</code>, <code>npx my-mcp</code>) or a streamable HTTP endpoint works without changing the agent.</li>
+        </ul>
+
+        <h2 id="security">Security: sandbox, keys and confirmation</h2>
+        <ul>
+          <li><strong>Third-party code runs as sandbox.</strong> With Shell isolation ON, a stdio MCP server is launched as the unprivileged <code>sandbox</code> user. It can work in the workspace, but cannot read <code>.env</code> or <code>data/</code> (API keys, chats, settings).</li>
+          <li><strong>Secrets stay with the process.</strong> Environment variables from the <code>env</code> field are passed only to that MCP server; the confirmation card shows only key names, and saved values are masked in Settings.</li>
+          <li><strong>You approve every install by default.</strong> The model cannot silently add a server: it proposes, you press Connect. Keep confirmation on unless you fully trust the model and the sources it pulls servers from.</li>
+          <li><strong>Disable what you do not use.</strong> Individual tools can be switched off; deleting the server removes its tools from the prompt immediately.</li>
+          <li><strong>Prefer trusted servers.</strong> An MCP server is an executable you grant tool access to. Check the command/URL in the card before connecting; do not put passwords or tokens into the <code>reason</code> field.</li>
+        </ul>
+
+        <h2 id="tune">Keep context small, especially with local models</h2>
+        <p>Every MCP tool adds its name, description and argument hint to the system prompt. A server with dozens of tools can double the prompt size and make a small Ollama model choose the wrong tool. In <strong>Settings → MCP</strong>, open a server card and uncheck tools you do not need; disable entire servers when they are not in use. For local models also keep the dialog context short (0–2 messages) and the step limit at 5–8 — see the <a href="/ollama/">Ollama guide</a> for tuning details.</p>
+
+        <h2 id="fix">Common issues and fixes</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Check says “Command is required for stdio” / “URL http(s):// is required for HTTP”</td><td>A required field is empty</td><td>Fill Command + Arguments for stdio, or a full http(s) URL for HTTP, then press Check again</td></tr>
+              <tr><td>stdio server fails to start</td><td>Wrong command/args, package not downloaded yet, missing env variable</td><td>Use <code>npx</code>, <code>uvx</code> or <code>python3</code> (all present in the image), check spelling, try Check again; the first <code>npx</code>/<code>uvx</code> run needs internet and can take a few seconds</td></tr>
+              <tr><td>Card turns orange: “Saved, but failed to start: …”</td><td>The config was saved, but the server did not start during the connection check</td><td>Open Settings → MCP, read the error on the server card, fix the command/URL/env and press Check, or delete the server</td></tr>
+              <tr><td>Server connects but shows 0 tools</td><td>Wrong package or command that does not expose MCP tools</td><td>Verify the command and version; press Check on the saved server</td></tr>
+              <tr><td>The model does not call MCP tools</td><td>Tools are disabled, there are too many of them, or the model is weak</td><td>Enable only the needed tools; keep context short; name the action explicitly (“use mcp_git_git_status with repo_path demo-repo”)</td></tr>
+              <tr><td>HTTP server returns 404 or timeout</td><td>Wrong URL path, server is down, missing auth header</td><td>Some servers require a path like <code>/mcp</code>; check that the URL is reachable from inside the container and add the required header</td></tr>
+              <tr><td>Git MCP tool errors about the path or branch</td><td><code>repo_path</code> includes <code>workspace/</code>, or <code>branch_type</code> is missing</td><td>Pass <code>repo_path</code> relative to the workspace (e.g. <code>demo-repo</code>) and <code>branch_type: "local"</code> (or <code>remote</code> / <code>all</code>); push through shell git</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="try">Try it yourself</h2>
+        <p>Start the agent, open the chat and ask it to connect a server — the Playwright browser is already there, and the memory preset is one sentence away. Installation is four commands:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/ollama/">Ollama guide</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">↗</span></a>
+        </div>
+        <p class="article-note">Want to run MCP servers with a completely local model? Start with the <a href="/ollama/">Ollama guide</a> — and keep only the tools you really need enabled.</p>
+
+        <h2 id="next">What to read next</h2>
+        <ul>
+          <li><a href="/ollama/">How to run a local AI agent on Ollama in Docker</a> — install, connect and tune local models.</li>
+          <li><a href="/how-it-works/#mcp">How AI Agent Terminal works — MCP section</a> — how MCP fits into the agent loop.</li>
+          <li><a href="/#mcp">MCP servers on the main page</a> — the short overview and screenshots.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/"><span class="arr" aria-hidden="true">←</span> Back to home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Guides</div>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/mcp/">MCP server guide</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/#install">Install</a>
+          <a href="/#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#what">What is MCP</a>
+          <a href="#presets">Presets</a>
+          <a href="#connect">Connect a server</a>
+          <a href="#security">Security</a>
+          <a href="#fix">Fixes</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "What is an MCP server and how to connect one",
+      "description": "MCP servers explained in plain language: what the Model Context Protocol is, stdio vs HTTP, presets and Playwright MCP, connecting servers in chat or Settings, security with sandbox isolation and fixing common errors.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/mcp/",
+      "mainEntityOfPage": "https://aiagentterminal.space/mcp/",
+      "image": "https://aiagentterminal.space/assets/og.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Docker (Linux, macOS, Windows)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aiagentterminal.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MCP server guide",
+          "item": "https://aiagentterminal.space/mcp/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261217f"></script>
+</body>
+</html>

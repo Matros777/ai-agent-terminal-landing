@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Локальный ИИ-агент на Ollama: пошаговый гайд в Docker</title>
+  <meta name="description" content="Как запустить локального ИИ-агента на Ollama: установка, модель qwen2.5, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
+  <meta name="keywords" content="локальный ии агент ollama, ollama ии агент, как подключить ollama к docker, ollama api docker, qwen2.5 агент, ollama rtx 3050 4 гб, локальный ии агент без видеокарты, host.docker.internal ollama, ollama вызов инструментов">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ru/ollama/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ollama/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ollama/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ollama/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/ollama/">
+  <meta property="og:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
+  <meta property="og:description" content="Как запустить локального ИИ-агента на Ollama: установка, модель qwen2.5, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Terminal — как запустить локального ИИ-агента на Ollama в Docker">
+  <meta property="article:published_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
+  <meta name="twitter:description" content="Как запустить локального ИИ-агента на Ollama: установка, модель qwen2.5, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218d">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ollama/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Гайд по Ollama</span>
+      </nav>
+      <div class="kicker">ГАЙД ПО OLLAMA</div>
+      <h1>Как запустить локального ИИ-агента на Ollama <span class="grad-text">в Docker</span></h1>
+      <p class="lead">Ollama отдаёт открытые модели на вашем компьютере через OpenAI-совместимый API. В этом гайде — как пошагово подключить её к AI Agent Terminal: от установки Ollama и загрузки модели до настройки небольшой модели на видеокарте 4 ГБ и разбора частых ошибок.</p>
+      <div class="article-meta">
+        <span>Обновлено 18.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/ollama-guide.svg" alt="Две ламы в чёрно-белом линейном стиле: одна держит стопку листов, вторая работает за ноутбуком с терминалом — локальный ИИ-агент на Ollama" width="960" height="600">
+        <figcaption>Один контейнер, одна локальная модель: чаты, файлы и инструменты остаются на вашей машине.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="Содержание">
+        <div class="toc-title">Содержание</div>
+        <a href="#what">Зачем Ollama</a>
+        <a href="#install">1. Установка Ollama</a>
+        <a href="#model">2. Загрузка модели</a>
+        <a href="#connect">3. Подключение к агенту</a>
+        <a href="#gpu">Слабое железо и 4 ГБ</a>
+        <a href="#tune">Настройка моделей</a>
+        <a href="#security">Что остаётся локально</a>
+        <a href="#fix">Частые проблемы и решения</a>
+        <a href="#try">Попробовать</a>
+        <a href="#next">Что почитать дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro"><strong>Ollama</strong> запускает открытые языковые модели на вашем компьютере и отдаёт их через OpenAI-совместимый API. <strong>AI Agent Terminal</strong> может использовать этот API как «мозг»: все 35 встроенных инструментов, память, браузер Playwright, cron и Telegram остаются на месте, а на каждый запрос отвечает модель на вашем железе — без облачного ключа и подписки. В этом гайде — весь путь: установка Ollama, загрузка модели, подключение к Docker-контейнеру, настройка под слабое железо и разбор частых ошибок.</p>
+
+        <h2 id="what">Зачем нужен ИИ-агент на Ollama</h2>
+        <p>Локальная модель убирает две привычные зависимости ИИ-агента: API-ключ и ежемесячный счёт. Ollama загружает квантованные открытые модели, запускает их на CPU или GPU и поднимает <code>/v1</code>-эндпоинт, говорящий на том же протоколе, что и OpenAI. Для агента это просто ещё один провайдер — тот же цикл ReAct, инструменты и память работают так же, как с облачной моделью.</p>
+        <ul>
+          <li><strong>Приватность по умолчанию.</strong> Запросы и результаты инструментов идут из контейнера агента в Ollama на вашей машине — и никуда больше.</li>
+          <li><strong>Без API-ключа и лимитов.</strong> Ни квот, ни оплаты за токены, ни регистрации.</li>
+          <li><strong>Работает офлайн.</strong> После загрузки модели агент может работать без интернета (кроме инструментов, которым нужна сеть).</li>
+          <li><strong>Не требуется нативный function calling.</strong> AI Agent Terminal описывает инструменты обычным JSON в промпте, поэтому даже небольшие модели без поддержки OpenAI function calling справляются с циклом агента.</li>
+        </ul>
+        <div class="callout"><strong>Локально или облако — выбираете под чат.</strong> Можно держать бесплатную облачную модель (например, ASI1) для сложных рассуждений и переключаться на модель Ollama для приватных задач. Оба варианта — в выборе модели в поле ввода.</div>
+
+        <h2 id="install">1. Установите Ollama</h2>
+        <p>Ставьте Ollama на ту машину, где хотите использовать CPU или GPU: тот же ПК с Docker или другой компьютер в локальной сети. В Linux официальный установщик одной строкой поднимает сервис:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://ollama.com/install.sh | sh">Копировать</button><pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre></div>
+        <p>В Windows и macOS скачайте установщик с <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>. После установки проверьте, что сервис запущен — по умолчанию он слушает <code>http://localhost:11434</code>:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama --version&#10;ollama list">Копировать</button><pre><code>ollama --version
+ollama list</code></pre></div>
+        <p>Вторая команда показывает уже скачанные модели; на чистой установке список пустой.</p>
+
+        <h2 id="model">2. Скачайте модель</h2>
+        <p>Выбирайте размер модели под своё железо. <code>qwen2.5:7b</code> — хороший баланс следования инструкциям и работы с инструментами для 16 ГБ RAM или 8 ГБ VRAM; компактные модели 3–4B — правильный выбор для видеокарты с 4 ГБ или ноутбука с 8 ГБ RAM:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b">Копировать</button><pre><code>ollama pull qwen2.5:7b</code></pre></div>
+        <p>Для более слабой машины скачайте <code>qwen2.5:3b</code> или <code>llama3.2:3b</code>. Примерные требования к памяти при стандартном квантовании Q4:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Размер модели</th><th>Примеры</th><th>Память</th><th>Где работает хорошо</th></tr></thead>
+            <tbody>
+              <tr><td>3–4B</td><td><code>qwen2.5:3b</code>, <code>llama3.2:3b</code></td><td>~2–3 ГБ</td><td>4 ГБ GPU, 8 ГБ RAM — самый быстрый вариант</td></tr>
+              <tr><td>7–8B</td><td><code>qwen2.5:7b</code></td><td>~4.5–5.5 ГБ</td><td>8+ ГБ VRAM или 16 ГБ RAM на CPU; на 4 ГБ GPU идёт с частичной выгрузкой в RAM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong>Минимальная рекомендация по видеокарте — NVIDIA RTX 3050 Laptop 4 ГБ.</strong> Проверенная конфигурация, локальные модели работают хорошо. Начните с модели 3–4B — например, <code>qwen2.5:3b</code> или <code>llama3.2:3b</code>: она целиком помещается в 4 ГБ VRAM и отвечает быстро. Модель 7–8B вроде <code>qwen2.5:7b</code> тоже запустится, но Ollama частично выгрузит её в оперативную память — желательно 16 ГБ RAM, а ответы будут медленнее. Чтобы выжать максимум из этой карты, держите короткий контекст диалога (0–2 сообщения), лимит шагов 6–8 и отключите ненужные инструменты.</div>
+
+        <h2 id="connect">3. Подключите Ollama к AI Agent Terminal</h2>
+        <p>Если агент ещё не установлен, начните с <a href="/ru/#install">четырёх команд установки</a>. Затем откройте <code>http://localhost:8020</code> и подключите локальную модель:</p>
+        <ol>
+          <li>Откройте <strong>Настройки → Провайдеры</strong> и выберите пресет <strong>Ollama (local)</strong>.</li>
+          <li>Замените base URL на <code>http://host.docker.internal:11434/v1</code> — внутри контейнера <code>localhost</code> означает сам контейнер, а не ваш компьютер.</li>
+          <li>В поле API-ключа укажите любое непустое значение, например <code>ollama</code> (Ollama его не проверяет, но OpenAI-совместимые клиенты ожидают значение).</li>
+          <li>Нажмите <strong>Сохранить</strong>, затем <strong>Загрузить модели</strong>, выберите <code>qwen2.5:7b</code> (или вашу модель 3–4B) и нажмите <strong>Use</strong>.</li>
+          <li>Напишите в чате: «Который час?» или «Создай файл notes/hello.txt с коротким приветствием». Первый запрос загружает модель в память и может занять несколько секунд.</li>
+        </ol>
+        <p><strong>Примечание для Linux.</strong> Docker Desktop в Windows и macOS сам разрешает <code>host.docker.internal</code>. В Linux с Docker Engine добавьте шлюз хоста в сервис <code>agent</code> в <code>docker-compose.yml</code> и пересоздайте контейнер:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="services:&#10;  agent:&#10;    extra_hosts:&#10;      - host.docker.internal:host-gateway">Копировать</button><pre><code>services:
+  agent:
+    extra_hosts:
+      - host.docker.internal:host-gateway</code></pre></div>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker compose up -d">Копировать</button><pre><code>docker compose up -d</code></pre></div>
+        <p>Либо можно сделать Ollama провайдером по умолчанию ещё до первого запуска через <code>.env</code> в папке проекта, а затем применить изменения командой <code>docker compose up -d</code>:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen2.5:7b">Копировать</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
+LLM_API_KEY=ollama
+LLM_MODEL=qwen2.5:7b</code></pre></div>
+
+        <h2 id="gpu">Слабое железо и видеокарта на 4 ГБ</h2>
+        <p>Сам контейнер лёгкий: один процесс Python и SQLite, а headless Chromium запускается только при вызове Playwright. Требовательна только модель — здесь важны её размер и настройки:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Железо</th><th>Что тянет</th><th>Заметки</th></tr></thead>
+            <tbody>
+              <tr><td>NVIDIA RTX 3050 Laptop, 4 ГБ VRAM</td><td>Модели 3–4B целиком в VRAM; 7–8B — с частичной выгрузкой в RAM</td><td>Проверено — локальные модели работают хорошо; <code>qwen2.5:3b</code> для скорости или <code>qwen2.5:7b</code> при 16 ГБ RAM</td></tr>
+              <tr><td>Мини-ПК Intel N97, 16 ГБ RAM, только CPU</td><td>Модели 7–8B на приемлемой скорости, 3–4B быстрее</td><td>Вся установка со сборкой образа заняла ~314 секунд (~5 мин)</td></tr>
+              <tr><td>Старый ноутбук: AMD A4-3300M (2 ядра), 2.2 ГБ RAM, без GPU</td><td>Локальная модель не помещается — нужен облачный ключ (например, бесплатный ASI1)</td><td>Агент при этом отработал все 35 инструментов, файлы и shell; сборка образа — 833.6 с (~14 мин)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>На CPU локальные модели работают, но медленнее, чем на GPU. Видеокарты на 4 ГБ уже достаточно для комфортных повседневных задач — работы с файлами, веб-поиска, памяти и отчётов по расписанию, — если выбрать модель, которая помещается.</p>
+
+        <h2 id="tune">Настройка небольших моделей для надёжных вызовов инструментов</h2>
+        <ul>
+          <li><strong>Контекст диалога.</strong> <strong>Настройки → Общие → Контекст диалога</strong> (или переключатель <code>ctx</code> в поле ввода): начните с 0 или 2 сообщений. Маленькие модели теряют фокус, когда промпт забит историей.</li>
+          <li><strong>Лимит шагов.</strong> <strong>Настройки → Общие → Максимум шагов инструментов</strong>: 5–8 шагов достаточно для большинства задач и не даёт слабой модели зациклиться. По умолчанию — 10.</li>
+          <li><strong>Меньше инструментов.</strong> В <strong>Настройках → Инструменты</strong> снимите галочки с ненужных. Каждый включённый инструмент добавляет строки в системный промпт; короткий список — меньше ошибок в выборе инструментов и быстрее ответы.</li>
+          <li><strong>Короткие свои инструкции.</strong> Поле дополнений к промпту в <strong>Настройках → Общие</strong> оставьте пустым или в одну-две строки.</li>
+          <li><strong>Модель под задачу.</strong> 3–4B быстрые для простых команд и правки файлов; 7–8B лучше справляются с многошаговыми рассуждениями и цепочками инструментов. Модели с тегом <code>-instruct</code> и чат-версии надёжнее соблюдают JSON-формат.</li>
+        </ul>
+        <div class="callout"><strong>Держите контекст Ollama умеренным на слабых GPU.</strong> Большой контекст съедает VRAM и выталкивает слои модели на CPU. Если часто нужны длинные документы — обрабатывайте их облачной моделью или используйте видеокарту побольше.</div>
+
+        <h2 id="security">Что остаётся на вашей машине</h2>
+        <ul>
+          <li>Запросы, результаты инструментов и файлы остаются между контейнером агента и Ollama на вашем железе. Без телеметрии, аккаунта и внешнего AI-провайдера.</li>
+          <li>Чаты, память, API-ключи и конфигурация MCP лежат в Docker-томах (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>).</li>
+          <li>Файловые инструменты ограничены workspace, а команды shell выполняются от непривилегированного пользователя <code>sandbox</code> без доступа к <code>.env</code> и <code>data/</code> — обе защиты включены по умолчанию.</li>
+          <li>Ollama не требует API-ключа; значение в форме провайдера нужно только для формата OpenAI-совместимого клиента.</li>
+        </ul>
+
+        <h2 id="fix">Частые проблемы и решения</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
+            <tbody>
+              <tr><td>Загрузка моделей падает / connection refused</td><td>Ollama не запущена или URL указывает на <code>localhost</code> внутри контейнера</td><td>Проверьте <code>ollama list</code>; используйте <code>http://host.docker.internal:11434/v1</code>; в Linux добавьте <code>extra_hosts: host.docker.internal:host-gateway</code> и <code>docker compose up -d</code></td></tr>
+              <tr><td>Список моделей пустой</td><td>Ни одна модель ещё не скачана</td><td>Выполните <code>ollama pull qwen2.5:3b</code> (или другую модель) и нажмите <strong>Загрузить модели</strong> ещё раз</td></tr>
+              <tr><td>Модель отвечает обычным текстом вместо вызова инструментов</td><td>Слишком много контекста, инструментов или очень маленькая модель</td><td>Поставьте контекст диалога 0–2, лимит шагов 5–8, отключите лишние инструменты; попробуйте <code>qwen2.5:7b</code></td></tr>
+              <tr><td>Ответы медленные</td><td>Модель 7–8B частично выгружена на CPU при 4 ГБ GPU</td><td>Возьмите модель 3–4B, закройте тяжёлые приложения GPU, уменьшите контекст и число инструментов</td></tr>
+              <tr><td>Не хватает памяти</td><td>Модель не помещается в VRAM/RAM</td><td>Выберите модель 3B/4B или облачного провайдера вроде ASI1 с бесплатным ключом</td></tr>
+              <tr><td>Ответы обрываются или модель забывает задачу</td><td>Окна контекста не хватает на промпт</td><td>Уменьшите контекст диалога и лимит шагов или возьмите модель с большим контекстом</td></tr>
+              <tr><td><code>host.docker.internal</code> не резолвится</td><td>Docker Engine в Linux без шлюза хоста</td><td>Добавьте <code>extra_hosts</code> в <code>docker-compose.yml</code> (см. выше) или используйте LAN-IP хоста с <code>OLLAMA_HOST=0.0.0.0:11434</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="try">Попробуйте сами</h2>
+        <p>Самый быстрый способ проверить — запустить агент и направить его на Ollama. Нужен только Docker; установка — четыре команды:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/ru/#install">Установка в 4 команды <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
+        </div>
+        <p class="article-note">Уже запущено? Попросите агента обновить контейнер командой <code>cd ai-agent-terminal &amp;&amp; git pull &amp;&amp; docker compose up -d --build</code> — или следуйте <a href="/ru/how-it-works/#update">инструкции по обновлению</a>.</p>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/mcp/">Что такое MCP-сервер и как его подключить</a> — дайте агенту браузер, память, файлы, git или удалённые инструменты.</li>
+          <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> — цикл агента, 35 инструментов, безопасность и честные ограничения.</li>
+          <li><a href="/ru/#models">Локальные модели на главной</a> — короткая версия для нетерпеливых.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">←</span> Вернуться на главную</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/ollama/">Гайд по Ollama</a>
+          <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+          <a href="/ru/#install">Установка</a>
+          <a href="/ru/#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На странице</div>
+          <a href="#what">Зачем Ollama</a>
+          <a href="#connect">Подключить Ollama</a>
+          <a href="#gpu">Видеокарта 4 ГБ</a>
+          <a href="#tune">Настройка моделей</a>
+          <a href="#fix">Ошибки</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Как запустить локального ИИ-агента на Ollama в Docker",
+      "description": "Пошаговый гайд: как запустить локального ИИ-агента на Ollama в Docker — установка Ollama, модель qwen2.5 или 3–4B, подключение через host.docker.internal, настройка на слабом железе и RTX 3050 Laptop 4 ГБ, решение частых ошибок.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/ollama/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/ollama/",
+      "image": "https://aiagentterminal.space/assets/og-ru.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Docker (Linux, macOS, Windows)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://aiagentterminal.space/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайд по Ollama",
+          "item": "https://aiagentterminal.space/ru/ollama/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261217f"></script>
+</body>
+</html>
