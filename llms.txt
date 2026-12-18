@@ -35,6 +35,7 @@
 ## Links
 
 - GitHub: https://github.com/Matros777/ai-agent-terminal
+- Product Hunt: https://www.producthunt.com/products/ai-agent-terminal
 - README (EN): https://github.com/Matros777/ai-agent-terminal/blob/main/README.md
 - README (RU): https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md
 - OpenClaw skill: https://clawhub.ai/matros777/ai-agent-terminal

@@ -36,14 +36,57 @@
   "tools": {
     "total": 35,
     "categories": {
-      "shell_files": ["shell", "read_file", "write_file", "edit_file", "list_dir", "search_text", "glob"],
-      "web_search": ["web_fetch", "http_get", "exa_search", "news_search", "crypto_news", "semantic_core"],
-      "crypto": ["btc_price", "btc_report", "btc_klines", "btc_etf", "btc_forecast"],
-      "media": ["generate_image", "art_search"],
-      "memory": ["remember", "recall", "forget", "chat_history"],
-      "git_tunnel": ["git_status", "git_diff", "git_commit", "ssh_tunnel"],
-      "utilities": ["datetime", "calculate"],
-      "mcp_skills_cron": ["propose_mcp", "remove_mcp", "skills_list", "skill_view", "cronjob_manage"]
+      "shell_files": [
+        "shell",
+        "read_file",
+        "write_file",
+        "edit_file",
+        "list_dir",
+        "search_text",
+        "glob"
+      ],
+      "web_search": [
+        "web_fetch",
+        "http_get",
+        "exa_search",
+        "news_search",
+        "crypto_news",
+        "semantic_core"
+      ],
+      "crypto": [
+        "btc_price",
+        "btc_report",
+        "btc_klines",
+        "btc_etf",
+        "btc_forecast"
+      ],
+      "media": [
+        "generate_image",
+        "art_search"
+      ],
+      "memory": [
+        "remember",
+        "recall",
+        "forget",
+        "chat_history"
+      ],
+      "git_tunnel": [
+        "git_status",
+        "git_diff",
+        "git_commit",
+        "ssh_tunnel"
+      ],
+      "utilities": [
+        "datetime",
+        "calculate"
+      ],
+      "mcp_skills_cron": [
+        "propose_mcp",
+        "remove_mcp",
+        "skills_list",
+        "skill_view",
+        "cronjob_manage"
+      ]
     }
   },
   "providers": [
@@ -64,6 +107,7 @@
   },
   "sameAs": [
     "https://github.com/Matros777/ai-agent-terminal",
+    "https://www.producthunt.com/products/ai-agent-terminal",
     "https://clawhub.ai/matros777/ai-agent-terminal",
     "https://x402-ai-agent.space/blog/ai-agent-terminal"
   ],
