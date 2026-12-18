@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Локальный ИИ-агент в Docker — бесплатно, 35 инструментов</title>
-  <meta name="description" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Работает с Ollama. Open source, установка в 4 команды.">
+  <title>Локальный ИИ-агент в одном Docker — 35 инструментов, MCP</title>
+  <meta name="description" content="Локальный ИИ-агент в одном Docker: 35 инструментов, MCP, Playwright, Telegram и cron. Работает с Ollama и слабыми локальными моделями. Установка в 4 команды.">
   <meta name="keywords" content="локальный ии агент, ии агент docker, self-hosted ии агент, ии агент на пк, бесплатный локальный ии агент, mcp сервер, playwright агент, ии агент telegram, cron агент, ollama агент, open source ии агент, ai agent terminal">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="AI Agent Terminal">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/ru/">
-  <meta property="og:title" content="Локальный ИИ-агент в Docker — бесплатно, 35 инструментов">
-  <meta property="og:description" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Работает с Ollama. Open source, установка в 4 команды.">
+  <meta property="og:title" content="Локальный ИИ-агент в одном Docker — 35 инструментов, MCP">
+  <meta property="og:description" content="Локальный ИИ-агент в одном Docker: 35 инструментов, MCP, Playwright, Telegram и cron. Работает с Ollama и слабыми локальными моделями. Установка в 4 команды.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI Agent Terminal — локальный ИИ-агент в одном Docker-контейнере">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Локальный ИИ-агент в Docker — бесплатно, 35 инструментов">
-  <meta name="twitter:description" content="Self-hosted ИИ-агент: 35 инструментов, MCP, Playwright, Telegram-бот, cron и Ollama. Open source, установка в 4 команды.">
+  <meta name="twitter:title" content="Локальный ИИ-агент в одном Docker — 35 инструментов, MCP">
+  <meta name="twitter:description" content="Локальный ИИ-агент в одном Docker: 35 инструментов, MCP, Playwright, Telegram и cron. Работает с Ollama и слабыми локальными моделями. Установка в 4 команды.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -86,7 +86,7 @@
         <a class="btn btn-ghost" href="https://x402-ai-agent.space/blog/ai-agent-terminal?lang=ru" target="_blank" rel="noopener">Статья о проекте <span class="arrow">↗</span></a>
       </div>
       <div class="hero-meta">
-        <span>AGPL-3.0</span><span>·</span><span>без телеметрии</span><span>·</span><span>работает на слабом железе</span><span>·</span><span>PWA · RU / EN</span>
+        <span>v0.1.3</span><span>·</span><span>AGPL-3.0</span><span>·</span><span>без телеметрии</span><span>·</span><span>работает на слабом железе</span><span>·</span><span>PWA · RU / EN</span>
       </div>
 
       <figure class="hero-shot reveal">
@@ -372,6 +372,43 @@
     </div>
   </section>
 
+  <!-- WHO IS THIS FOR -->
+  <section id="who" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">КОМУ ПОДХОДИТ</div>
+        <h2>Для тех, кому нужен свой агент</h2>
+        <p class="lead">Если нужен рабочий агент сегодня, а не фреймворк для сборки, и хочется, чтобы чаты, ключи и файлы оставались на вашей машине.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M13 5l-2 14"/></svg></div>
+          <div class="idx">01</div>
+          <h3>Разработчикам и инди-мейкерам</h3>
+          <p>Агент читает и правит код, запускает команды в <code>workspace/</code>, работает с git, ищет в вебе — и переключается на локальную модель, когда код не должен покидать ноутбук.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 5-7"/><path d="M4 21h16"/></svg></div>
+          <div class="idx">02</div>
+          <h3>Трейдерам и крипто-аналитикам</h3>
+          <p>Встроенные инструменты BTC Observer — цена, отчёт, потоки ETF, прогноз — плюс криптоновости и отчёты по расписанию, которые приходят в Telegram вовремя.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <div class="idx">03</div>
+          <h3>Self-hosters и ценящим приватность</h3>
+          <p>Один контейнер, Docker-тома, без аккаунтов и телеметрии. С Ollama и локальной моделью всё может работать полностью офлайн.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="idx">04</div>
+          <h3>Автоматизация и небольшие команды</h3>
+          <p>Cron-задачи с отчётами, Telegram-бот, который отвечает в том же чате с историей, и MCP-серверы, чтобы подключить к агенту собственные сервисы.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- INSTALL -->
   <section id="install" class="section-line">
     <div class="wrap">
@@ -549,6 +586,18 @@
           <summary>Как настроить Telegram-бота и задачи по расписанию?</summary>
           <div class="faq-a">В Настройки → Задачи вставьте токен @BotFather, chat ID и часовой пояс, нажмите «Сохранить» и «Отправить тест». Задачи создаются по обычному cron из 5 полей (например, 0 9 * * * — каждый день в 09:00); отчёт приходит в отдельный чат интерфейса и в Telegram.</div>
         </details>
+        <details class="faq reveal">
+          <summary>Чем отличается от OpenClaw, Hermes Agent или Agent Zero?</summary>
+          <div class="faq-a">AI Agent Terminal — готовый продукт, а не многосервисный стек и не фреймворк: один лёгкий Docker-контейнер, в котором уже подключены 35 инструментов, MCP, Playwright, Telegram и cron. Не нужно собирать промпты и плагины, нет аккаунта и телеметрии. У других агентов есть сильные стороны в своих нишах — но если нужен рабочий self-hosted агент, поднимаемый четырьмя командами, этот сделан именно для этого.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>Пойдёт ли на слабом ПК без видеокарты?</summary>
+          <div class="faq-a">Да. В простое контейнер почти ничего не потребляет; с Ollama на CPU и 16 ГБ RAM модели 7–8B вроде qwen2.5:7b вполне работоспособны, а 3–4B отвечают заметно быстрее. GPU не обязателен. Короткий контекст (ctx 2–16), меньше шагов и меньше инструментов делают небольшие модели гораздо надёжнее.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>Нужно ли что-то собирать руками?</summary>
+          <div class="faq-a">Нет. В образе уже есть Python 3.12, Node.js 22, Playwright с headless Chromium, ffmpeg, ImageMagick и все 35 инструментов. Установка — четыре команды: git clone, копия .env.example в .env, docker compose up -d --build, открыть http://localhost:8020. Схемы инструментов и MCP-серверы настраивать не нужно.</div>
+        </details>
       </div>
     </div>
   </section>
@@ -623,7 +672,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "AI Agent Terminal",
-      "description": "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Работает с Ollama и локальными моделями. Open source, установка в 4 команды.",
+      "description": "Локальный ИИ-агент в одном Docker: 35 инструментов, MCP, Playwright, Telegram и cron. Работает с Ollama и слабыми локальными моделями. Установка в 4 команды.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, macOS, Windows (Docker)",
       "url": "https://aiagentterminal.space/ru/",
@@ -714,6 +763,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "В Настройки → Задачи вставьте токен @BotFather, chat ID и часовой пояс, нажмите «Сохранить» и «Отправить тест». Задачи создаются по обычному cron из 5 полей (например, 0 9 * * * — каждый день в 09:00); отчёт приходит в отдельный чат интерфейса и в Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем отличается от OpenClaw, Hermes Agent или Agent Zero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI Agent Terminal — готовый продукт, а не многосервисный стек и не фреймворк: один лёгкий Docker-контейнер, в котором уже подключены 35 инструментов, MCP, Playwright, Telegram и cron. Не нужно собирать промпты и плагины, нет аккаунта и телеметрии. У других агентов есть сильные стороны в своих нишах — но если нужен рабочий self-hosted агент, поднимаемый четырьмя командами, этот сделан именно для этого."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Пойдёт ли на слабом ПК без видеокарты?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В простое контейнер почти ничего не потребляет; с Ollama на CPU и 16 ГБ RAM модели 7–8B вроде qwen2.5:7b вполне работоспособны, а 3–4B отвечают заметно быстрее. GPU не обязателен. Короткий контекст (ctx 2–16), меньше шагов и меньше инструментов делают небольшие модели гораздо надёжнее."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли что-то собирать руками?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. В образе уже есть Python 3.12, Node.js 22, Playwright с headless Chromium, ffmpeg, ImageMagick и все 35 инструментов. Установка — четыре команды: git clone, копия .env.example в .env, docker compose up -d --build, открыть http://localhost:8020. Схемы инструментов и MCP-серверы настраивать не нужно."
           }
         }
       ]

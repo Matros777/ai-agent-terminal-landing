@@ -12,6 +12,8 @@
 - Model providers: any OpenAI-compatible endpoint — Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1.
 - Secure by default: files limited to workspace, shell runs as the sandbox user, full access is off.
 - Install: git clone → cp .env.example .env → docker compose up -d --build → http://localhost:8020.
+- Works on weak hardware: 7–8B local models via Ollama on 16 GB RAM and CPU, no GPU required; idle container uses almost nothing.
+- Latest release: v0.1.3 (December 2026) — shared workspace permissions fix, Windows one-click installer, Linux install.sh with Docker auto-setup.
 
 ## Machine-readable endpoints
 

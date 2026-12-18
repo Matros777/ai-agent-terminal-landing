@@ -166,6 +166,14 @@
         <p>To pull a local model on the host machine:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen2.5:7b</code></pre></div>
 
+        <h3 id="hardware">Works on weak hardware — no GPU required</h3>
+        <ul>
+          <li><strong>Idle cost is near zero.</strong> The container is one Python process plus static files; headless Chromium starts only when the agent actually calls a Playwright tool.</li>
+          <li><strong>16 GB RAM and a CPU are enough</strong> for 7–8B models via Ollama (for example <code>qwen2.5:7b</code>); 3–4B models answer faster. A GPU speeds things up but is optional.</li>
+          <li><strong>Small models stay reliable</strong> with short context (<code>ctx 2–16</code>), a lower step limit and fewer enabled tools — all switchable in the UI.</li>
+          <li><strong>Reference point:</strong> on a mini PC with an Intel N97 and 16 GB of RAM the whole install, image build included, took about 314 seconds.</li>
+        </ul>
+
         <h2 id="memory">Chats, memory, skills, cron and Telegram</h2>
         <ul>
           <li><strong>Chat history</strong> lives in SQLite with full-text search; the model can search old conversations with the <code>chat_history</code> tool, and the UI has a chat list and search box.</li>
