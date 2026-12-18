@@ -167,6 +167,11 @@ ollama pull qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Копировать</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
+        <h3>Если Ollama тоже запускать в Docker</h3>
+        <p>Ollama не обязательно ставить на хост — официальный Docker-образ тоже работает. Опубликуйте порт 11434 и пробросьте GPU (для режима только на CPU уберите <code>--gpus=all</code>):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama">Копировать</button><pre><code>docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama</code></pre></div>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker exec -it ollama ollama pull qwen3.5:4b">Копировать</button><pre><code>docker exec -it ollama ollama pull qwen3.5:4b</code></pre></div>
+        <p>В Docker Desktop base URL агента остаётся <code>http://host.docker.internal:11434/v1</code>. Если оба контейнера запущены в одном Docker Compose проекте, используйте имя сервиса — например, <code>http://ollama:11434/v1</code>.</p>
 
         <h2 id="gpu">Слабое железо и видеокарта на 4 ГБ</h2>
         <p>Сам контейнер лёгкий: один процесс Python и SQLite, а headless Chromium запускается только при вызове Playwright. Требовательна только модель — здесь важны её размер и настройки:</p>

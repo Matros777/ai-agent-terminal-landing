@@ -167,6 +167,11 @@ ollama pull qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Copy</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
+        <h3>Running Ollama itself in Docker</h3>
+        <p>You do not have to install Ollama on the host — the official Docker image works too. Publish port 11434 and pass the GPU (remove <code>--gpus=all</code> for a CPU-only setup):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama">Copy</button><pre><code>docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama</code></pre></div>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker exec -it ollama ollama pull qwen3.5:4b">Copy</button><pre><code>docker exec -it ollama ollama pull qwen3.5:4b</code></pre></div>
+        <p>With Docker Desktop the agent's base URL stays <code>http://host.docker.internal:11434/v1</code>. If both containers run in the same Docker Compose project, use the service name instead — for example <code>http://ollama:11434/v1</code>.</p>
 
         <h2 id="gpu">Weak hardware and a 4 GB GPU</h2>
         <p>The container itself is light — one Python process and SQLite, with headless Chromium started only when a Playwright tool is called. The only demanding part is the model, and that is where the right size and settings matter:</p>
