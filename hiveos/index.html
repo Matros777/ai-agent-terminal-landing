@@ -170,7 +170,7 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
         <h2 id="connect">5. Connect AI Agent Terminal to the rig</h2>
         <p>AI Agent Terminal runs in Docker on your main machine and talks to Ollama over HTTP. In the agent open <strong>Settings → Providers</strong>, choose <strong>Ollama (local)</strong> and set:</p>
         <ul>
-          <li><strong>Base URL:</strong> <code>http://&lt;HIVEOS-IP&gt;:11434/v1</code> — for example <code>http://192.168.1.100:11434/v1</code>. Unlike a local Ollama on the same host, here you use the rig's LAN address; <code>host.docker.internal</code> will not reach another machine.</li>
+          <li><strong>Base URL:</strong> <code>http://&lt;HIVEOS-IP&gt;:11434/v1</code> — for example <code>http://192.168.0.100:11434/v1</code>. Unlike a local Ollama on the same host, here you use the rig's LAN address; <code>host.docker.internal</code> will not reach another machine.</li>
           <li><strong>API key:</strong> any non-empty value, for example <code>ollama</code>.</li>
         </ul>
         <p>Press <strong>Save</strong>; in the provider card press <strong>Fetch models</strong> and click <strong>Add</strong> next to the model you need. Then open <strong>Settings → Models</strong> (or the model picker in the input field) and press <strong>Use</strong>. Send a short test message; the first request loads the model on the rig.</p>

@@ -170,7 +170,7 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
         <h2 id="connect">5. Подключение AI Agent Terminal к ферме</h2>
         <p>AI Agent Terminal работает в Docker на основной машине и общается с Ollama по HTTP. В агенте откройте <strong>Настройки → Провайдеры</strong>, выберите <strong>Ollama (local)</strong> и укажите:</p>
         <ul>
-          <li><strong>Base URL:</strong> <code>http://&lt;IP-ФЕРМЫ&gt;:11434/v1</code> — например, <code>http://192.168.1.100:11434/v1</code>. В отличие от Ollama на том же хосте, здесь нужен LAN-адрес фермы; <code>host.docker.internal</code> до другой машины не дойдёт.</li>
+          <li><strong>Base URL:</strong> <code>http://&lt;IP-ФЕРМЫ&gt;:11434/v1</code> — например, <code>http://192.168.0.100:11434/v1</code>. В отличие от Ollama на том же хосте, здесь нужен LAN-адрес фермы; <code>host.docker.internal</code> до другой машины не дойдёт.</li>
           <li><strong>API-ключ:</strong> любое непустое значение, например <code>ollama</code>.</li>
         </ul>
         <p>Нажмите <strong>Сохранить</strong>; в карточке провайдера нажмите <strong>Загрузить модели</strong> и <strong>Добавить</strong> рядом с нужной моделью. Затем откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода) и нажмите <strong>Использовать</strong>. Отправьте короткое тестовое сообщение — первый запрос загрузит модель на ферме.</p>

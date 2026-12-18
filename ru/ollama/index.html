@@ -157,7 +157,7 @@ ollama pull qwen3.5:9b</code></pre></div>
           <li>Укажите base URL в зависимости от того, где запущена Ollama:
             <ul>
               <li><strong>На той же машине, где Docker:</strong> <code>http://host.docker.internal:11434/v1</code> — внутри контейнера <code>localhost</code> означает сам контейнер, а не ваш компьютер. Docker Desktop в Windows/macOS разрешает это имя автоматически; в Linux добавьте <code>extra_hosts</code> (см. ниже).</li>
-              <li><strong>На другом компьютере или ферме HiveOS в локальной сети:</strong> <code>http://&lt;IP-МАШИНЫ-С-OLLAMA&gt;:11434/v1</code> — например, <code>http://192.168.1.100:11434/v1</code>. <code>host.docker.internal</code> всегда указывает на хост Docker, а не на другую машину. На той машине Ollama должна слушать все интерфейсы (<code>OLLAMA_HOST=0.0.0.0:11434</code>), а порт 11434 — быть доступен по локальной сети; подробнее в <a href="/ru/hiveos/">гайде Ollama на HiveOS</a>.</li>
+              <li><strong>На другом компьютере или ферме HiveOS в локальной сети:</strong> <code>http://&lt;IP-МАШИНЫ-С-OLLAMA&gt;:11434/v1</code> — например, <code>http://192.168.0.100:11434/v1</code>. <code>host.docker.internal</code> всегда указывает на хост Docker, а не на другую машину. На той машине Ollama должна слушать все интерфейсы (<code>OLLAMA_HOST=0.0.0.0:11434</code>), а порт 11434 — быть доступен по локальной сети; подробнее в <a href="/ru/hiveos/">гайде Ollama на HiveOS</a>.</li>
               <li><strong>Ollama в Docker на том же хосте:</strong> опубликуйте порт 11434 (<code>-p 11434:11434</code>) и используйте <code>host.docker.internal</code>, как выше; если оба контейнера в одной сети Compose — имя сервиса, например <code>http://ollama:11434/v1</code>.</li>
             </ul>
           </li>
@@ -165,6 +165,19 @@ ollama pull qwen3.5:9b</code></pre></div>
           <li>Нажмите <strong>Сохранить</strong>; в карточке провайдера нажмите <strong>Загрузить модели</strong> и <strong>Добавить</strong> рядом с <code>qwen3.5:4b</code> (или другой скачанной моделью). Затем откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода), выберите модель и нажмите <strong>Использовать</strong>.</li>
           <li>Напишите в чате: «Который час?» или «Создай файл notes/hello.txt с коротким приветствием». Первый запрос загружает модель в память и может занять несколько секунд.</li>
         </ol>
+        <h3 id="lan">Как добавить модель с сервера Ollama на другой машине (LAN)</h3>
+        <p>Это тот же порядок, что и для любого OpenAI-совместимого провайдера. Если Ollama установлена на другом компьютере или ферме HiveOS в локальной сети, используйте LAN-IP той машины:</p>
+        <ol>
+          <li>Откройте <strong>Настройки → Провайдеры</strong> и выберите пресет <strong>Ollama (local)</strong>.</li>
+          <li>Укажите понятное название провайдера (необязательно), например <code>Ollama LAN</code>.</li>
+          <li>В поле <strong>base URL</strong> впишите <code>http://192.168.0.100:11434/v1</code> — замените <code>192.168.0.100</code> на реальный LAN-IP машины, где запущена Ollama.</li>
+          <li>В поле <strong>API key</strong> укажите любое непустое значение, например <code>ollama</code>.</li>
+          <li>Нажмите <strong>Сохранить</strong>.</li>
+          <li>В появившейся карточке провайдера нажмите <strong>Загрузить модели</strong> (внизу справа) — агент запросит список моделей у <code>/v1/models</code> на том сервере.</li>
+          <li>В полученном списке нажмите <strong>Добавить</strong> рядом с нужными моделями, например <code>qwen3.5:4b</code>, <code>qwen2.5:7b</code> или <code>qwen3.5:9b</code>.</li>
+          <li>Откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода), выберите модель и нажмите <strong>Использовать</strong>.</li>
+        </ol>
+        <div class="callout"><strong>Если «Загрузить модели» падает или список пустой:</strong> на машине с Ollama проверьте, что она слушает все интерфейсы (<code>OLLAMA_HOST=0.0.0.0:11434</code>), TCP-порт 11434 открыт в локальной сети, а <code>curl http://127.0.0.1:11434/v1/models</code> возвращает скачанные модели. С машины, где работает Docker, проверьте <code>curl http://192.168.0.100:11434/v1/models</code>. Используйте реальный IP вместо <code>192.168.0.100</code>; <code>localhost</code> и <code>host.docker.internal</code> до другой машины не дойдут.</div>
         <p><strong>Примечание для Linux.</strong> Docker Desktop в Windows и macOS сам разрешает <code>host.docker.internal</code>. В Linux с Docker Engine добавьте шлюз хоста в сервис <code>agent</code> в <code>docker-compose.yml</code> и пересоздайте контейнер:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="services:&#10;  agent:&#10;    extra_hosts:&#10;      - host.docker.internal:host-gateway">Копировать</button><pre><code>services:
   agent:
@@ -175,10 +188,10 @@ ollama pull qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Копировать</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
-        <p>Если Ollama запущена на другой машине, замените <code>host.docker.internal</code> на её LAN-IP — например, <code>LLM_BASE_URL=http://192.168.1.100:11434/v1</code>.</p>
+        <p>Если Ollama запущена на другой машине, замените <code>host.docker.internal</code> на её LAN-IP — например, <code>LLM_BASE_URL=http://192.168.0.100:11434/v1</code>.</p>
         <h3>Ollama как локальный farm-провайдер через <code>.env</code></h3>
         <p>Вместо формы «Провайдеры» Ollama можно подключить как вторичного локального провайдера переменными окружения — удобно для удалённого сервера Ollama или фермы HiveOS. Перечислите уже скачанные модели через запятую:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.1.100:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b">Копировать</button><pre><code>FARM_BASE_URL=http://192.168.1.100:11434/v1
+<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.0.100:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b">Копировать</button><pre><code>FARM_BASE_URL=http://192.168.0.100:11434/v1
 FARM_API_KEY=ollama
 FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
         <p>После правки <code>.env</code> выполните <code>docker compose up -d</code>; модели появятся в выборе модели в поле ввода. <code>FARM_BASE_URL</code> — LAN-IP машины, на которой установлена Ollama; для фермы HiveOS оставьте <code>OLLAMA_HOST=0.0.0.0:11434</code> в её <code>start.sh</code>.</p>

@@ -157,7 +157,7 @@ ollama pull qwen3.5:9b</code></pre></div>
           <li>Set the base URL according to where Ollama runs:
             <ul>
               <li><strong>Same machine as Docker:</strong> <code>http://host.docker.internal:11434/v1</code> — inside the container <code>localhost</code> means the container itself, not your computer. Docker Desktop on Windows/macOS resolves it automatically; on Linux add <code>extra_hosts</code> (see below).</li>
-              <li><strong>Another computer or a HiveOS rig on the LAN:</strong> <code>http://&lt;IP-OF-OLLAMA-MACHINE&gt;:11434/v1</code> — for example <code>http://192.168.1.100:11434/v1</code>. <code>host.docker.internal</code> always points to the Docker host, not to another machine. On that machine Ollama must listen on all interfaces (<code>OLLAMA_HOST=0.0.0.0:11434</code>) and port 11434 must be reachable over the LAN — see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</li>
+              <li><strong>Another computer or a HiveOS rig on the LAN:</strong> <code>http://&lt;IP-OF-OLLAMA-MACHINE&gt;:11434/v1</code> — for example <code>http://192.168.0.100:11434/v1</code>. <code>host.docker.internal</code> always points to the Docker host, not to another machine. On that machine Ollama must listen on all interfaces (<code>OLLAMA_HOST=0.0.0.0:11434</code>) and port 11434 must be reachable over the LAN — see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</li>
               <li><strong>Ollama in Docker on the same host:</strong> publish port 11434 (<code>-p 11434:11434</code>) and use <code>host.docker.internal</code> as above; if both containers share a Compose network, use the service name, for example <code>http://ollama:11434/v1</code>.</li>
             </ul>
           </li>
@@ -165,6 +165,19 @@ ollama pull qwen3.5:9b</code></pre></div>
           <li>Press <strong>Save</strong>; in the provider card press <strong>Fetch models</strong> and click <strong>Add</strong> next to <code>qwen3.5:4b</code> (or another model you pulled). Then open <strong>Settings → Models</strong> (or the model picker in the input field), select the model and press <strong>Use</strong>.</li>
           <li>Send a message in the chat: “What time is it?” or “Create a file notes/hello.txt with a short greeting”. The first request loads the model into memory and may take a few seconds.</li>
         </ol>
+        <h3 id="lan">Adding a model from an Ollama server on another machine (LAN)</h3>
+        <p>This is the same flow as adding any OpenAI-compatible provider. If Ollama is installed on another computer or a HiveOS rig in your local network, use that machine's LAN IP:</p>
+        <ol>
+          <li>Open <strong>Settings → Providers</strong> and choose the <strong>Ollama (local)</strong> preset.</li>
+          <li>Give the provider a convenient name (optional), for example <code>Ollama LAN</code>.</li>
+          <li>Set <strong>base URL</strong> to <code>http://192.168.0.100:11434/v1</code> — replace <code>192.168.0.100</code> with the real LAN IP of the machine where Ollama runs.</li>
+          <li>Set <strong>API key</strong> to any non-empty value, for example <code>ollama</code>.</li>
+          <li>Press <strong>Save</strong>.</li>
+          <li>In the saved provider card, press <strong>Fetch models</strong> (bottom right) — the agent requests the model list from <code>/v1/models</code> on that server.</li>
+          <li>In the fetched list press <strong>Add</strong> next to the models you need, for example <code>qwen3.5:4b</code>, <code>qwen2.5:7b</code> or <code>qwen3.5:9b</code>.</li>
+          <li>Open <strong>Settings → Models</strong> (or the model picker in the input field), select the model and press <strong>Use</strong>.</li>
+        </ol>
+        <div class="callout"><strong>If Fetch models fails or the list is empty:</strong> on the Ollama machine make sure Ollama listens on all interfaces (<code>OLLAMA_HOST=0.0.0.0:11434</code>), TCP port 11434 is open on the LAN, and <code>curl http://127.0.0.1:11434/v1/models</code> returns the pulled models. From the machine running Docker, test <code>curl http://192.168.0.100:11434/v1/models</code>. Use the real IP instead of <code>192.168.0.100</code>; <code>localhost</code> and <code>host.docker.internal</code> will not reach another machine.</div>
         <p><strong>Linux note.</strong> Docker Desktop on Windows and macOS resolves <code>host.docker.internal</code> automatically. On Linux with Docker Engine, add the host gateway to the <code>agent</code> service in <code>docker-compose.yml</code> and recreate the container:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="services:&#10;  agent:&#10;    extra_hosts:&#10;      - host.docker.internal:host-gateway">Copy</button><pre><code>services:
   agent:
@@ -175,10 +188,10 @@ ollama pull qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Copy</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
-        <p>If Ollama runs on another machine, replace <code>host.docker.internal</code> with that machine's LAN IP — for example <code>LLM_BASE_URL=http://192.168.1.100:11434/v1</code>.</p>
+        <p>If Ollama runs on another machine, replace <code>host.docker.internal</code> with that machine's LAN IP — for example <code>LLM_BASE_URL=http://192.168.0.100:11434/v1</code>.</p>
         <h3>Ollama as the local farm provider via <code>.env</code></h3>
         <p>Instead of the Providers form you can register Ollama as a secondary local provider with environment variables — convenient for a remote Ollama server or a HiveOS farm. List the models you have already pulled, comma-separated:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.1.100:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b">Copy</button><pre><code>FARM_BASE_URL=http://192.168.1.100:11434/v1
+<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.0.100:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b">Copy</button><pre><code>FARM_BASE_URL=http://192.168.0.100:11434/v1
 FARM_API_KEY=ollama
 FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
         <p>After editing <code>.env</code> run <code>docker compose up -d</code>; the models will appear in the model picker in the chat input. <code>FARM_BASE_URL</code> is the LAN IP of the machine where Ollama is installed — for a HiveOS rig keep <code>OLLAMA_HOST=0.0.0.0:11434</code> in its <code>start.sh</code>.</p>
