@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261219a">
+  <link rel="stylesheet" href="/assets/style.css?v=20261219b">
 </head>
 <body>
 
@@ -149,6 +149,11 @@ exec ollama serve</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:9b&#10;ollama pull qwen3.5:4b">Copy</button><pre><code>ollama pull qwen3.5:9b
 ollama pull qwen3.5:4b</code></pre></div>
         <p><strong>Qwen 3.5 4B</strong> is a light model for quick tasks and cards with less free VRAM; <strong>Qwen 3.5 9B</strong> (or <code>qwen2.5:7b</code>) is better for reasoning and tool chains on a multi-GPU rig. With the overclock removed we tested a context of <strong>131072</strong> tokens: the server started with <code>n_ctx_slot=131072</code>, completed warm-up and returned answers with zero errors. With the overclock enabled it crashed even at 8192 — that is why step 1 matters. Keep the agent's context setting equal to or below the server value.</p>
+
+        <figure class="article-figure">
+          <img src="/assets/ollama-hiveos-start.gif" alt="Starting Ollama on HiveOS in a screen session and checking the local API on port 11434" width="960" height="540" loading="lazy" decoding="async">
+          <figcaption>Start Ollama on the rig with <code>screen -dmS ollama /home/user/ollama/start.sh</code> and check the API response.</figcaption>
+        </figure>
 
         <h2 id="start">4. Start, check and stop Ollama</h2>
         <p>Start the server in a detached <code>screen</code> session:</p>
