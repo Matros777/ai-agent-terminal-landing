@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — что такое MCP-сервер и как его подключить">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Что такое MCP-сервер простыми словами и как его подключить">
   <meta name="twitter:description" content="Что такое MCP-сервер простыми словами: как он даёт ИИ-агенту инструменты, stdio и HTTP, пресеты, подключение через чат с подтверждением и безопасность.">
@@ -200,7 +200,7 @@ Arguments:
         <ul>
           <li><strong>Браузер (уже включён).</strong> Попросите: «Открой example.com и сделай скриншот». Агент задействует инструменты Playwright MCP, сохранит скриншот в workspace и покажет его в чате.</li>
           <li><strong>Память.</strong> Подключите пресет <code>memory</code> — у агента появятся инструменты графа знаний для заметок, которые сохраняются между чатами.</li>
-          <li><strong>Git.</strong> Подключите <code>uvx mcp-server-git</code> — агент получит <code>mcp_git_git_status</code>, <code>git_log</code>, <code>git_diff_unstaged</code>, <code>git_add</code>, <code>git_commit</code>, <code>git_branch</code>, <code>git_show</code>, <code>git_merge</code> и другие. Два практических момента: <code>repo_path</code> указывается от workspace без префикса <code>workspace/</code> (пишите <code>my-project</code>, а не <code>workspace/my-project</code>), а для <code>git_branch</code> обязателен <code>branch_type</code>: <code>local</code>, <code>remote</code> или <code>all</code>. MCP git делает только локальные операции — push выполняйте через shell <code>git push</code> с SSH-ключом из Настроек → Git.</li>
+          <li><strong>Git.</strong> Подключите <code>uvx mcp-server-git</code> — агент получит <code>mcp_git_git_status</code>, <code>mcp_git_git_log</code>, <code>mcp_git_git_diff_unstaged</code>, <code>mcp_git_git_add</code>, <code>mcp_git_git_commit</code>, <code>mcp_git_git_branch</code>, <code>mcp_git_git_show</code>, <code>mcp_git_git_merge</code> и другие. Два практических момента: <code>repo_path</code> указывается от workspace без префикса <code>workspace/</code> (пишите <code>my-project</code>, а не <code>workspace/my-project</code>), а для <code>git_branch</code> обязателен <code>branch_type</code>: <code>local</code>, <code>remote</code> или <code>all</code>. MCP git делает только локальные операции — push выполняйте через shell <code>git push</code> с SSH-ключом из Настроек → Git.</li>
           <li><strong>Удалённый HTTP.</strong> Пресет <code>btc-observer</code> указывает на публичный MCP-эндпоинт; для приватных API добавьте заголовок <code>Authorization: Bearer …</code> в поле «Заголовки».</li>
           <li><strong>Свой сервер.</strong> Подойдёт любой исполняемый файл, говорящий по MCP через stdio (<code>python3 my_server.py</code>, <code>npx my-mcp</code>), или streamable HTTP-эндпоинт — код агента менять не нужно.</li>
         </ul>
@@ -317,7 +317,7 @@ docker compose up -d --build</code></pre></div>
       "mainEntityOfPage": "https://aiagentterminal.space/ru/mcp/",
       "image": "https://aiagentterminal.space/assets/og-ru.png",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",

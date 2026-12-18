@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — как запустить локального ИИ-агента на Ollama в Docker">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
   <meta name="twitter:description" content="Как запустить локального ИИ-агента на Ollama: установка, модель Qwen 3.5 4B, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
@@ -156,7 +156,7 @@ ollama pull qwen3.5:9b</code></pre></div>
           <li>Откройте <strong>Настройки → Провайдеры</strong> и выберите пресет <strong>Ollama (local)</strong>.</li>
           <li>Замените base URL на <code>http://host.docker.internal:11434/v1</code> — внутри контейнера <code>localhost</code> означает сам контейнер, а не ваш компьютер.</li>
           <li>В поле API-ключа укажите любое непустое значение, например <code>ollama</code> (Ollama его не проверяет, но OpenAI-совместимые клиенты ожидают значение).</li>
-          <li>Нажмите <strong>Сохранить</strong>, затем <strong>Загрузить модели</strong>, выберите <code>qwen3.5:4b</code> (или другую скачанную модель) и нажмите <strong>Use</strong>.</li>
+          <li>Нажмите <strong>Сохранить</strong>; в карточке провайдера нажмите <strong>Загрузить модели</strong> и <strong>Добавить</strong> рядом с <code>qwen3.5:4b</code> (или другой скачанной моделью). Затем откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода), выберите модель и нажмите <strong>Использовать</strong>.</li>
           <li>Напишите в чате: «Который час?» или «Создай файл notes/hello.txt с коротким приветствием». Первый запрос загружает модель в память и может занять несколько секунд.</li>
         </ol>
         <p><strong>Примечание для Linux.</strong> Docker Desktop в Windows и macOS сам разрешает <code>host.docker.internal</code>. В Linux с Docker Engine добавьте шлюз хоста в сервис <code>agent</code> в <code>docker-compose.yml</code> и пересоздайте контейнер:</p>
@@ -193,8 +193,8 @@ LLM_MODEL=qwen3.5:4b</code></pre></div>
 
         <h2 id="tune">Настройка небольших моделей для надёжных вызовов инструментов</h2>
         <ul>
-          <li><strong>Контекст диалога.</strong> <strong>Настройки → Общие → Контекст диалога</strong> (или переключатель <code>ctx</code> в поле ввода): начните с 0 или 2 сообщений. Маленькие модели теряют фокус, когда промпт забит историей.</li>
-          <li><strong>Лимит шагов.</strong> <strong>Настройки → Общие → Максимум шагов инструментов</strong>: 5–8 шагов достаточно для большинства задач и не даёт слабой модели зациклиться. По умолчанию — 10.</li>
+          <li><strong>Контекст диалога.</strong> <strong>Настройки → Общие → Контекст диалога → Сколько истории загружать</strong> (или <code>ctx</code> в поле ввода): начните с 0 или 2 сообщений. Маленькие модели теряют фокус, когда промпт забит историей.</li>
+          <li><strong>Лимит шагов.</strong> <strong>Настройки → Общие → Лимит шагов инструментов</strong>: 5–8 шагов достаточно для большинства задач и не даёт слабой модели зациклиться. По умолчанию — 10.</li>
           <li><strong>Меньше инструментов.</strong> В <strong>Настройках → Инструменты</strong> снимите галочки с ненужных. Каждый включённый инструмент добавляет строки в системный промпт; короткий список — меньше ошибок в выборе инструментов и быстрее ответы.</li>
           <li><strong>Короткие свои инструкции.</strong> Поле дополнений к промпту в <strong>Настройках → Общие</strong> оставьте пустым или в одну-две строки.</li>
           <li><strong>Модель под задачу.</strong> <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) быстрая и надёжная для команд, правки файлов и вызовов инструментов на карте 4 ГБ. Большие 7–9B (<code>qwen2.5:7b</code>, <code>qwen3.5:9b</code>) лучше справляются с длинными цепочками рассуждений, когда хватает RAM или VRAM. Чат-версии надёжнее соблюдают JSON-формат.</li>
@@ -215,7 +215,7 @@ LLM_MODEL=qwen3.5:4b</code></pre></div>
             <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
             <tbody>
               <tr><td>Загрузка моделей падает / connection refused</td><td>Ollama не запущена или URL указывает на <code>localhost</code> внутри контейнера</td><td>Проверьте <code>ollama list</code>; используйте <code>http://host.docker.internal:11434/v1</code>; в Linux добавьте <code>extra_hosts: host.docker.internal:host-gateway</code> и <code>docker compose up -d</code></td></tr>
-              <tr><td>Список моделей пустой</td><td>Ни одна модель ещё не скачана</td><td>Выполните <code>ollama pull qwen2.5:3b</code> (или другую модель) и нажмите <strong>Загрузить модели</strong> ещё раз</td></tr>
+              <tr><td>Список моделей пустой</td><td>Ни одна модель ещё не скачана</td><td>Выполните <code>ollama pull qwen3.5:4b</code> (или другую модель) и нажмите <strong>Загрузить модели</strong> ещё раз</td></tr>
               <tr><td>Модель отвечает обычным текстом вместо вызова инструментов</td><td>Слишком много контекста, инструментов или очень маленькая модель</td><td>Поставьте контекст диалога 0–2, лимит шагов 5–8, отключите лишние инструменты; попробуйте <code>qwen3.5:4b</code></td></tr>
               <tr><td>Ответы медленные</td><td>Модель 7–8B частично выгружена на CPU при 4 ГБ GPU</td><td>Возьмите <code>qwen3.5:4b</code>, закройте тяжёлые приложения GPU, уменьшите контекст и число инструментов</td></tr>
               <tr><td>Не хватает памяти</td><td>Модель не помещается в VRAM/RAM</td><td>Выберите <code>qwen3.5:4b</code> или облачного провайдера вроде ASI1 с бесплатным ключом</td></tr>
@@ -312,7 +312,7 @@ docker compose up -d --build</code></pre></div>
       "mainEntityOfPage": "https://aiagentterminal.space/ru/ollama/",
       "image": "https://aiagentterminal.space/assets/og-ru.png",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",

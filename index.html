@@ -557,7 +557,7 @@
               <code>http://localhost:8020</code>
               <button class="copy-btn" type="button" data-copy="http://localhost:8020">Copy</button>
             </div>
-            <p style="margin-top:12px">Settings → Providers → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter your own base URL and key → fetch models → press <strong style="color:#fff">Use</strong>.</p>
+            <p style="margin-top:12px">Settings → Providers → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter your own base URL and key → fetch models → click <strong style="color:#fff">Add</strong> → press <strong style="color:#fff">Use</strong>.</p>
           </div>
         </div>
         </div>
@@ -744,7 +744,7 @@ docker compose up -d --build</code>
         </details>
         <details class="faq reveal">
           <summary>How do I connect Ollama to AI Agent Terminal?</summary>
-          <div class="faq-a">Install Ollama on the machine that runs Docker, then pull a model — for example <code>ollama pull qwen2.5:7b</code> (or a 3–4B model for a 4 GB GPU). In the agent open Settings → Providers → Ollama, set the base URL to <code>http://host.docker.internal:11434/v1</code> and the API key to <code>ollama</code>, press Fetch models, pick the model and press Use. On Linux add <code>host.docker.internal:host-gateway</code> to <code>docker-compose.yml</code> first. Full walkthrough: <a href="/ollama/">Ollama guide</a>.</div>
+          <div class="faq-a">Install Ollama on the machine that runs Docker, then pull a model — for example <code>ollama pull qwen2.5:7b</code> (or a 3–4B model for a 4 GB GPU). In the agent open Settings → Providers → Ollama, set the base URL to <code>http://host.docker.internal:11434/v1</code> and the API key to <code>ollama</code>, press Fetch models, click Add next to the model, then open Settings → Models (or the model picker) and press Use. On Linux add <code>host.docker.internal:host-gateway</code> to <code>docker-compose.yml</code> first. Full walkthrough: <a href="/ollama/">Ollama guide</a>.</div>
         </details>
         <details class="faq reveal">
           <summary>What is an MCP server and why does an agent need one?</summary>
@@ -943,7 +943,7 @@ docker compose up -d --build</code>
           "name": "How do I connect Ollama to AI Agent Terminal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Install Ollama on the machine that runs Docker, then pull a model such as qwen2.5:7b (or a 3–4B model for a 4 GB GPU). In the agent open Settings → Providers → Ollama, set the base URL to http://host.docker.internal:11434/v1 and the API key to ollama, press Fetch models, choose the model and press Use. On Linux add host.docker.internal:host-gateway to docker-compose.yml. Full guide: https://aiagentterminal.space/ollama/"
+            "text": "Install Ollama on the machine that runs Docker, then pull a model such as qwen2.5:7b (or a 3–4B model for a 4 GB GPU). In the agent open Settings → Providers → Ollama, set the base URL to http://host.docker.internal:11434/v1 and the API key to ollama, press Fetch models, click Add next to the model, then open Settings → Models (or the model picker) and press Use. On Linux add host.docker.internal:host-gateway to docker-compose.yml. Full guide: https://aiagentterminal.space/ollama/"
           }
         },
         {

@@ -557,7 +557,7 @@
               <code>http://localhost:8020</code>
               <button class="copy-btn" type="button" data-copy="http://localhost:8020">Копировать</button>
             </div>
-            <p style="margin-top:12px">Настройки → Провайдеры → выберите пресет (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) или вставьте свой base URL и ключ → загрузите модели → нажмите <strong style="color:#fff">Use</strong>.</p>
+            <p style="margin-top:12px">Настройки → Провайдеры → выберите пресет (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) или вставьте свой base URL и ключ → загрузите модели → нажмите <strong style="color:#fff">Добавить</strong> → <strong style="color:#fff">Использовать</strong>.</p>
           </div>
         </div>
         </div>
@@ -744,7 +744,7 @@ docker compose up -d --build</code>
         </details>
         <details class="faq reveal">
           <summary>Как подключить Ollama к AI Agent Terminal?</summary>
-          <div class="faq-a">Установите Ollama на машину с Docker и скачайте модель — например, <code>ollama pull qwen2.5:7b</code> (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL <code>http://host.docker.internal:11434/v1</code> и API-ключ <code>ollama</code>, нажмите «Загрузить модели», выберите модель и нажмите Use. В Linux сначала добавьте <code>host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>. Пошаговый гайд: <a href="/ru/ollama/">Ollama</a>.</div>
+          <div class="faq-a">Установите Ollama на машину с Docker и скачайте модель — например, <code>ollama pull qwen2.5:7b</code> (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL <code>http://host.docker.internal:11434/v1</code> и API-ключ <code>ollama</code>, нажмите «Загрузить модели», нажмите «Добавить» рядом с моделью, затем откройте Настройки → Модели (или выбор модели) и нажмите «Использовать». В Linux сначала добавьте <code>host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>. Пошаговый гайд: <a href="/ru/ollama/">Ollama</a>.</div>
         </details>
         <details class="faq reveal">
           <summary>Что такое MCP-сервер и зачем он агенту?</summary>
@@ -943,7 +943,7 @@ docker compose up -d --build</code>
           "name": "Как подключить Ollama к AI Agent Terminal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Установите Ollama на машину с Docker и скачайте модель, например qwen2.5:7b (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL http://host.docker.internal:11434/v1 и API-ключ ollama, нажмите «Загрузить модели», выберите модель и нажмите Use. В Linux добавьте host.docker.internal:host-gateway в docker-compose.yml. Пошаговый гайд: https://aiagentterminal.space/ru/ollama/"
+            "text": "Установите Ollama на машину с Docker и скачайте модель, например qwen2.5:7b (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL http://host.docker.internal:11434/v1 и API-ключ ollama, нажмите «Загрузить модели», нажмите «Добавить» рядом с моделью, затем откройте Настройки → Модели (или выбор модели) и нажмите «Использовать». В Linux добавьте host.docker.internal:host-gateway в docker-compose.yml. Пошаговый гайд: https://aiagentterminal.space/ru/ollama/"
           }
         },
         {

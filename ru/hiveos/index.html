@@ -27,7 +27,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — гайд по Ollama на HiveOS">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ollama на HiveOS: локальные ИИ-модели на майнинг-ферме с GPU">
   <meta name="twitter:description" content="Как запустить Ollama на HiveOS: снять разгон, поднять сервер через screen и start.sh, скачать Qwen 3.5, выбрать контекст и подключить ИИ-агента по LAN.">
@@ -173,7 +173,7 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
           <li><strong>Base URL:</strong> <code>http://&lt;IP-ФЕРМЫ&gt;:11434/v1</code> — например, <code>http://192.168.0.105:11434/v1</code>. В отличие от Ollama на том же хосте, здесь нужен LAN-адрес фермы; <code>host.docker.internal</code> до другой машины не дойдёт.</li>
           <li><strong>API-ключ:</strong> любое непустое значение, например <code>ollama</code>.</li>
         </ul>
-        <p>Нажмите <strong>Сохранить</strong>, затем <strong>Загрузить модели</strong>, выберите модель и нажмите <strong>Use</strong>. Отправьте короткое тестовое сообщение — первый запрос загрузит модель на ферме.</p>
+        <p>Нажмите <strong>Сохранить</strong>; в карточке провайдера нажмите <strong>Загрузить модели</strong> и <strong>Добавить</strong> рядом с нужной моделью. Затем откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода) и нажмите <strong>Использовать</strong>. Отправьте короткое тестовое сообщение — первый запрос загрузит модель на ферме.</p>
         <p>Подробнее о подключении и настройке моделей: <a href="/ru/ollama/">гайд по Ollama</a>.</p>
 
         <h2 id="mining">Переключение между майнингом и Ollama</h2>
@@ -277,7 +277,7 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
       "mainEntityOfPage": "https://aiagentterminal.space/ru/hiveos/",
       "image": "https://aiagentterminal.space/assets/og-ru.png",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",

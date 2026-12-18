@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — how to run a local AI agent on Ollama in Docker">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
   <meta name="twitter:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
@@ -156,7 +156,7 @@ ollama pull qwen3.5:9b</code></pre></div>
           <li>Go to <strong>Settings → Providers</strong> and choose the <strong>Ollama (local)</strong> preset.</li>
           <li>Change the base URL to <code>http://host.docker.internal:11434/v1</code> — inside the container <code>localhost</code> means the container itself, not your host.</li>
           <li>Set the API key to any non-empty value, for example <code>ollama</code> (Ollama does not check it, but OpenAI-compatible clients expect a value).</li>
-          <li>Press <strong>Save</strong>, then <strong>Fetch models</strong>, select <code>qwen3.5:4b</code> (or another model you pulled) and press <strong>Use</strong>.</li>
+          <li>Press <strong>Save</strong>; in the provider card press <strong>Fetch models</strong> and click <strong>Add</strong> next to <code>qwen3.5:4b</code> (or another model you pulled). Then open <strong>Settings → Models</strong> (or the model picker in the input field), select the model and press <strong>Use</strong>.</li>
           <li>Send a message in the chat: “What time is it?” or “Create a file notes/hello.txt with a short greeting”. The first request loads the model into memory and may take a few seconds.</li>
         </ol>
         <p><strong>Linux note.</strong> Docker Desktop on Windows and macOS resolves <code>host.docker.internal</code> automatically. On Linux with Docker Engine, add the host gateway to the <code>agent</code> service in <code>docker-compose.yml</code> and recreate the container:</p>
@@ -193,7 +193,7 @@ LLM_MODEL=qwen3.5:4b</code></pre></div>
 
         <h2 id="tune">Tune small models for reliable tool calls</h2>
         <ul>
-          <li><strong>Dialog context.</strong> Open <strong>Settings → General → Dialog context</strong> (or the <code>ctx</code> control in the input field) and start with 0 or 2 messages. Small models lose focus when the prompt is stuffed with history.</li>
+          <li><strong>Dialog context.</strong> Open <strong>Settings → General → Dialog context → How much history to load</strong> (or the <code>ctx</code> control in the input field) and start with 0 or 2 messages. Small models lose focus when the prompt is stuffed with history.</li>
           <li><strong>Max tool steps.</strong> <strong>Settings → General → Max tool steps</strong>: 5–8 steps is plenty for most tasks and prevents a weak model from looping. The default is 10.</li>
           <li><strong>Fewer tools.</strong> In <strong>Settings → Tools</strong> uncheck what you do not need. Every enabled tool adds lines to the system prompt; a shorter list means fewer wrong tool choices and faster answers.</li>
           <li><strong>Short custom instructions.</strong> Keep the extra instructions field in <strong>Settings → General</strong> empty or to one or two lines.</li>
@@ -215,7 +215,7 @@ LLM_MODEL=qwen3.5:4b</code></pre></div>
             <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
             <tbody>
               <tr><td>Fetch models fails / connection refused</td><td>Ollama is not running or the URL points to <code>localhost</code> inside the container</td><td>Run <code>ollama list</code>; use <code>http://host.docker.internal:11434/v1</code>; on Linux add <code>extra_hosts: host.docker.internal:host-gateway</code> and <code>docker compose up -d</code></td></tr>
-              <tr><td>Model list is empty</td><td>No model has been pulled yet</td><td>Run <code>ollama pull qwen2.5:3b</code> (or another model), then press <strong>Fetch models</strong> again</td></tr>
+              <tr><td>Model list is empty</td><td>No model has been pulled yet</td><td>Run <code>ollama pull qwen3.5:4b</code> (or another model), then press <strong>Fetch models</strong> again</td></tr>
               <tr><td>The model answers in plain text instead of calling tools</td><td>Too much context, too many tools or a very small model</td><td>Set dialog context to 0–2, max steps to 5–8, disable unused tools; try <code>qwen3.5:4b</code></td></tr>
               <tr><td>Answers are slow</td><td>7–8B model partly offloaded to CPU on a 4 GB GPU</td><td>Use <code>qwen3.5:4b</code>, close GPU-heavy apps, reduce context and tool count</td></tr>
               <tr><td>Out of memory</td><td>Model does not fit VRAM/RAM</td><td>Choose <code>qwen3.5:4b</code> or a cloud provider such as ASI1 with a free key</td></tr>
@@ -312,7 +312,7 @@ docker compose up -d --build</code></pre></div>
       "mainEntityOfPage": "https://aiagentterminal.space/ollama/",
       "image": "https://aiagentterminal.space/assets/og.png",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
