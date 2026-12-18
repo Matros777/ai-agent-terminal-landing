@@ -154,7 +154,13 @@ ollama pull qwen3.5:9b</code></pre></div>
         <p>If you have not installed the agent yet, start with the <a href="/#install">four install commands</a>. Then open <code>http://localhost:8020</code> and connect the local model:</p>
         <ol>
           <li>Go to <strong>Settings → Providers</strong> and choose the <strong>Ollama (local)</strong> preset.</li>
-          <li>Change the base URL to <code>http://host.docker.internal:11434/v1</code> — inside the container <code>localhost</code> means the container itself, not your host.</li>
+          <li>Set the base URL according to where Ollama runs:
+            <ul>
+              <li><strong>Same machine as Docker:</strong> <code>http://host.docker.internal:11434/v1</code> — inside the container <code>localhost</code> means the container itself, not your computer. Docker Desktop on Windows/macOS resolves it automatically; on Linux add <code>extra_hosts</code> (see below).</li>
+              <li><strong>Another computer or a HiveOS rig on the LAN:</strong> <code>http://&lt;IP-OF-OLLAMA-MACHINE&gt;:11434/v1</code> — for example <code>http://192.168.0.105:11434/v1</code>. <code>host.docker.internal</code> always points to the Docker host, not to another machine. On that machine Ollama must listen on all interfaces (<code>OLLAMA_HOST=0.0.0.0:11434</code>) and port 11434 must be reachable over the LAN — see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</li>
+              <li><strong>Ollama in Docker on the same host:</strong> publish port 11434 (<code>-p 11434:11434</code>) and use <code>host.docker.internal</code> as above; if both containers share a Compose network, use the service name, for example <code>http://ollama:11434/v1</code>.</li>
+            </ul>
+          </li>
           <li>Set the API key to any non-empty value, for example <code>ollama</code> (Ollama does not check it, but OpenAI-compatible clients expect a value).</li>
           <li>Press <strong>Save</strong>; in the provider card press <strong>Fetch models</strong> and click <strong>Add</strong> next to <code>qwen3.5:4b</code> (or another model you pulled). Then open <strong>Settings → Models</strong> (or the model picker in the input field), select the model and press <strong>Use</strong>.</li>
           <li>Send a message in the chat: “What time is it?” or “Create a file notes/hello.txt with a short greeting”. The first request loads the model into memory and may take a few seconds.</li>
@@ -169,6 +175,7 @@ ollama pull qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Copy</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
+        <p>If Ollama runs on another machine, replace <code>host.docker.internal</code> with that machine's LAN IP — for example <code>LLM_BASE_URL=http://192.168.0.105:11434/v1</code>.</p>
         <h3>Running Ollama itself in Docker</h3>
         <p>You do not have to install Ollama on the host — the official Docker image works too. Publish port 11434 and pass the GPU (remove <code>--gpus=all</code> for a CPU-only setup):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama">Copy</button><pre><code>docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama</code></pre></div>

@@ -154,7 +154,13 @@ ollama pull qwen3.5:9b</code></pre></div>
         <p>Если агент ещё не установлен, начните с <a href="/ru/#install">четырёх команд установки</a>. Затем откройте <code>http://localhost:8020</code> и подключите локальную модель:</p>
         <ol>
           <li>Откройте <strong>Настройки → Провайдеры</strong> и выберите пресет <strong>Ollama (local)</strong>.</li>
-          <li>Замените base URL на <code>http://host.docker.internal:11434/v1</code> — внутри контейнера <code>localhost</code> означает сам контейнер, а не ваш компьютер.</li>
+          <li>Укажите base URL в зависимости от того, где запущена Ollama:
+            <ul>
+              <li><strong>На той же машине, где Docker:</strong> <code>http://host.docker.internal:11434/v1</code> — внутри контейнера <code>localhost</code> означает сам контейнер, а не ваш компьютер. Docker Desktop в Windows/macOS разрешает это имя автоматически; в Linux добавьте <code>extra_hosts</code> (см. ниже).</li>
+              <li><strong>На другом компьютере или ферме HiveOS в локальной сети:</strong> <code>http://&lt;IP-МАШИНЫ-С-OLLAMA&gt;:11434/v1</code> — например, <code>http://192.168.0.105:11434/v1</code>. <code>host.docker.internal</code> всегда указывает на хост Docker, а не на другую машину. На той машине Ollama должна слушать все интерфейсы (<code>OLLAMA_HOST=0.0.0.0:11434</code>), а порт 11434 — быть доступен по локальной сети; подробнее в <a href="/ru/hiveos/">гайде Ollama на HiveOS</a>.</li>
+              <li><strong>Ollama в Docker на том же хосте:</strong> опубликуйте порт 11434 (<code>-p 11434:11434</code>) и используйте <code>host.docker.internal</code>, как выше; если оба контейнера в одной сети Compose — имя сервиса, например <code>http://ollama:11434/v1</code>.</li>
+            </ul>
+          </li>
           <li>В поле API-ключа укажите любое непустое значение, например <code>ollama</code> (Ollama его не проверяет, но OpenAI-совместимые клиенты ожидают значение).</li>
           <li>Нажмите <strong>Сохранить</strong>; в карточке провайдера нажмите <strong>Загрузить модели</strong> и <strong>Добавить</strong> рядом с <code>qwen3.5:4b</code> (или другой скачанной моделью). Затем откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода), выберите модель и нажмите <strong>Использовать</strong>.</li>
           <li>Напишите в чате: «Который час?» или «Создай файл notes/hello.txt с коротким приветствием». Первый запрос загружает модель в память и может занять несколько секунд.</li>
@@ -169,6 +175,7 @@ ollama pull qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Копировать</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
+        <p>Если Ollama запущена на другой машине, замените <code>host.docker.internal</code> на её LAN-IP — например, <code>LLM_BASE_URL=http://192.168.0.105:11434/v1</code>.</p>
         <h3>Если Ollama тоже запускать в Docker</h3>
         <p>Ollama не обязательно ставить на хост — официальный Docker-образ тоже работает. Опубликуйте порт 11434 и пробросьте GPU (для режима только на CPU уберите <code>--gpus=all</code>):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama">Копировать</button><pre><code>docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama</code></pre></div>

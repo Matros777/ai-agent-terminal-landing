@@ -265,7 +265,7 @@
           <div class="code-block"><span class="cy">LLM_BASE_URL</span>=http://host.docker.internal:<span class="mg">11434</span>/v1
 <span class="cy">LLM_API_KEY</span>=ollama
 <span class="cy">LLM_MODEL</span>=qwen2.5:7b</div>
-          <p class="mini-caption">Linux: укажите IP хоста или добавьте <code>host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>. Модель — с поддержкой tool-calling, например <code>ollama pull qwen2.5:7b</code>.</p>
+          <p class="mini-caption">Ollama на другом ПК или ферме? Укажите её LAN-IP вместо <code>host.docker.internal</code>. Linux с Docker Engine: добавьте <code>host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>. Пример модели: <code>ollama pull qwen3.5:4b</code>.</p>
           <div class="provider-chips">
             <span>Ollama</span><span>LM Studio</span><span>vLLM</span><span>llama.cpp</span><span>DeepSeek</span><span>OpenRouter</span><span>Groq</span><span>ASI1</span>
           </div>
@@ -744,7 +744,7 @@ docker compose up -d --build</code>
         </details>
         <details class="faq reveal">
           <summary>Как подключить Ollama к AI Agent Terminal?</summary>
-          <div class="faq-a">Установите Ollama на машину с Docker и скачайте модель — например, <code>ollama pull qwen2.5:7b</code> (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL <code>http://host.docker.internal:11434/v1</code> и API-ключ <code>ollama</code>, нажмите «Загрузить модели», нажмите «Добавить» рядом с моделью, затем откройте Настройки → Модели (или выбор модели) и нажмите «Использовать». В Linux сначала добавьте <code>host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>. Пошаговый гайд: <a href="/ru/ollama/">Ollama</a>.</div>
+          <div class="faq-a">Установите Ollama на машину с Docker и скачайте модель — например, <code>ollama pull qwen2.5:7b</code> (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL <code>http://host.docker.internal:11434/v1</code>, если Ollama на той же машине, что и Docker, или <code>http://&lt;IP-машины-с-Ollama&gt;:11434/v1</code>, если она на другом ПК или ферме HiveOS, и API-ключ <code>ollama</code>, нажмите «Загрузить модели», нажмите «Добавить» рядом с моделью, затем откройте Настройки → Модели (или выбор модели) и нажмите «Использовать». В Linux сначала добавьте <code>host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>. Пошаговый гайд: <a href="/ru/ollama/">Ollama</a>.</div>
         </details>
         <details class="faq reveal">
           <summary>Что такое MCP-сервер и зачем он агенту?</summary>
@@ -943,7 +943,7 @@ docker compose up -d --build</code>
           "name": "Как подключить Ollama к AI Agent Terminal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Установите Ollama на машину с Docker и скачайте модель, например qwen2.5:7b (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL http://host.docker.internal:11434/v1 и API-ключ ollama, нажмите «Загрузить модели», нажмите «Добавить» рядом с моделью, затем откройте Настройки → Модели (или выбор модели) и нажмите «Использовать». В Linux добавьте host.docker.internal:host-gateway в docker-compose.yml. Пошаговый гайд: https://aiagentterminal.space/ru/ollama/"
+            "text": "Установите Ollama на машину с Docker и скачайте модель, например qwen2.5:7b (или модель 3–4B для видеокарты на 4 ГБ). В агенте откройте Настройки → Провайдеры → Ollama, укажите base URL http://host.docker.internal:11434/v1, если Ollama на той же машине, что и Docker, или http://<IP-машины-с-Ollama>:11434/v1, если она на другом ПК или ферме HiveOS, и API-ключ ollama, нажмите «Загрузить модели», нажмите «Добавить» рядом с моделью, затем откройте Настройки → Модели (или выбор модели) и нажмите «Использовать». В Linux добавьте host.docker.internal:host-gateway в docker-compose.yml. Пошаговый гайд: https://aiagentterminal.space/ru/ollama/"
           }
         },
         {
