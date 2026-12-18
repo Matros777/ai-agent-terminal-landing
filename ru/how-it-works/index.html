@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218c">
 </head>
 <body>
 
@@ -172,7 +172,9 @@
           <li><strong>16 ГБ RAM и CPU достаточно</strong> для моделей 7–8B через Ollama (например, <code>qwen2.5:7b</code>); 3–4B отвечают быстрее. GPU ускоряет, но не обязателен.</li>
           <li><strong>Небольшие модели работают надёжно</strong> с коротким контекстом (<code>ctx 2–16</code>), меньшим лимитом шагов и меньшим числом инструментов — всё переключается в интерфейсе.</li>
           <li><strong>Ориентир:</strong> на мини-ПК с Intel N97 и 16 ГБ RAM установка вместе со сборкой образа заняла около 314 секунд.</li>
+          <li><strong>Крайний тест — старый ноутбук:</strong> Linux Mint 21.1, AMD A4-3300M (2 ядра, 0.8–1.9 ГГц), 2.2 ГБ RAM (785 МБ свободно, 2 ГБ swap), GPU отключён. Образ собирался 833.6 с (~14 мин); затем агент отработал все 35 инструментов, файловые инструменты и shell с одним бесплатным ключом ASI1. Локальные модели Ollama в 2.2 ГБ RAM не помещаются — это сценарий с облачным ключом; моделям 7–8B нужно около 16 ГБ RAM.</li>
         </ul>
+        <p>Две крайние точки, один контейнер: ~314 с на мини-ПК Intel N97 с 16 ГБ RAM и 833.6 с на старом ноутбуке выше — после сборки оба стартуют без пересборки.</p>
 
         <h2 id="memory">Чаты, память, скиллы, cron и Telegram</h2>
         <ul>

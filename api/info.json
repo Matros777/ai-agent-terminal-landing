@@ -111,5 +111,24 @@
     "https://clawhub.ai/matros777/ai-agent-terminal",
     "https://x402-ai-agent.space/blog/ai-agent-terminal"
   ],
-  "updated": "2026-12-18T00:00:00Z"
+  "updated": "2026-12-18T00:00:00Z",
+  "hardware_tests": [
+    {
+      "machine": "Mini-PC (reference)",
+      "cpu": "Intel N97",
+      "ram": "16 GB",
+      "gpu": "none",
+      "install_seconds": 314,
+      "note": "7-8B Ollama models on CPU"
+    },
+    {
+      "machine": "Old laptop (extreme)",
+      "cpu": "AMD A4-3300M, 2 cores 0.8-1.9 GHz",
+      "ram": "2.2 GB",
+      "gpu": "disabled",
+      "os": "Linux Mint 21.1",
+      "install_seconds": 833.6,
+      "note": "all 35 tools, file tools and shell work with one free ASI1 key; no local models"
+    }
+  ]
 }

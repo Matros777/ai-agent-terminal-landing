@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218c">
 </head>
 <body>
 
@@ -399,6 +399,33 @@
           <p>Reference point: the whole install, image build included, took about 314 seconds on a mini-PC with an Intel N97 and 16 GB of RAM. 7–8B Ollama models work on CPU; a GPU is optional.</p>
         </article>
       </div>
+
+      <div class="bench-head reveal">
+        <h3 class="bench-title">Measured on real hardware: two extremes</h3>
+        <p class="bench-lead">Not a marketing claim — two real machines with very different specs and the same four-command install.</p>
+      </div>
+      <div class="article-table-wrap reveal">
+        <table class="article-table bench-table">
+          <thead>
+            <tr><th>Machine</th><th>Hardware</th><th>Install (build + start)</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mini-PC (reference)</strong></td>
+              <td>Intel N97 · 16 GB RAM · SSD</td>
+              <td><strong>~314 s</strong> (~5 min)</td>
+              <td>All 35 tools, MCP, Playwright, Telegram, cron; 7–8B Ollama models on CPU</td>
+            </tr>
+            <tr>
+              <td><strong>Old laptop (extreme)</strong></td>
+              <td>AMD A4-3300M · 2 cores 0.8–1.9 GHz · 2.2 GB RAM · GPU off · Linux Mint 21.1</td>
+              <td><strong>833.6 s</strong> (~14 min)</td>
+              <td>Started with one free ASI1 key: all 35 tools, file tools and shell work — no local models</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-note reveal"><strong>Why it matters:</strong> the old laptop has only 2.2 GB RAM (785 MB free, 2 GB swap) and two slow cores; heavier multi-service agents and frameworks we tried did not start on it — this single-container agent did. Build time depends on CPU, disk and network; afterwards the container starts without rebuilding. Local Ollama models do not fit in 2.2 GB RAM — on such hardware use the free ASI1 key; 7–8B local models need ~16 GB RAM (see <a href="#models">Local models</a>).</p>
     </div>
   </section>
 
@@ -705,7 +732,7 @@
         </details>
         <details class="faq reveal">
           <summary>Will it run on a weak PC without a GPU?</summary>
-          <div class="faq-a">Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b are usable; 3–4B models answer noticeably faster. A GPU is optional. Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable.</div>
+          <div class="faq-a">Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b are usable; 3–4B models answer noticeably faster. A GPU is optional. Tested on an old laptop — AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM, no GPU, Linux Mint 21.1: the image built in 833.6 s and the agent ran all 35 tools, file tools and shell with one free ASI1 key (no local model). Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable.</div>
         </details>
         <details class="faq reveal">
           <summary>Do I have to assemble anything by hand?</summary>
@@ -917,7 +944,7 @@
           "name": "Will it run on a weak PC without a GPU?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b are usable; 3–4B models answer noticeably faster. A GPU is optional. Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable."
+            "text": "Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b are usable; 3–4B models answer noticeably faster. A GPU is optional. Tested on an old laptop — AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM, no GPU, Linux Mint 21.1: the image built in 833.6 s and the agent ran all 35 tools, file tools and shell with one free ASI1 key (no local model). Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable."
           }
         },
         {

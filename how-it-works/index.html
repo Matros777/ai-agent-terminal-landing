@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218c">
 </head>
 <body>
 
@@ -172,7 +172,9 @@
           <li><strong>16 GB RAM and a CPU are enough</strong> for 7–8B models via Ollama (for example <code>qwen2.5:7b</code>); 3–4B models answer faster. A GPU speeds things up but is optional.</li>
           <li><strong>Small models stay reliable</strong> with short context (<code>ctx 2–16</code>), a lower step limit and fewer enabled tools — all switchable in the UI.</li>
           <li><strong>Reference point:</strong> on a mini PC with an Intel N97 and 16 GB of RAM the whole install, image build included, took about 314 seconds.</li>
+          <li><strong>Extreme test — an old laptop:</strong> Linux Mint 21.1, AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM (785 MB free, 2 GB swap), GPU disabled. The image built in 833.6 s (~14 min); the agent then ran all 35 tools, file tools and shell with one free ASI1 key. Local Ollama models do not fit in 2.2 GB RAM — that is the cloud-key scenario; 7–8B local models need about 16 GB RAM.</li>
         </ul>
+        <p>Two extremes, one container: ~314 s on an Intel N97 mini-PC with 16 GB RAM and 833.6 s on the old laptop above — once built, both start without rebuilding.</p>
 
         <h2 id="memory">Chats, memory, skills, cron and Telegram</h2>
         <ul>
