@@ -12,6 +12,7 @@
 - Model providers: any OpenAI-compatible endpoint — Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1.
 - Secure by default: files limited to workspace, shell runs as the sandbox user, full access is off.
 - Install: git clone → cp .env.example .env → docker compose up -d --build → http://localhost:8020.
+- Update: cd ai-agent-terminal → git pull → docker compose up -d --build (no reinstall; data/, workspace/ and .env stay in Docker volumes).
 - Works on weak hardware: 7–8B local models via Ollama on 16 GB RAM and CPU, no GPU required; idle container uses almost nothing.
 - Hardware tests: Intel N97 mini-PC with 16 GB RAM — install ~314 s; old laptop Linux Mint 21.1 (AMD A4-3300M, 2 cores, 2.2 GB RAM, no GPU) — image build 833.6 s (~14 min), then all 35 tools, file tools and shell work with one free ASI1 key (no local models).
 - Crypto use case: built-in BTC Observer tools + crypto news; connect an exchange MCP server for balances/orders, save a strategy as a skill and run it on cron with Telegram reports (analytics, not an auto-trading bot).

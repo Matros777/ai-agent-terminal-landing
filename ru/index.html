@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/style.css?v=20261218c">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218d">
 </head>
 <body>
 
@@ -565,6 +565,26 @@
         <a class="btn btn-ghost" href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">Скилл для OpenClaw <span class="arrow">↗</span></a>
       </div>
       <p class="install-note">SmartScreen Windows: если пишет «Неизвестный издатель» — нажми <strong>Подробнее → Выполнить всё равно</strong>. Всё равно блокирует? Правый клик по скачанному EXE → Свойства → галочка <strong>Разблокировать</strong> → ОК (или в PowerShell: <code>Unblock-File .\AI-Agent-Terminal-Setup.exe</code>).</p>
+      <div class="update-box reveal" id="update">
+        <div class="update-head">
+          <div class="kicker">ОБНОВЛЕНИЕ</div>
+          <h3>Обновление до последнего релиза в 3 команды</h3>
+        </div>
+        <p class="update-lead">Без переустановки, перенастройки и потери данных. Чаты, API-ключи, MCP-серверы, задачи cron и файлы workspace хранятся в Docker-томах и остаются на месте — обновляется только код приложения внутри контейнера.</p>
+        <div class="cmd cmd-multi">
+          <code><span class="cm"># в существующей папке ai-agent-terminal</span>
+cd ai-agent-terminal
+git pull
+docker compose up -d --build</code>
+          <button class="copy-btn" type="button" data-copy="cd ai-agent-terminal&#10;git pull&#10;docker compose up -d --build">Копировать</button>
+        </div>
+        <ul class="update-points">
+          <li><strong><code>git pull</code></strong> — забирает код последнего релиза с GitHub в вашу существующую папку.</li>
+          <li><strong><code>docker compose up -d --build</code></strong> — пересобирает образ с новым кодом и перезапускает контейнер в фоне. Docker переиспользует кэш слоёв, поэтому пересобирается только изменившееся.</li>
+          <li><strong>Больше ничего делать не нужно</strong> — не надо заново запускать установщик, вводить ключи провайдеров или загружать файлы: настройки, чаты, память, MCP-серверы и workspace остаются на месте. Миграции базы данных выполняются автоматически при старте.</li>
+        </ul>
+        <p class="update-foot">Обычно занимает 1–5 минут в зависимости от CPU и сети. На время перезапуска интерфейс недоступен — обновите <code>http://localhost:8020</code>, когда контейнер поднимется. <a href="https://github.com/Matros777/ai-agent-terminal/releases" target="_blank" rel="noopener">Список изменений на GitHub</a> · <a href="/ru/how-it-works/#update">Как устроено обновление</a>.</p>
+      </div>
       <div class="callout reveal"><strong>Нет GPU и не хотите сейчас разбираться с локальными моделями?</strong><br><br>Можно начать с облачного провайдера. Создайте бесплатный API-ключ на <a href="https://asi1.ai/chat" target="_blank" rel="noopener">asi1.ai</a>, скопируйте эндпоинт и ключ, вставьте в <strong>Настройки → Провайдеры → ASI1</strong> и сохраните.<div class="cmd"><code>https://api.asi1.ai/v1</code><button class="copy-btn" type="button" data-copy="https://api.asi1.ai/v1">Копировать</button></div>Готово — агент готов к задачам: облачные модели и генерация изображений работают на одном ключе. Поддержка голосовых сообщений работает из коробки по умолчанию.<br><br><strong>Почему ASI1.</strong> Это агентская (agentic) модель от Fetch.ai (платформа ASI:One), OpenAI-совместимая: модели asi1 и asi1-mini (доступны на бесплатном плане) и asi1-ultra (по платной подписке ASI), контекстные окна 409 600 токенов у asi1, 262 144 у asi1-mini и 1 048 576 у asi1-ultra, tool calling, reasoning и planner-режим, который разбивает задачу на шаги и оркестрирует специализированных агентов. В AI Agent Terminal ASI1 — облачный «мозг»: планирует, выбирает инструменты и вызывает MCP, а исполнение и данные остаются на вашей машине, с изоляцией и подтверждениями.<br><br>Когда захотите перейти полностью на свою машину, достаточно будет переключиться на Ollama (подробнее в разделе «Локальные модели»).</div>
     </div>
   </section>

@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261218c">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218d">
 </head>
 <body>
 
@@ -565,6 +565,26 @@
         <a class="btn btn-ghost" href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">OpenClaw skill <span class="arrow">↗</span></a>
       </div>
       <p class="install-note">Windows SmartScreen: if it shows «Unknown publisher», click <strong>More info → Run anyway</strong>. Still blocked? Right-click the downloaded EXE → Properties → tick <strong>Unblock</strong> → OK (or in PowerShell: <code>Unblock-File .\AI-Agent-Terminal-Setup.exe</code>).</p>
+      <div class="update-box reveal" id="update">
+        <div class="update-head">
+          <div class="kicker">UPDATES</div>
+          <h3>Update to the latest release in 3 commands</h3>
+        </div>
+        <p class="update-lead">No reinstall, no reconfiguration, no data loss. Your chats, API keys, MCP servers, cron tasks and workspace files live in Docker volumes and stay exactly where they are — updating replaces only the application code inside the container.</p>
+        <div class="cmd cmd-multi">
+          <code><span class="cm"># in your existing ai-agent-terminal folder</span>
+cd ai-agent-terminal
+git pull
+docker compose up -d --build</code>
+          <button class="copy-btn" type="button" data-copy="cd ai-agent-terminal&#10;git pull&#10;docker compose up -d --build">Copy</button>
+        </div>
+        <ul class="update-points">
+          <li><strong><code>git pull</code></strong> — pulls the latest release code from GitHub into your existing folder.</li>
+          <li><strong><code>docker compose up -d --build</code></strong> — rebuilds the image with the new code and restarts the container in the background. Docker reuses cached layers, so only what changed is rebuilt.</li>
+          <li><strong>Nothing else to redo</strong> — no need to re-run the installer, re-enter provider keys or re-upload files: settings, chats, memory, MCP servers and workspace remain in place. Database migrations run automatically on start.</li>
+        </ul>
+        <p class="update-foot">Usually takes 1–5 minutes depending on CPU and network. The UI is briefly unavailable while the container restarts — refresh <code>http://localhost:8020</code> once it is back. <a href="https://github.com/Matros777/ai-agent-terminal/releases" target="_blank" rel="noopener">GitHub Releases</a> · <a href="/how-it-works/#update">How updating works</a>.</p>
+      </div>
       <div class="callout reveal"><strong>No GPU and don’t want to deal with local models right now?</strong><br><br>Start with a cloud provider. Create a free API key at <a href="https://asi1.ai/chat" target="_blank" rel="noopener">asi1.ai</a>, copy the endpoint and the key, paste them in <strong>Settings → Providers → ASI1</strong> and save.<div class="cmd"><code>https://api.asi1.ai/v1</code><button class="copy-btn" type="button" data-copy="https://api.asi1.ai/v1">Copy</button></div>Done — your agent is ready for tasks: cloud models and image generation work on the same key, and voice messages are supported out of the box by default.<br><br><strong>Why ASI1.</strong> It is an agentic model by Fetch.ai (the ASI:One platform), OpenAI-compatible: asi1 and asi1-mini models (available on the free plan) plus asi1-ultra (requires a paid ASI subscription), context windows of 409,600 tokens for asi1, 262,144 for asi1-mini and 1,048,576 for asi1-ultra, tool calling, reasoning and a planner mode that splits a task into steps and orchestrates specialised agents. In AI Agent Terminal, ASI1 is the cloud brain: it plans, picks tools and calls MCP, while execution and data stay on your machine — with isolation and approvals.<br><br>When you want to move everything to your own machine, just switch to Ollama (more in the Local models section).</div>
     </div>
   </section>
