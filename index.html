@@ -468,6 +468,7 @@
         </article>
       </div>
       <div class="callout reveal"><strong>Important:</strong> the agent executes only what you approve. Built-in tools are analytics, not an auto-trading bot; shell and file access stay limited by default (workspace + sandbox), and Approvals blocks dangerous commands. Keys, risk and final decisions remain yours.</div>
+      <div class="callout reveal"><strong>Keep keys out of the chat:</strong> put exchange API keys into a file inside the workspace — for example <code>workspace/.secrets/pionex.env</code> — and give the agent only the path: “keys are in workspace/.secrets/pionex.env, use them and never print them”. The model never needs the values in the dialog; restrict the key to trading-only permissions and keep withdrawals disabled.</div>
     </div>
   </section>
 
