@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Agent Terminal — Public Discovery API",
-    "description": "Machine-readable information about the AI Agent Terminal project for crawlers and AI agents.",
+    "description": "Machine-readable description of the AI Agent Terminal project for crawlers and AI agents: project info, guides (Ollama, MCP servers, Ollama on HiveOS — EN/RU), 35 tools, hardware tests and links.",
     "version": "0.1.3",
     "license": {
       "name": "AGPL-3.0",
@@ -18,7 +18,7 @@
     "/api/info": {
       "get": {
         "summary": "Project information",
-        "description": "Full machine-readable description of the project, features, tools, install instructions and links.",
+        "description": "Full machine-readable description of the project: features, tools, install commands, guides (Ollama, MCP, HiveOS, EN/RU), pages list, hardware tests and links.",
         "responses": {
           "200": {
             "description": "Project info",
@@ -64,6 +64,38 @@
           }
         }
       }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "summary": "XML sitemap",
+        "description": "Sitemap with all indexable pages, hreflang alternates (en, ru, x-default) and lastmod dates.",
+        "responses": {
+          "200": {
+            "description": "Sitemap XML",
+            "content": {
+              "application/xml": {}
+            }
+          }
+        }
+      }
+    },
+    "/robots.txt": {
+      "get": {
+        "summary": "Crawler rules",
+        "description": "robots.txt with Allow rules and the Sitemap URL.",
+        "responses": {
+          "200": {
+            "description": "robots.txt",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
     }
+  },
+  "externalDocs": {
+    "description": "AI Agent Terminal landing (EN/RU guides)",
+    "url": "https://aiagentterminal.space/"
   }
 }

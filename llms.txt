@@ -26,6 +26,7 @@
 - Tools list (JSON): https://aiagentterminal.space/api/tools
 - OpenAPI 3.1: https://aiagentterminal.space/openapi.json
 - AI plugin manifest: https://aiagentterminal.space/.well-known/ai-plugin.json
+- Sitemap: https://aiagentterminal.space/sitemap.xml
 - LLM instructions: https://aiagentterminal.space/llms.txt
 
 ## Pages
