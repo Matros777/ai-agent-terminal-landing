@@ -645,6 +645,6 @@
 
 /* Desktop only: keep all .install-actions buttons in one row */
 @media (min-width:1021px){
-  .install-actions{gap:8px;flex-wrap:nowrap}
+  .install-actions{gap:8px;flex-wrap:nowrap;justify-content:center}
   .install-actions .btn{padding:11px 14px;font-size:.86rem;gap:6px}
 }
