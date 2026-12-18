@@ -176,6 +176,12 @@ ollama pull qwen3.5:9b</code></pre></div>
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
         <p>Если Ollama запущена на другой машине, замените <code>host.docker.internal</code> на её LAN-IP — например, <code>LLM_BASE_URL=http://192.168.0.105:11434/v1</code>.</p>
+        <h3>Ollama как локальный farm-провайдер через <code>.env</code></h3>
+        <p>Вместо формы «Провайдеры» Ollama можно подключить как вторичного локального провайдера переменными окружения — удобно для удалённого сервера Ollama или фермы HiveOS. Перечислите уже скачанные модели через запятую:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.0.105:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b">Копировать</button><pre><code>FARM_BASE_URL=http://192.168.0.105:11434/v1
+FARM_API_KEY=ollama
+FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
+        <p>После правки <code>.env</code> выполните <code>docker compose up -d</code>; модели появятся в выборе модели в поле ввода. <code>FARM_BASE_URL</code> — LAN-IP машины, на которой установлена Ollama; для фермы HiveOS оставьте <code>OLLAMA_HOST=0.0.0.0:11434</code> в её <code>start.sh</code>.</p>
         <h3>Если Ollama тоже запускать в Docker</h3>
         <p>Ollama не обязательно ставить на хост — официальный Docker-образ тоже работает. Опубликуйте порт 11434 и пробросьте GPU (для режима только на CPU уберите <code>--gpus=all</code>):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama">Копировать</button><pre><code>docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama</code></pre></div>

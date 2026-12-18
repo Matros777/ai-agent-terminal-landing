@@ -176,6 +176,12 @@ ollama pull qwen3.5:9b</code></pre></div>
 LLM_API_KEY=ollama
 LLM_MODEL=qwen3.5:4b</code></pre></div>
         <p>If Ollama runs on another machine, replace <code>host.docker.internal</code> with that machine's LAN IP — for example <code>LLM_BASE_URL=http://192.168.0.105:11434/v1</code>.</p>
+        <h3>Ollama as the local farm provider via <code>.env</code></h3>
+        <p>Instead of the Providers form you can register Ollama as a secondary local provider with environment variables — convenient for a remote Ollama server or a HiveOS farm. List the models you have already pulled, comma-separated:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.0.105:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b">Copy</button><pre><code>FARM_BASE_URL=http://192.168.0.105:11434/v1
+FARM_API_KEY=ollama
+FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
+        <p>After editing <code>.env</code> run <code>docker compose up -d</code>; the models will appear in the model picker in the chat input. <code>FARM_BASE_URL</code> is the LAN IP of the machine where Ollama is installed — for a HiveOS rig keep <code>OLLAMA_HOST=0.0.0.0:11434</code> in its <code>start.sh</code>.</p>
         <h3>Running Ollama itself in Docker</h3>
         <p>You do not have to install Ollama on the host — the official Docker image works too. Publish port 11434 and pass the GPU (remove <code>--gpus=all</code> for a CPU-only setup):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama">Copy</button><pre><code>docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama</code></pre></div>
