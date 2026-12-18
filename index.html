@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261217f">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218a">
 </head>
 <body>
 
@@ -79,13 +79,13 @@
     <div class="wrap">
       <div class="kicker">SELF-HOSTED AI AGENT · DOCKER · OPEN SOURCE</div>
       <h1>Local AI Agent <span class="grad-text">in One Docker Container</span></h1>
-      <p class="lead">AI Agent Terminal is a ready-to-use self-hosted AI agent: 35 built-in tools, MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. It runs on Ollama and local models — keys, chats and data stay on your machine.</p>
+      <p class="lead">AI Agent Terminal is a ready-to-use self-hosted AI agent — not a framework to assemble. 35 real tools out of the box: MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. Runs on Ollama and weak local models, no GPU required — keys, chats and data stay on your machine.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#install">Install in 4 commands</a>
         <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub <span class="arrow">↗</span></a>
       </div>
       <div class="hero-meta">
-        <span>v0.1.3</span><span>·</span><span>AGPL-3.0</span><span>·</span><span>no telemetry</span><span>·</span><span>runs on modest hardware</span><span>·</span><span>PWA · EN / RU</span>
+        <a href="https://github.com/Matros777/ai-agent-terminal/releases/tag/v0.1.3" target="_blank" rel="noopener">v0.1.3</a><span>·</span><span>AGPL-3.0</span><span>·</span><span>no telemetry</span><span>·</span><span>runs on modest hardware</span><span>·</span><span>PWA · EN / RU</span>
       </div>
 
       <figure class="hero-shot reveal">
@@ -371,6 +371,37 @@
     </div>
   </section>
 
+  <!-- LIGHTWEIGHT BY DESIGN -->
+  <section id="lightweight" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">LIGHTWEIGHT BY DESIGN</div>
+        <h2>One process. One database. No platform.</h2>
+        <p class="lead">Most self-hosted agents grow into a small platform of services. AI Agent Terminal is deliberately different: one container that stays small, starts fast and runs on a mini-PC or an old laptop.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></div>
+          <div class="idx">01</div>
+          <h3>One Python process + SQLite</h3>
+          <p>One Python 3.12 process, one SQLite database with full-text search and a static HTML/CSS/JS UI with no runtime bundler. No Redis, no Postgres, no message queue, no separate workers — just three Docker volumes: <code>data</code>, <code>workspace</code>, <code>generated</code>.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <div class="idx">02</div>
+          <h3>Near-zero idle cost</h3>
+          <p>Headless Chromium starts only when the agent actually calls a Playwright tool. At rest the container is one lightweight Python process — an idle agent consumes almost nothing.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+          <div class="idx">03</div>
+          <h3>Runs on modest hardware</h3>
+          <p>Reference point: the whole install, image build included, took about 314 seconds on a mini-PC with an Intel N97 and 16 GB of RAM. 7–8B Ollama models work on CPU; a GPU is optional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- WHO IS THIS FOR -->
   <section id="who" class="section-line">
     <div class="wrap">
@@ -539,8 +570,57 @@
               <td>Hours or days for the first flow</td>
               <td><strong>4 commands</strong> and open <code>http://localhost:8020</code></td>
             </tr>
+            <tr>
+              <td>Hardware requirements</td>
+              <td>Their servers — but you pay with a subscription</td>
+              <td>Often a VPS, GPU or a paid cloud plan</td>
+              <td><strong>A mini-PC or an old laptop.</strong> 16 GB RAM and a CPU are enough; GPU optional</td>
+            </tr>
+            <tr>
+              <td>Setup complexity</td>
+              <td>Sign up and configure in a browser</td>
+              <td>Developer and infrastructure time: code, debugging, maintenance</td>
+              <td><strong>Docker and 4 commands.</strong> No code and no tool schemas to wire up</td>
+            </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DELIBERATELY DON'T DO -->
+  <section id="not-do" class="section-line">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">FOCUS</div>
+        <h2>What we deliberately don’t do</h2>
+        <p class="lead">Focus is a feature. Every feature we skip keeps the container small, the prompt short and the behaviour predictable.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a4 4 0 0 1 .6-7.95A6 6 0 0 1 16 8a4.5 4.5 0 0 1 4 4.4"/><path d="M3 3l18 18"/></svg></div>
+          <div class="idx">01</div>
+          <h3>No multi-tenant SaaS</h3>
+          <p>It is your personal agent on your machine — not a cloud account with seats, quotas and billing.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg></div>
+          <div class="idx">02</div>
+          <h3>No 20 messengers</h3>
+          <p>One web UI (PWA), one Telegram bot and cron reports. No channel zoo to maintain and debug.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 8l8 8"/></svg></div>
+          <div class="idx">03</div>
+          <h3>No visual workflow builder</h3>
+          <p>The agent decides the next step itself. No node graphs to drag around and debug at 2 a.m.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg></div>
+          <div class="idx">04</div>
+          <h3>No 70B requirement</h3>
+          <p>Built for 7–8B local models on CPU: a plain JSON ReAct loop, short context and toggleable tools.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -637,6 +717,7 @@
         <div class="footer-col">
           <div class="t">Project</div>
           <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/releases" target="_blank" rel="noopener">Release notes</a>
           <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
           <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README (RU)</a>
           <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>

@@ -136,6 +136,8 @@
       color:var(--dim);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px
     }
     .hero-meta span{white-space:nowrap}
+    .hero-meta a{color:var(--dim);text-decoration:none;white-space:nowrap;border-bottom:1px dotted var(--line-2);transition:color .2s,border-color .2s}
+    .hero-meta a:hover{color:var(--cyan);border-color:var(--cyan)}
     .hero-shot{margin:54px auto 0;max-width:1080px}
     .shot{
       position:relative;background:#0a0a0d;border:1px solid var(--line-2);
