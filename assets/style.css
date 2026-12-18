@@ -508,7 +508,7 @@
 .article-cover{margin:30px auto 0;max-width:640px}
 .article-cover img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);display:block;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .article-cover figcaption{margin:12px 2px 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:center}
-.article-figure{margin:28px auto;max-width:760px}
+.article-figure{margin:28px auto;max-width:640px}
 .article-figure img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);display:block;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .article-figure figcaption{margin:12px 2px 0;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:center}
 .article-section{padding:34px 0 70px}
