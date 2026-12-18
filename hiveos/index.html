@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run Ollama on HiveOS: Mining Rig AI Guide</title>
+  <meta name="description" content="Run Ollama on a HiveOS mining rig: remove the overclock, start Ollama with screen and start.sh, pull Qwen 3.5 models, choose context and connect an AI agent over LAN.">
+  <meta name="keywords" content="ollama hiveos, ollama mining rig, run ollama on hiveos, ollama p106-100, ollama nvidia overclock xid 13, ollama screen start.sh, qwen3.5 9b hiveos, local ai agent hiveos, ollama cuda illegal memory access">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aiagentterminal.space/hiveos/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/hiveos/">
+  <meta property="og:title" content="Run Ollama on HiveOS: Mining Rig AI Guide">
+  <meta property="og:description" content="Run Ollama on a HiveOS mining rig: remove the overclock, start Ollama with screen and start.sh, pull Qwen 3.5 models, choose context and connect an AI agent over LAN.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Terminal — Ollama on HiveOS mining rig guide">
+  <meta property="article:published_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Run Ollama on HiveOS: Mining Rig AI Guide">
+  <meta name="twitter:description" content="Run Ollama on a HiveOS mining rig: remove the overclock, start Ollama with screen and start.sh, pull Qwen 3.5 models, choose context and connect an AI agent over LAN.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261218d">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/hiveos/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>Ollama on HiveOS</span>
+      </nav>
+      <div class="kicker">HIVEOS GUIDE</div>
+      <h1>Ollama on HiveOS: <span class="grad-text">running local models on a mining rig</span></h1>
+      <p class="lead">A mining rig is already a multi-GPU server. This guide shows how we run Ollama on HiveOS: disable the mining overclock, start Ollama from start.sh in screen, keep models on the rig, choose the context length and connect AI Agent Terminal over the LAN.</p>
+      <div class="article-meta">
+        <span>Updated 18 Dec 2026</span><span aria-hidden="true">·</span><span>~7 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/terminal-install.gif" alt="AI Agent Terminal installation demo — connecting a local agent to an Ollama server on a mining rig" width="960" height="600">
+        <figcaption>The agent stays in Docker on your main machine; the HiveOS rig serves Ollama models over the LAN.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#why">Why a mining rig</a>
+        <a href="#prepare">Remove the overclock</a>
+        <a href="#install">Install and start.sh</a>
+        <a href="#models">Models and context</a>
+        <a href="#start">Start and stop</a>
+        <a href="#connect">Connect the agent</a>
+        <a href="#mining">Mining ↔ Ollama</a>
+        <a href="#fix">Errors and fixes</a>
+        <a href="#security">Security</a>
+        <a href="#next">Read next</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">A mining rig is already a small GPU server — and on HiveOS it runs 24/7 with NVIDIA cards that can serve local <strong>Ollama</strong> models just as well as they mine. This guide documents how we run Ollama on a HiveOS rig: disabling the mining overclock, starting Ollama with a simple <code>start.sh</code> in <code>screen</code>, storing models on the rig, choosing context length and connecting AI Agent Terminal over the LAN.</p>
+
+        <h2 id="why">Why run Ollama on a mining rig</h2>
+        <ul>
+          <li><strong>Ready hardware.</strong> A rig already has NVIDIA GPUs, drivers, cooling and a stable power supply — no extra PC needed to host a local model.</li>
+          <li><strong>Always on.</strong> HiveOS boots straight into its worker — the same machine can serve an Ollama API over your LAN while you use AI Agent Terminal on a laptop or desktop.</li>
+          <li><strong>Cheap experiments.</strong> Older Pascal cards such as the P106-100 still work well with Ollama for 4–9B models, especially when several cards are available.</li>
+          <li><strong>Separation.</strong> The agent lives in Docker on your main machine; the rig only serves the model over HTTP, so a crash or reboot of the agent does not affect the rig.</li>
+        </ul>
+
+        <h2 id="prepare">1. Prepare HiveOS and remove the overclock</h2>
+        <p><strong>The most important rule:</strong> Ollama and mining overclocks do not mix. On Pascal cards (P106-100, GTX 10xx) a memory/clock offset produces <code>Xid 13 Graphics SM Warp Exception</code> and <code>CUDA illegal memory access</code> inside <code>launch_mul_mat_q</code> — <code>llama.cpp</code> crashes as soon as it tries to generate. Remove the overclock before starting Ollama:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc">Copy</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc</code></pre></div>
+        <p>When you go back to mining, restore your offset (this is the value used on our rig; adjust it to yours):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;250&quot;/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc">Copy</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK="250"/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc</code></pre></div>
+        <p>Check that the GPUs are visible before continuing:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="nvidia-smi">Copy</button><pre><code>nvidia-smi</code></pre></div>
+
+        <h2 id="install">2. Install Ollama and create start.sh</h2>
+        <p>HiveOS does not use systemd for user services, so Ollama is started by a small shell script inside <code>screen</code>. Install the Linux Ollama build on the rig, then create a working folder, a model folder that survives reboots and the startup script:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="mkdir -p /home/user/ollama /home/user/ollama-models">Copy</button><pre><code>mkdir -p /home/user/ollama /home/user/ollama-models</code></pre></div>
+        <p>Create <code>/home/user/ollama/start.sh</code>:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="#!/usr/bin/env bash&#10;export OLLAMA_HOST=0.0.0.0:11434&#10;export OLLAMA_MODELS=/home/user/ollama-models&#10;export OLLAMA_KEEP_ALIVE=5m&#10;export OLLAMA_CONTEXT_LENGTH=65536&#10;exec ollama serve">Copy</button><pre><code>#!/usr/bin/env bash
+export OLLAMA_HOST=0.0.0.0:11434
+export OLLAMA_MODELS=/home/user/ollama-models
+export OLLAMA_KEEP_ALIVE=5m
+export OLLAMA_CONTEXT_LENGTH=65536
+exec ollama serve</code></pre></div>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="chmod +x /home/user/ollama/start.sh">Copy</button><pre><code>chmod +x /home/user/ollama/start.sh</code></pre></div>
+        <ul>
+          <li><code>OLLAMA_HOST=0.0.0.0:11434</code> — listens on all interfaces so other machines on the LAN can reach the API. Do not expose this port to the internet: Ollama has no authentication.</li>
+          <li><code>OLLAMA_MODELS=/home/user/ollama-models</code> — keeps downloaded models in a stable folder on the rig.</li>
+          <li><code>OLLAMA_KEEP_ALIVE=5m</code> — keeps the model loaded for 5 minutes after the last request, then frees VRAM.</li>
+          <li><code>OLLAMA_CONTEXT_LENGTH=65536</code> — a balanced context size; raise to <code>131072</code> if your card memory allows and the overclock is off.</li>
+        </ul>
+
+        <h2 id="models">3. Pull models and choose context length</h2>
+        <p>Run commands as the same user that starts the service (or set <code>OLLAMA_MODELS</code> explicitly) and pull the models you need:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:9b&#10;ollama pull qwen3.5:4b">Copy</button><pre><code>ollama pull qwen3.5:9b
+ollama pull qwen3.5:4b</code></pre></div>
+        <p><strong>Qwen 3.5 4B</strong> is a light model for quick tasks and cards with less free VRAM; <strong>Qwen 3.5 9B</strong> (or <code>qwen2.5:7b</code>) is better for reasoning and tool chains on a multi-GPU rig. With the overclock removed we tested a context of <strong>131072</strong> tokens: the server started with <code>n_ctx_slot=131072</code>, completed warm-up and returned answers with zero errors. With the overclock enabled it crashed even at 8192 — that is why step 1 matters. Keep the agent's context setting equal to or below the server value.</p>
+
+        <h2 id="start">4. Start, check and stop Ollama</h2>
+        <p>Start the server in a detached <code>screen</code> session:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -dmS ollama /home/user/ollama/start.sh">Copy</button><pre><code>screen -dmS ollama /home/user/ollama/start.sh</code></pre></div>
+        <p>Check that the API is alive and the models are visible:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s http://127.0.0.1:11434/api/tags">Copy</button><pre><code>curl -s http://127.0.0.1:11434/api/tags</code></pre></div>
+        <p>Warm up a model (the first load takes a while; adjust the model name):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s -m 300 http://127.0.0.1:11434/api/chat -d &#x27;{&quot;model&quot;:&quot;qwen3.5:9b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;hi&quot;}],&quot;stream&quot;:false}&#x27;">Copy</button><pre><code>curl -s -m 300 http://127.0.0.1:11434/api/chat -d '{"model":"qwen3.5:9b","messages":[{"role":"user","content":"hi"}],"stream":false}'</code></pre></div>
+        <p>Stop Ollama before switching back to mining:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit&#10;sudo pkill -9 -f &quot;ollama serve&quot;&#10;sudo pkill -9 -f &quot;llama-server&quot;">Copy</button><pre><code>screen -S ollama -X quit
+sudo pkill -9 -f "ollama serve"
+sudo pkill -9 -f "llama-server"</code></pre></div>
+
+        <h2 id="connect">5. Connect AI Agent Terminal to the rig</h2>
+        <p>AI Agent Terminal runs in Docker on your main machine and talks to Ollama over HTTP. In the agent open <strong>Settings → Providers</strong>, choose <strong>Ollama (local)</strong> and set:</p>
+        <ul>
+          <li><strong>Base URL:</strong> <code>http://&lt;HIVEOS-IP&gt;:11434/v1</code> — for example <code>http://192.168.0.105:11434/v1</code>. Unlike a local Ollama on the same host, here you use the rig's LAN address; <code>host.docker.internal</code> will not reach another machine.</li>
+          <li><strong>API key:</strong> any non-empty value, for example <code>ollama</code>.</li>
+        </ul>
+        <p>Press <strong>Save</strong>, then <strong>Fetch models</strong>, choose the model and press <strong>Use</strong>. Send a short test message; the first request loads the model on the rig.</p>
+        <p>More on connecting and tuning small models: <a href="/ollama/">Ollama guide</a>.</p>
+
+        <h2 id="mining">Switching between mining and Ollama</h2>
+        <ol>
+          <li>Stop the miner (or pause it on HiveOS) and wait for the GPUs to free up.</li>
+          <li>Remove the overclock (<code>CLOCK=""</code>) — see step 1.</li>
+          <li>Start Ollama with <code>screen -dmS ollama /home/user/ollama/start.sh</code>.</li>
+          <li>To return to mining: stop Ollama with the three commands above, restore the overclock (<code>CLOCK="250"</code>) and start the miner again.</li>
+        </ol>
+        <div class="callout"><strong>Different profiles for different work.</strong> Mining wants a fixed low-power memory overclock; Ollama wants stable compute and as much VRAM as the model needs. Keeping the two scripts separate and switching the overclock with <code>nvidia-oc</code> avoids the CUDA crash at startup.</div>
+
+        <h2 id="fix">Common errors and fixes</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td><code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code> in <code>launch_mul_mat_q</code></td><td>Mining overclock is still active</td><td>Set <code>CLOCK=""</code> in <code>/hive-config/nvidia-oc.conf</code> and apply <code>sudo /hive/sbin/nvidia-oc</code>; restart Ollama</td></tr>
+              <tr><td><code>llama-server</code> crashes or CUDA out of memory</td><td>Context window too large or model too big for free VRAM</td><td>Lower <code>OLLAMA_CONTEXT_LENGTH</code> (for example 32768 or 65536), pull a smaller model or free VRAM from other processes</td></tr>
+              <tr><td><code>curl</code> connection refused on 11434</td><td>Ollama is not running or bound to localhost</td><td>Check <code>screen -ls</code>; make sure <code>OLLAMA_HOST=0.0.0.0:11434</code> is exported in <code>start.sh</code></td></tr>
+              <tr><td>The agent cannot reach the rig</td><td>Wrong IP, firewall, or URL uses <code>localhost</code></td><td>Use the rig's LAN IP in the base URL and allow TCP 11434 from your LAN only</td></tr>
+              <tr><td>Model answers but stops early</td><td>Context size smaller than the prompt or agent history too long</td><td>Raise <code>OLLAMA_CONTEXT_LENGTH</code> or reduce the agent's dialog context</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="security">Security notes</h2>
+        <ul>
+          <li>Ollama has no built-in authentication: bind it to <code>0.0.0.0</code> only on a trusted LAN, or keep <code>127.0.0.1</code> and use an SSH tunnel.</li>
+          <li>Never port-forward 11434 directly to the internet; if remote access is needed, use a VPN or an authenticated reverse proxy.</li>
+          <li>AI Agent Terminal still keeps chats, keys and files on your side — the rig only receives prompts and returns model output.</li>
+        </ul>
+
+        <h2 id="next">What to read next</h2>
+        <ul>
+          <li><a href="/ollama/">How to run a local AI agent on Ollama in Docker</a> — installing Ollama, connecting the agent, tuning models for a 4 GB GPU.</li>
+          <li><a href="/mcp/">What is an MCP server and how to connect one</a> — browser, memory, git and remote tools.</li>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> — architecture, tools and security.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/"><span class="arr" aria-hidden="true">←</span> Back to home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 35 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Guides</div>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/hiveos/">Ollama on HiveOS</a>
+          <a href="/mcp/">MCP server guide</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/#install">Install</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#prepare">Remove overclock</a>
+          <a href="#install">start.sh</a>
+          <a href="#start">Start / stop</a>
+          <a href="#connect">Connect agent</a>
+          <a href="#fix">Fixes</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Ollama on HiveOS: running local models on a mining rig",
+      "description": "How to run Ollama on a HiveOS mining rig: disable the overclock that breaks llama.cpp, start Ollama with start.sh in screen, store models in /home/user/ollama-models, configure OLLAMA_HOST and context, connect AI Agent Terminal over LAN.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/hiveos/",
+      "mainEntityOfPage": "https://aiagentterminal.space/hiveos/",
+      "image": "https://aiagentterminal.space/assets/og.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Docker (Linux, macOS, Windows)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aiagentterminal.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ollama on HiveOS",
+          "item": "https://aiagentterminal.space/hiveos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261217f"></script>
+</body>
+</html>

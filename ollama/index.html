@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Local AI Agent on Ollama: Step-by-Step Docker Guide</title>
-  <meta name="description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull qwen2.5, connect it to Docker, tune small models for a 4 GB GPU and fix common errors.">
-  <meta name="keywords" content="ollama ai agent, local ai agent ollama, how to connect ollama to docker, ollama docker api, qwen2.5 agent, ollama on rtx 3050 4gb, local ai agent without gpu, host.docker.internal ollama, ollama tool calling agent">
+  <meta name="description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
+  <meta name="keywords" content="ollama ai agent, local ai agent ollama, how to connect ollama to docker, ollama docker api, qwen3.5 4b agent, ollama on rtx 3050 4gb, local ai agent without gpu, host.docker.internal ollama, ollama tool calling agent">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/ollama/">
   <meta property="og:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
-  <meta property="og:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull qwen2.5, connect it to Docker, tune small models for a 4 GB GPU and fix common errors.">
+  <meta property="og:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
   <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
-  <meta name="twitter:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull qwen2.5, connect it to Docker, tune small models for a 4 GB GPU and fix common errors.">
+  <meta name="twitter:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -131,19 +131,22 @@ ollama list</code></pre></div>
         <p>The second command shows the models already downloaded; a fresh install is empty.</p>
 
         <h2 id="model">2. Pull a model</h2>
-        <p>Pick a model size for your hardware. <code>qwen2.5:7b</code> is a good balance of instruction following and tool use for 16 GB of RAM or 8 GB of VRAM; compact 3–4B models are the right choice for a 4 GB GPU or a laptop with 8 GB of RAM:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen2.5:7b</code></pre></div>
-        <p>For a smaller machine pull <code>qwen2.5:3b</code> or <code>llama3.2:3b</code> instead. Approximate memory requirements at the default Q4 quantisation:</p>
+        <p>For a 4 GB GPU our recommended starting point is <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) — a modern multimodal model with strong reasoning and tool use for its size (3.3–4.0 GB download at Q4, 256K context). It fits an NVIDIA RTX 3050 Laptop 4 GB and works well there. On a machine with 16 GB of RAM or 8+ GB of VRAM you can also pull a larger 7–9B model — <code>qwen2.5:7b</code> or <code>qwen3.5:9b</code> — for heavier reasoning:</p>
+        <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:4b">Copy</button><pre><code>ollama pull qwen3.5:4b</code></pre></div>
+        <p>Optional larger models (they need more than 4 GB of VRAM — see the section on models above 4 GB below):</p>
+        <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b&#10;ollama pull qwen3.5:9b">Copy</button><pre><code>ollama pull qwen2.5:7b
+ollama pull qwen3.5:9b</code></pre></div>
+        <p>Approximate sizes and where each class runs well at Q4 quantisation:</p>
         <div class="article-table-wrap">
           <table class="article-table">
-            <thead><tr><th>Model size</th><th>Examples</th><th>Memory</th><th>Where it runs well</th></tr></thead>
+            <thead><tr><th>Model class</th><th>Examples</th><th>Memory</th><th>Where it runs well</th></tr></thead>
             <tbody>
-              <tr><td>3–4B</td><td><code>qwen2.5:3b</code>, <code>llama3.2:3b</code></td><td>~2–3 GB</td><td>4 GB GPU, 8 GB RAM — fastest option</td></tr>
-              <tr><td>7–8B</td><td><code>qwen2.5:7b</code></td><td>~4.5–5.5 GB</td><td>8+ GB VRAM or 16 GB RAM on CPU; on a 4 GB GPU runs with partial CPU offload</td></tr>
+              <tr><td>≤ 4 GB</td><td><code>qwen3.5:4b</code>, <code>qwen3.5:2b</code>, <code>llama3.2:3b</code></td><td>~2.7–4.0 GB download</td><td>4 GB GPU (RTX 3050 Laptop), 8–16 GB RAM — recommended on 4 GB cards</td></tr>
+              <tr><td>&gt; 4 GB</td><td><code>qwen2.5:7b</code>, <code>qwen3.5:9b</code></td><td>~4.5–6.6 GB download</td><td>8+ GB VRAM or 16 GB RAM on CPU; on a 4 GB GPU runs with partial CPU offload</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout"><strong>Minimum GPU recommendation — NVIDIA RTX 3050 Laptop 4 GB.</strong> Tested configuration and it works well. Start with a 3–4B model such as <code>qwen2.5:3b</code> or <code>llama3.2:3b</code> — it fits entirely into the 4 GB of VRAM and answers fast. A 7–8B model such as <code>qwen2.5:7b</code> also works, but Ollama offloads part of it to system RAM, so 16 GB of RAM is recommended and replies are slower. To get the most out of this card, keep the dialog context short (0–2 messages), the step limit at 6–8 and disable tools you do not use.</div>
+        <div class="callout"><strong>Recommended 4 GB GPU — NVIDIA RTX 3050 Laptop 4 GB.</strong> Tested configuration: local models run well on this card, and <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) is the model we recommend first — it fits in 4 GB of VRAM, follows tool calls well and is noticeably stronger than older 3B models. Models larger than 4 GB — <code>qwen2.5:7b</code>, <code>qwen3.5:9b</code> and above — still work on this card, but Ollama offloads part of the layers to system RAM: use 16 GB RAM or more, expect slower replies, and keep the context window moderate. On a 4 GB card keep dialog context at 0–2 messages, step limit 6–8 and disable unused tools. To run larger models at full speed on several GPUs, see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</div>
 
         <h2 id="connect">3. Connect Ollama to AI Agent Terminal</h2>
         <p>If you have not installed the agent yet, start with the <a href="/#install">four install commands</a>. Then open <code>http://localhost:8020</code> and connect the local model:</p>
@@ -151,7 +154,7 @@ ollama list</code></pre></div>
           <li>Go to <strong>Settings → Providers</strong> and choose the <strong>Ollama (local)</strong> preset.</li>
           <li>Change the base URL to <code>http://host.docker.internal:11434/v1</code> — inside the container <code>localhost</code> means the container itself, not your host.</li>
           <li>Set the API key to any non-empty value, for example <code>ollama</code> (Ollama does not check it, but OpenAI-compatible clients expect a value).</li>
-          <li>Press <strong>Save</strong>, then <strong>Fetch models</strong>, select <code>qwen2.5:7b</code> (or your 3–4B model) and press <strong>Use</strong>.</li>
+          <li>Press <strong>Save</strong>, then <strong>Fetch models</strong>, select <code>qwen3.5:4b</code> (or another model you pulled) and press <strong>Use</strong>.</li>
           <li>Send a message in the chat: “What time is it?” or “Create a file notes/hello.txt with a short greeting”. The first request loads the model into memory and may take a few seconds.</li>
         </ol>
         <p><strong>Linux note.</strong> Docker Desktop on Windows and macOS resolves <code>host.docker.internal</code> automatically. On Linux with Docker Engine, add the host gateway to the <code>agent</code> service in <code>docker-compose.yml</code> and recreate the container:</p>
@@ -161,9 +164,9 @@ ollama list</code></pre></div>
       - host.docker.internal:host-gateway</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker compose up -d">Copy</button><pre><code>docker compose up -d</code></pre></div>
         <p>Alternatively you can make Ollama the default provider before the first start through <code>.env</code> in the project folder, then apply it with <code>docker compose up -d</code>:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen2.5:7b">Copy</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
+<div class="code-block"><button class="copy-btn" type="button" data-copy="LLM_BASE_URL=http://host.docker.internal:11434/v1&#10;LLM_API_KEY=ollama&#10;LLM_MODEL=qwen3.5:4b">Copy</button><pre><code>LLM_BASE_URL=http://host.docker.internal:11434/v1
 LLM_API_KEY=ollama
-LLM_MODEL=qwen2.5:7b</code></pre></div>
+LLM_MODEL=qwen3.5:4b</code></pre></div>
 
         <h2 id="gpu">Weak hardware and a 4 GB GPU</h2>
         <p>The container itself is light — one Python process and SQLite, with headless Chromium started only when a Playwright tool is called. The only demanding part is the model, and that is where the right size and settings matter:</p>
@@ -171,13 +174,15 @@ LLM_MODEL=qwen2.5:7b</code></pre></div>
           <table class="article-table">
             <thead><tr><th>Hardware</th><th>What it handles</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td>NVIDIA RTX 3050 Laptop, 4 GB VRAM</td><td>3–4B models fully in VRAM; 7–8B models with partial CPU offload</td><td>Tested — local models work well; use <code>qwen2.5:3b</code> for speed or <code>qwen2.5:7b</code> with 16 GB RAM</td></tr>
-              <tr><td>Intel N97 mini-PC, 16 GB RAM, CPU only</td><td>7–8B models at usable speed, 3–4B faster</td><td>The whole install including image build took ~314 seconds (~5 min)</td></tr>
+              <tr><td>NVIDIA RTX 3050 Laptop, 4 GB VRAM</td><td>Qwen 3.5 4B and other ≤ 4 GB models fully in VRAM; 7–9B models above 4 GB with partial CPU offload</td><td>Tested — local models work well; start with <code>qwen3.5:4b</code>; for 7–9B use 16 GB RAM or the HiveOS rig</td></tr>
+              <tr><td>Intel N97 mini-PC, 16 GB RAM, CPU only</td><td>7–9B models at usable speed, 4B faster</td><td>The whole install including image build took ~314 seconds (~5 min)</td></tr>
               <tr><td>Old laptop: AMD A4-3300M (2 cores), 2.2 GB RAM, no GPU</td><td>No local model fits; use a cloud key such as free ASI1</td><td>The agent still ran all 35 tools, file tools and shell; image build took 833.6 s (~14 min)</td></tr>
             </tbody>
           </table>
         </div>
         <p>Local models on CPU are usable but slower than on a GPU. A 4 GB graphics card is already enough for comfortable everyday tasks — file work, web research, memory, cron reports — when you pick a model that fits.</p>
+        <h3>Models larger than 4 GB of VRAM</h3>
+        <p>Models such as <code>qwen2.5:7b</code> (7–8B) and <code>qwen3.5:9b</code> (9B) need roughly 4.5–6.6 GB at Q4. On a 4 GB GPU Ollama automatically splits them between GPU and CPU: they still run, but generation becomes slower and system RAM matters — 16 GB is the practical minimum, 32 GB is comfortable. If you want full-speed larger models, use a card with 8–12 GB of VRAM or a multi-GPU machine — for example a HiveOS mining rig with three GPUs: <a href="/hiveos/">how we run Ollama on HiveOS</a>.</p>
 
         <h2 id="tune">Tune small models for reliable tool calls</h2>
         <ul>
@@ -185,7 +190,7 @@ LLM_MODEL=qwen2.5:7b</code></pre></div>
           <li><strong>Max tool steps.</strong> <strong>Settings → General → Max tool steps</strong>: 5–8 steps is plenty for most tasks and prevents a weak model from looping. The default is 10.</li>
           <li><strong>Fewer tools.</strong> In <strong>Settings → Tools</strong> uncheck what you do not need. Every enabled tool adds lines to the system prompt; a shorter list means fewer wrong tool choices and faster answers.</li>
           <li><strong>Short custom instructions.</strong> Keep the extra instructions field in <strong>Settings → General</strong> empty or to one or two lines.</li>
-          <li><strong>Model for the job.</strong> 3–4B models are fast for simple commands and file edits; 7–8B models handle multi-step reasoning and tool chains better. A model that was pulled with the <code>-instruct</code> tag or a chat-tuned family follows the JSON format more reliably.</li>
+          <li><strong>Model for the job.</strong> <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) is fast and reliable for commands, file edits and tool calls on a 4 GB card. Larger 7–9B models (<code>qwen2.5:7b</code>, <code>qwen3.5:9b</code>) handle longer reasoning chains better when you have enough RAM or VRAM. Chat-tuned models follow the JSON format more reliably.</li>
         </ul>
         <div class="callout"><strong>Keep Ollama's context window moderate on small GPUs.</strong> A large context consumes VRAM and can push layers out to CPU. If you often need long documents, use a cloud model for those chats or run a bigger GPU.</div>
 
@@ -204,9 +209,9 @@ LLM_MODEL=qwen2.5:7b</code></pre></div>
             <tbody>
               <tr><td>Fetch models fails / connection refused</td><td>Ollama is not running or the URL points to <code>localhost</code> inside the container</td><td>Run <code>ollama list</code>; use <code>http://host.docker.internal:11434/v1</code>; on Linux add <code>extra_hosts: host.docker.internal:host-gateway</code> and <code>docker compose up -d</code></td></tr>
               <tr><td>Model list is empty</td><td>No model has been pulled yet</td><td>Run <code>ollama pull qwen2.5:3b</code> (or another model), then press <strong>Fetch models</strong> again</td></tr>
-              <tr><td>The model answers in plain text instead of calling tools</td><td>Too much context, too many tools or a very small model</td><td>Set dialog context to 0–2, max steps to 5–8, disable unused tools; try <code>qwen2.5:7b</code></td></tr>
-              <tr><td>Answers are slow</td><td>7–8B model partly offloaded to CPU on a 4 GB GPU</td><td>Use a 3–4B model, close GPU-heavy apps, reduce context and tool count</td></tr>
-              <tr><td>Out of memory</td><td>Model does not fit VRAM/RAM</td><td>Choose a 3B/4B model, or use a cloud provider such as ASI1 with a free key</td></tr>
+              <tr><td>The model answers in plain text instead of calling tools</td><td>Too much context, too many tools or a very small model</td><td>Set dialog context to 0–2, max steps to 5–8, disable unused tools; try <code>qwen3.5:4b</code></td></tr>
+              <tr><td>Answers are slow</td><td>7–8B model partly offloaded to CPU on a 4 GB GPU</td><td>Use <code>qwen3.5:4b</code>, close GPU-heavy apps, reduce context and tool count</td></tr>
+              <tr><td>Out of memory</td><td>Model does not fit VRAM/RAM</td><td>Choose <code>qwen3.5:4b</code> or a cloud provider such as ASI1 with a free key</td></tr>
               <tr><td>Replies are cut off or the model forgets the task</td><td>Context window is too small for the prompt</td><td>Lower the dialog context and max steps, or use a model with a larger context</td></tr>
               <tr><td><code>host.docker.internal</code> does not resolve</td><td>Docker Engine on Linux without host gateway</td><td>Add <code>extra_hosts</code> to <code>docker-compose.yml</code> (shown above) or use the host's LAN IP with <code>OLLAMA_HOST=0.0.0.0:11434</code></td></tr>
             </tbody>
@@ -221,6 +226,7 @@ cp .env.example .env
 docker compose up -d --build</code></pre></div>
         <div class="article-cta">
           <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/hiveos/">Ollama on HiveOS</a>
           <a class="btn btn-ghost" href="/mcp/">MCP server guide</a>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">↗</span></a>
         </div>
@@ -228,6 +234,7 @@ docker compose up -d --build</code></pre></div>
 
         <h2 id="next">What to read next</h2>
         <ul>
+          <li><a href="/hiveos/">Ollama on HiveOS: running local models on a mining rig</a> — overclock rules, start.sh, screen and LAN connection.</li>
           <li><a href="/mcp/">What is an MCP server and how to connect one</a> — give the agent a browser, memory, filesystem, git or remote tools.</li>
           <li><a href="/how-it-works/">How AI Agent Terminal works</a> — the agent loop, 35 tools, security model and honest limitations.</li>
           <li><a href="/#models">Local models on the main page</a> — the short version for the impatient.</li>
@@ -262,6 +269,7 @@ docker compose up -d --build</code></pre></div>
         <div class="footer-col">
           <div class="t">Guides</div>
           <a href="/ollama/">Ollama guide</a>
+          <a href="/hiveos/">Ollama on HiveOS</a>
           <a href="/mcp/">MCP server guide</a>
           <a href="/how-it-works/">How it works</a>
           <a href="/#install">Install</a>

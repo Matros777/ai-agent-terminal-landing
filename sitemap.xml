@@ -73,4 +73,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/mcp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/mcp/"/>
   </url>
+  <url>
+    <loc>https://aiagentterminal.space/hiveos/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/hiveos/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos/"/>
+  </url>
 </urlset>

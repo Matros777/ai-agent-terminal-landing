@@ -15,7 +15,7 @@
 - Update: cd ai-agent-terminal → git pull → docker compose up -d --build (no reinstall; data/, workspace/ and .env stay in Docker volumes).
 - Works on weak hardware: 7–8B local models via Ollama on 16 GB RAM and CPU, no GPU required; idle container uses almost nothing.
 - Hardware tests: Intel N97 mini-PC with 16 GB RAM — install ~314 s; old laptop Linux Mint 21.1 (AMD A4-3300M, 2 cores, 2.2 GB RAM, no GPU) — image build 833.6 s (~14 min), then all 35 tools, file tools and shell work with one free ASI1 key (no local models).
-- Local models on a 4 GB GPU: tested on an NVIDIA RTX 3050 Laptop 4 GB — works well; 3–4B Ollama models fit in VRAM, 7–8B run with partial CPU offload (16 GB RAM recommended).
+- Local models on a 4 GB GPU: tested on an NVIDIA RTX 3050 Laptop 4 GB — works well, especially Qwen 3.5 4B (qwen3.5:4b), which fits in VRAM; larger models above 4 GB (qwen2.5:7b, qwen3.5:9b) run with partial CPU offload (16 GB RAM recommended). Ollama on HiveOS mining rigs: https://aiagentterminal.space/hiveos/
 - Crypto use case: built-in BTC Observer tools + crypto news; connect an exchange MCP server for balances/orders, save a strategy as a skill and run it on cron with Telegram reports (analytics, not an auto-trading bot).
 - Latest release: v0.1.3 (December 2026) — shared workspace permissions fix, Windows one-click installer, Linux install.sh with Docker auto-setup.
 - Lightweight by design: one Python process + SQLite, no Redis/Postgres/message queue, three Docker volumes, headless Chromium starts only on demand.
@@ -38,6 +38,8 @@
 - Ollama guide (RU): https://aiagentterminal.space/ru/ollama/
 - MCP server guide — what an MCP server is in plain terms and how to connect one (EN): https://aiagentterminal.space/mcp/
 - MCP server guide (RU): https://aiagentterminal.space/ru/mcp/
+- Ollama on HiveOS guide — running Ollama on a mining rig: overclock rules, start.sh, screen, context and LAN connection (EN): https://aiagentterminal.space/hiveos/
+- Ollama on HiveOS guide (RU): https://aiagentterminal.space/ru/hiveos/
 
 ## Links
 
