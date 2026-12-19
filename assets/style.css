@@ -651,3 +651,6 @@
   .install-actions{gap:8px;flex-wrap:nowrap;justify-content:center}
   .install-actions .btn{padding:11px 14px;font-size:.86rem;gap:6px}
 }
+
+/* AI Agents Directory badge: dark theme via CSS filter (HTML snippet stays official) */
+a[href="https://aiagentsdirectory.com"] > img[src*="featured-badge"]{filter:invert(1) hue-rotate(180deg) brightness(1.06)}
