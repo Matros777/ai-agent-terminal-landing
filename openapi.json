@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Agent Terminal — Public Discovery API",
-    "description": "Machine-readable description of the AI Agent Terminal project for crawlers and AI agents: project info, guides (Ollama, MCP servers, Ollama on HiveOS — EN/RU), 35 tools, hardware tests and links.",
-    "version": "0.1.3",
+    "description": "Machine-readable description of the AI Agent Terminal project for crawlers and AI agents: project info, guides (Ollama, MCP servers, Ollama on HiveOS, Telegram bot — EN/RU), 35 tools, hardware tests, links and a human-readable API overview at /api/ (EN) and /ru/api/ (RU).",
+    "version": "0.1.5",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://www.gnu.org/licenses/agpl-3.0.html"
@@ -18,7 +18,7 @@
     "/api/info": {
       "get": {
         "summary": "Project information",
-        "description": "Full machine-readable description of the project: features, tools, install commands, guides (Ollama, MCP, HiveOS, EN/RU), pages list, hardware tests and links.",
+        "description": "Full machine-readable description of the project: features, tools, install commands, guides (Ollama, MCP, HiveOS, Telegram bot, EN/RU), pages list, hardware tests and links.",
         "responses": {
           "200": {
             "description": "Project info",
@@ -92,10 +92,24 @@
           }
         }
       }
+    },
+    "/api/": {
+      "get": {
+        "summary": "Human-readable API overview",
+        "description": "HTML page describing this public discovery API, its endpoints and examples. English at /api/, Russian at /ru/api/.",
+        "responses": {
+          "200": {
+            "description": "API overview page",
+            "content": {
+              "text/html": {}
+            }
+          }
+        }
+      }
     }
   },
   "externalDocs": {
-    "description": "AI Agent Terminal landing (EN/RU guides)",
+    "description": "AI Agent Terminal landing (EN/RU guides, Telegram bot guide, public API overview)",
     "url": "https://aiagentterminal.space/"
   }
 }

@@ -102,6 +102,7 @@
         <a href="#why">Зачем агенту MCP</a>
         <a href="#how">Как MCP работает в агенте</a>
         <a href="#presets">Пресеты и Playwright MCP</a>
+        <a href="#catalog">Каталог MCP-серверов</a>
         <a href="#connect">Как подключить сервер</a>
         <a href="#examples">Реальные примеры</a>
         <a href="#security">Безопасность и подтверждение</a>
@@ -172,6 +173,25 @@
           </table>
         </div>
         <p>Пресеты — это готовые значения для формы: нажмите пресет, проверьте поля, нажмите <strong>Проверить</strong>, чтобы увидеть список инструментов, и затем <strong>Сохранить</strong>.</p>
+
+        <h2 id="catalog">Каталог MCP-серверов: что подключать в первую очередь</h2>
+        <p>Здесь собраны серверы, которые работают с AI Agent Terminal из коробки (пресеты в <strong>Настройках → MCP</strong>), и популярные серверы, которые можно добавить вручную. Все они говорят на MCP через <code>stdio</code> или streamable <code>HTTP</code>; <code>npx</code>, <code>uvx</code> и <code>python3</code> уже есть в образе контейнера.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Сервер</th><th>Транспорт</th><th>Как подключить</th><th>Что добавляет</th></tr></thead>
+            <tbody>
+              <tr><td><code>playwright</code> · предустановлен</td><td>stdio</td><td>Пресет — уже подключён и включён</td><td>Headless Chromium: 25 браузерных инструментов для страниц, кликов, форм, консоли, сети и скриншотов</td></tr>
+              <tr><td><code>filesystem</code></td><td>stdio</td><td>Пресет · <code>npx -y @modelcontextprotocol/server-filesystem &lt;workspace&gt;</code></td><td>Чтение, запись, перемещение и поиск файлов — только внутри папки workspace</td></tr>
+              <tr><td><code>memory</code></td><td>stdio</td><td>Пресет · <code>npx -y @modelcontextprotocol/server-memory</code></td><td>Память в виде графа знаний: сущности, связи и наблюдения, которые сохраняются между чатами</td></tr>
+              <tr><td><code>sequential-thinking</code></td><td>stdio</td><td>Пресет · <code>npx -y @modelcontextprotocol/server-sequential-thinking</code></td><td>Пошаговые структурированные рассуждения для планирования и сложных задач</td></tr>
+              <tr><td><code>everything</code></td><td>stdio</td><td>Пресет · <code>npx -y @modelcontextprotocol/server-everything</code></td><td>Эталонный тестовый сервер с примерами инструментов, ресурсов и промптов — проще всего понять, как устроен MCP</td></tr>
+              <tr><td><code>btc-observer</code></td><td>HTTP</td><td>Пресет · <code>https://btc-observer.ivanbenks7-e96.workers.dev/mcp</code></td><td>Удалённый MCP-эндпоинт аналитики BTC (те же крипто-данные уже встроены пятью инструментами <code>btc_*</code>)</td></tr>
+              <tr><td><code>git</code></td><td>stdio</td><td>Вручную · <code>uvx mcp-server-git</code></td><td>Git для репозитория в workspace: status, diff, log, add, commit, branch, show, merge — только локальные операции</td></tr>
+              <tr><td>Свой или любой другой сервер</td><td>stdio / HTTP</td><td>Вручную · Настройки → MCP → + Добавить MCP-сервер</td><td>Базы данных, биржевые API, внутренние сервисы — всё, что говорит на MCP. Предпочитайте официальные или известные серверы и проверяйте команду перед «Сохранить»</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Как читать таблицу: <strong>Пресет</strong> — форма в «Настройках → MCP» заполняется сама: нажмите пресет, проверьте поля, нажмите <strong>Проверить</strong>, чтобы увидеть инструменты, и <strong>Сохранить</strong>. <strong>Вручную</strong> — впишите команду или URL сами. Оставляйте включёнными только нужные серверы: каждый подключённый инструмент добавляется в системный промпт, а для небольших локальных моделей это особенно важно.</p>
 
         <h2 id="connect">Как подключить MCP-сервер</h2>
         <h3>Вариант A — попросить агента в чате</h3>
@@ -248,6 +268,7 @@ docker compose up -d --build</code></pre></div>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
+          <li><a href="/ru/telegram/">Гайд по Telegram-боту: свой ИИ-агент в Telegram</a> — настройка через @BotFather, фото, голосовые сообщения и отчёты по расписанию.</li>
           <li><a href="/ru/ollama/">Как запустить локального ИИ-агента на Ollama в Docker</a> — установка, подключение и настройка локальных моделей.</li>
           <li><a href="/ru/how-it-works/#mcp">Как работает AI Agent Terminal — раздел MCP</a> — место MCP в цикле агента.</li>
           <li><a href="/ru/#mcp">MCP-серверы на главной</a> — краткий обзор и скриншоты.</li>
@@ -283,6 +304,7 @@ docker compose up -d --build</code></pre></div>
           <div class="t">Гайды</div>
           <a href="/ru/ollama/">Гайд по Ollama</a>
           <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/telegram/">Гайд по Telegram-боту</a>
           <a href="/ru/how-it-works/">Как это работает</a>
           <a href="/ru/#install">Установка</a>
           <a href="/ru/#faq">FAQ</a>

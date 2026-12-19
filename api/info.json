@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "AI Agent Terminal",
   "slug": "ai-agent-terminal",
-  "version": "0.1.3",
+  "version": "0.1.5",
   "description": "Self-hosted AI agent in one Docker container: 35 built-in tools, MCP servers, Playwright browser, Telegram bot, cron tasks and skills. Local-first. Runs on Ollama and any OpenAI-compatible provider. No telemetry.",
   "description_ru": "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и skills. Работает с Ollama и любым OpenAI-совместимым провайдером. Без телеметрии.",
   "license": "AGPL-3.0",
@@ -28,11 +28,12 @@
     "Telegram bot (text, photos, voice) + cron reports",
     "Skills system (markdown recipes)",
     "Local models: Ollama, LM Studio, vLLM, llama.cpp — 7–8B models run on 16 GB RAM without a GPU",
-    "Latest release v0.1.3: Windows one-click installer, Linux install.sh with Docker auto-setup",
+    "Latest release v0.1.5: games hub (2D Domino, Durak, Blackjack 21), fireworks, 36/52 deck, Windows one-click installer, Linux install.sh with Docker auto-setup",
     "Any OpenAI-compatible provider",
     "Workspace isolation + sandbox user by default",
     "PWA + English / Russian interface",
-    "Guides: Ollama, MCP servers and Ollama on HiveOS (EN/RU)"
+    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot and public API (EN/RU)",
+    "Telegram bot guide and public API page (EN/RU)"
   ],
   "tools": {
     "total": 35,
@@ -165,6 +166,13 @@
       "ru": "https://aiagentterminal.space/ru/hiveos/",
       "title_en": "Ollama on HiveOS: Local AI Models on a GPU Mining Rig",
       "title_ru": "Ollama на HiveOS: локальные ИИ-модели на майнинг-ферме с GPU"
+    },
+    {
+      "slug": "telegram",
+      "en": "https://aiagentterminal.space/telegram/",
+      "ru": "https://aiagentterminal.space/ru/telegram/",
+      "title_en": "Telegram AI agent: your self-hosted bot with 35 tools",
+      "title_ru": "ИИ-агент в Telegram: свой бот с 35 инструментами"
     }
   ],
   "pages": [
@@ -177,6 +185,15 @@
     "https://aiagentterminal.space/mcp/",
     "https://aiagentterminal.space/ru/mcp/",
     "https://aiagentterminal.space/hiveos/",
-    "https://aiagentterminal.space/ru/hiveos/"
-  ]
+    "https://aiagentterminal.space/ru/hiveos/",
+    "https://aiagentterminal.space/telegram/",
+    "https://aiagentterminal.space/ru/telegram/",
+    "https://aiagentterminal.space/api/",
+    "https://aiagentterminal.space/ru/api/"
+  ],
+  "api_page": {
+    "en": "https://aiagentterminal.space/api/",
+    "ru": "https://aiagentterminal.space/ru/api/",
+    "description": "Human-readable overview of the public discovery API: JSON endpoints, OpenAPI 3.1, llms.txt, sitemap and robots."
+  }
 }

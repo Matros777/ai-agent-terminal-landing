@@ -7,7 +7,7 @@
 - 35 built-in tools: shell and files, web and search, crypto (BTC Observer), media, memory and history, git and tunnel, utilities, MCP/skills/cron.
 - MCP servers: stdio and streamable HTTP; presets: playwright, filesystem, memory, sequential-thinking, everything, btc-observer.
 - Playwright MCP preinstalled: headless Chromium, 25 browser tools, screenshots straight into the chat.
-- Telegram bot: text, photos (vision), voice messages, reports; commands /new, /id, /help.
+- Telegram bot: text, photos (vision), voice messages up to 3 minutes (speech recognition), images/GIF/video replies and short-lived live preview links; commands /start, /new, /id, /help; only the owner chat ID can use the bot.
 - Cron: standard 5-field cron, reports saved to a dedicated chat and sent to Telegram.
 - Model providers: any OpenAI-compatible endpoint — Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1.
 - Secure by default: files limited to workspace, shell runs as the sandbox user, full access is off.
@@ -17,7 +17,7 @@
 - Hardware tests: Intel N97 mini-PC with 16 GB RAM — install ~314 s; old laptop Linux Mint 21.1 (AMD A4-3300M, 2 cores, 2.2 GB RAM, no GPU) — image build 833.6 s (~14 min), then all 35 tools, file tools and shell work with one free ASI1 key (no local models).
 - Local models on a 4 GB GPU: tested on an NVIDIA RTX 3050 Laptop 4 GB — works well, especially Qwen 3.5 4B (qwen3.5:4b), which fits in VRAM; larger models above 4 GB (qwen2.5:7b, qwen3.5:9b) run with partial CPU offload (16 GB RAM recommended). Ollama on HiveOS mining rigs: https://aiagentterminal.space/hiveos/
 - Crypto use case: built-in BTC Observer tools + crypto news; connect an exchange MCP server for balances/orders, save a strategy as a skill and run it on cron with Telegram reports (analytics, not an auto-trading bot).
-- Latest release: v0.1.3 (December 2026) — shared workspace permissions fix, Windows one-click installer, Linux install.sh with Docker auto-setup.
+- Latest release: v0.1.5 (December 2026) — games hub (2D Domino, Durak, Blackjack 21), fireworks, 36/52 deck, Windows one-click installer, Linux install.sh with Docker auto-setup.
 - Lightweight by design: one Python process + SQLite, no Redis/Postgres/message queue, three Docker volumes, headless Chromium starts only on demand.
 
 ## Machine-readable endpoints
@@ -28,6 +28,7 @@
 - AI plugin manifest: https://aiagentterminal.space/.well-known/ai-plugin.json
 - Sitemap: https://aiagentterminal.space/sitemap.xml
 - LLM instructions: https://aiagentterminal.space/llms.txt
+- Public API overview (HTML, EN/RU): https://aiagentterminal.space/api/ · https://aiagentterminal.space/ru/api/
 
 ## Pages
 
@@ -41,6 +42,10 @@
 - MCP server guide (RU): https://aiagentterminal.space/ru/mcp/
 - Ollama on HiveOS guide — running Ollama on a mining rig: overclock rules, start.sh, screen, context and LAN connection (EN): https://aiagentterminal.space/hiveos/
 - Ollama on HiveOS guide (RU): https://aiagentterminal.space/ru/hiveos/
+- Telegram bot guide — run your self-hosted agent in Telegram: @BotFather setup, photos, voice messages, live pages and cron reports (EN): https://aiagentterminal.space/telegram/
+- Telegram bot guide (RU): https://aiagentterminal.space/ru/telegram/
+- Public API and machine-readable data — JSON endpoints, OpenAPI 3.1, llms.txt, sitemap (EN): https://aiagentterminal.space/api/
+- Public API (RU): https://aiagentterminal.space/ru/api/
 
 ## Links
 

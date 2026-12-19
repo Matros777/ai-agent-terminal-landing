@@ -184,7 +184,7 @@
           <li><strong>Memory</strong> is a small JSON store of facts the agent chooses to remember (<code>remember</code>, <code>recall</code>, <code>forget</code>) — visible and editable in the Memory panel.</li>
           <li><strong>Skills</strong> are markdown recipes in <code>workspace/skills/</code> with a name and description. The agent sees the catalog, loads a skill with <code>skill_view</code> when a task matches, and can write new skills itself.</li>
           <li><strong>Scheduled tasks</strong> use standard 5-field cron. Each run executes the prompt with the same agent, saves the report in its own chat and — if enabled — sends it to Telegram. The agent can create and manage tasks via <code>cronjob_manage</code>.</li>
-          <li><strong>Telegram bot</strong> accepts text, photos for vision models and voice messages (up to 3 minutes), answers with Markdown, sends generated images/screenshots as photos, GIF and video inline, and turns links to workspace HTML/SVG files into short-lived live preview URLs for your phone.</li>
+          <li><strong>Telegram bot</strong> accepts text, photos for vision models and voice messages (up to 3 minutes), answers with Markdown, sends generated images/screenshots as photos, GIF and video inline, and turns links to workspace HTML/SVG files into short-lived live preview URLs for your phone — full guide: <a href="/telegram/">Telegram bot guide</a>.</li>
         </ul>
 
         <h2 id="security">Security model: safe by default</h2>
@@ -291,6 +291,7 @@ docker compose up -d --build</code></pre></div>
           <a href="/ru/how-it-works/" hreflang="ru" lang="ru">Как это работает · RU</a>
           <a href="/ollama/">Ollama guide</a>
           <a href="/mcp/">MCP server guide</a>
+          <a href="/telegram/">Telegram bot guide</a>
           <a href="/#install">Install</a>
           <a href="/#faq">FAQ</a>
         </div>

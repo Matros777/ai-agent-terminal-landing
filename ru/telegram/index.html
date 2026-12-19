@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИИ-агент в Telegram: свой бот с 35 инструментами</title>
+  <meta name="description" content="Как запустить своего ИИ-агента в Telegram: настройка через @BotFather за 2 минуты, задачи текстом, фото и голосом, картинки и живые страницы в ответ, отчёты по cron.">
+  <meta name="keywords" content="ии агент telegram, telegram бот ии агент, свой telegram бот ии, локальный ии агент telegram, ollama telegram бот, telegram бот docker, голосовые сообщения ии агент, отчёты cron в telegram, open source ии агент telegram бот">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ru/telegram/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/telegram/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/telegram/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/telegram/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/telegram/">
+  <meta property="og:title" content="ИИ-агент в Telegram: свой бот с 35 инструментами">
+  <meta property="og:description" content="Как запустить своего ИИ-агента в Telegram: настройка через @BotFather за 2 минуты, задачи текстом, фото и голосом, картинки и живые страницы в ответ, отчёты по cron.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI Agent Terminal — локальный ИИ-агент в Telegram">
+  <meta property="article:published_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ИИ-агент в Telegram: свой бот с 35 инструментами">
+  <meta name="twitter:description" content="Как запустить своего ИИ-агента в Telegram: настройка через @BotFather за 2 минуты, задачи текстом, фото и голосом, картинки и живые страницы в ответ, отчёты по cron.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta name="twitter:image:alt" content="AI Agent Terminal — локальный ИИ-агент в Telegram">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261219c">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/telegram/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Гайд по Telegram-боту</span>
+      </nav>
+      <div class="kicker">ГАЙД ПО TELEGRAM-БОТУ</div>
+      <h1>ИИ-агент в Telegram: свой бот <span class="grad-text">с 35 инструментами</span></h1>
+      <p class="lead">В AI Agent Terminal уже встроен Telegram-бот: тот же агент, 35 инструментов, память и история — без домена, проброса портов и отдельного сервиса. Подключите @BotFather один раз и пишите агенту с любого устройства: задачи текстом, фото и голосом, ответы с картинками и живыми страницами, а отчёты по расписанию приходят вовремя.</p>
+      <div class="article-meta">
+        <span>Обновлено 19.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
+      </div>
+      <figure class="article-cover">
+        <!-- Обложка-заглушка: заменить на /assets/telegram-bot.gif (и og-telegram.jpg), когда будет файл -->
+        <img src="/assets/chat-2.webp" alt="AI Agent Terminal: чат с вызовами инструментов, файлами workspace и скиллами — тот же агент работает в Telegram" width="1600" height="847">
+        <figcaption>Тот же агент, инструменты и история — в браузере и в Telegram.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="Содержание">
+        <div class="toc-title">Содержание</div>
+        <a href="#why">Зачем Telegram-бот</a>
+        <a href="#setup">Настройка за 2 минуты</a>
+        <a href="#commands">Команды и сессии</a>
+        <a href="#send">Что можно отправлять</a>
+        <a href="#receive">Что бот присылает в ответ</a>
+        <a href="#cron">Отчёты по расписанию</a>
+        <a href="#security">Безопасность и приватность</a>
+        <a href="#examples">Практические примеры</a>
+        <a href="#fix">Частые проблемы и решения</a>
+        <a href="#try">Попробуйте сами</a>
+        <a href="#next">Что почитать дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro"><strong>Telegram-бот</strong> превращает ваш локальный ИИ-агент в контакт в мессенджере. AI Agent Terminal работает одним Python-процессом в Docker-контейнере; Telegram-бот — часть этого же процесса: не нужен ни отдельный сервис, ни публичный домен, ни проброс портов. Один раз подключаете @BotFather, вставляете токен и свой chat ID в настройки — и тот же агент со всеми <strong>35 инструментами</strong>, памятью, скиллами, браузером Playwright и cron доступен с телефона.</p>
+
+        <h2 id="why">Зачем запускать ИИ-агента в Telegram</h2>
+        <p>Telegram уже стоит на телефоне и компьютере. Вместо того чтобы открывать веб-интерфейс в интернет, бот сам ходит в Telegram: контейнер делает исходящие запросы (long polling), поэтому всё работает за NAT на домашнем сервере, мини-ПК или ноутбуке.</p>
+        <ul>
+          <li><strong>Работает откуда угодно и без домена.</strong> Ни реверс-прокси, ни SSL-сертификата, ни открытых портов — бот подключается к Telegram сам и получает ваши сообщения.</li>
+          <li><strong>Тот же агент, а не урезанный бот.</strong> Каждое сообщение запускает тот же цикл с теми же 35 инструментами: веб-поиск, shell, файлы, браузер Playwright, аналитика BTC, SEO-исследование, генерация изображений, MCP-серверы, скиллы и память.</li>
+          <li><strong>Одна история.</strong> Каждый Telegram-диалог сохраняется в веб-Истории с пометкой <strong>Telegram</strong> — откроете ноутбук позже и увидите, что агент сделал для вас с телефона.</li>
+          <li><strong>Ключи и данные остаются на вашем сервере.</strong> Бот использует ваш локальный том <code>data/</code>, ваших провайдеров и ваши модели — включая локальные модели Ollama.</li>
+          <li><strong>Пользоваться можете только вы.</strong> Бот принимает сообщения только от одного chat ID владельца, указанного в настройках; все остальные получают «This bot is private.»</li>
+        </ul>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th></th><th>Веб-интерфейс</th><th>Telegram-бот</th></tr></thead>
+            <tbody>
+              <tr><td>Где вы им пользуетесь</td><td>Браузер на <code>http://localhost:8020</code> (или в LAN)</td><td>Приложение Telegram на любом устройстве, откуда угодно</td></tr>
+              <tr><td>Сеть</td><td>По умолчанию только локально</td><td>Исходящее соединение из контейнера — порты открывать не нужно</td></tr>
+              <tr><td>Ввод</td><td>Текст, файлы, изображения для vision</td><td>Текст, фото (vision), голосовые (распознавание речи), картинки документом</td></tr>
+              <tr><td>Вывод</td><td>Чат, файлы, живой предпросмотр, изображения</td><td>Markdown-форматирование, фото, GIF, видео, аудио, ссылки на живую страницу</td></tr>
+              <tr><td>Инструменты и история</td><td>Все 35 инструментов</td><td>Те же 35 инструментов и та же история с пометкой Telegram</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="setup">Настройка за 2 минуты</h2>
+        <p>Боту нужны два значения: <strong>токен бота</strong> от @BotFather и ваш <strong>chat ID</strong>. Оба вводятся в веб-интерфейсе — в коде ничего не прописывается.</p>
+        <ol>
+          <li><strong>Создайте бота.</strong> Откройте <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> в Telegram, отправьте <code>/newbot</code>, выберите имя и username, заканчивающийся на <code>bot</code> (например, <code>my_agent_terminal_bot</code>). BotFather пришлёт токен вида <code>123456789:AA…</code> — держите его в секрете.</li>
+          <li><strong>Узнайте свой chat ID.</strong> Отправьте <code>/start</code> боту <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — он ответит вашим числовым ID. Это ваш chat ID владельца (в личном чате он совпадает с ID пользователя). Позже его можно посмотреть командой бота <code>/id</code>.</li>
+          <li><strong>Сохраните настройки.</strong> В AI Agent Terminal откройте <strong>Настройки → Общие → Telegram-бот</strong>, вставьте <strong>токен бота</strong> и <strong>Chat ID владельца</strong>, нажмите <strong>Сохранить</strong>. Бот запустится автоматически — перезапуск контейнера не нужен.</li>
+          <li><strong>Проверьте связь.</strong> Откройте <strong>Настройки → Задачи</strong> и нажмите <strong>Отправить тест</strong> — в Telegram придёт тестовое сообщение. Эти два поля общие: тот же токен и chat ID используются и для бота, и для отчётов по расписанию.</li>
+        </ol>
+        <p>При первом запуске бот сам настраивается через Telegram API: устанавливает <strong>имя</strong>, <strong>описание</strong>, <strong>список команд</strong> (/start, /new, /id, /help) и загружает <strong>логотип проекта как аватар</strong>. После этого напишите боту любое сообщение — он ответит «⏳ Working…» и запустит агента.</p>
+        <div class="callout"><strong>Токен утёк?</strong> Откройте @BotFather → <code>/revoke</code>, получите новый токен, вставьте его в «Настройки → Общие → Telegram-бот» и снова сохраните. Бот переподключится сам.</div>
+
+        <h2 id="commands">Команды и сессии</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Команда</th><th>Что делает</th></tr></thead>
+            <tbody>
+              <tr><td><code>/start</code>, <code>/help</code></td><td>Показывает справку по боту: инструменты, что можно отправлять, история и приватность</td></tr>
+              <tr><td><code>/new</code></td><td>Начать новую сессию — следующее сообщение создаст новый чат в Истории, а не продолжит текущий</td></tr>
+              <tr><td><code>/id</code></td><td>Показать chat ID текущего диалога</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Любой другой текст считается задачей для агента — слэш-команды не нужны.</li>
+          <li>Следующие сообщения в том же Telegram-чате сохраняют контекст диалога, поэтому задачу можно уточнять шаг за шагом.</li>
+          <li>Каждая Telegram-сессия сохраняется в веб-<strong>Истории</strong> с пометкой <strong>Telegram</strong> (<code>source = telegram</code>) — рядом с браузерными чатами.</li>
+          <li>Статусные сообщения бота на английском; агент отвечает на языке вашего сообщения.</li>
+        </ul>
+
+        <h2 id="send">Что можно отправлять боту</h2>
+        <ul>
+          <li><strong>Текст.</strong> Любая задача, которую вы ввели бы в веб-чате: «Проверь курс BTC и пришли короткий отчёт», «Найди 5 SEO-ключей для моего лендинга», «Сделай HTML-счёт и пришли ссылку».</li>
+          <li><strong>Фото.</strong> Пришлите фото или картинку файлом (с подписью или без). Изображение сохраняется в <code>workspace/uploads</code> и передаётся <strong>vision-модели</strong>: «Что на этом скриншоте?», «Найди ошибку на графике», «Опиши это фото товара и напиши объявление».</li>
+          <li><strong>Голосовые сообщения.</strong> Отправьте голосовое до <strong>3 минут</strong> — бот распознает речь (<code>🎤 Recognizing voice…</code>), покажет распознанный текст и выполнит его как задачу. Язык распознавания определяется по языку вашего клиента Telegram; подпись к голосовому сохраняется как дополнительный контекст.</li>
+          <li><strong>Картинки документом.</strong> Если отправить изображение файлом, оно обрабатывается так же, как фото.</li>
+        </ul>
+        <div class="callout"><strong>Для распознавания речи нужен интернет.</strong> Бот переводит голосовое в текст через библиотеку SpeechRecognition, поэтому контейнер должен иметь доступ к сервису распознавания. Если распознать не удалось, бот предупредит — просто напишите задачу текстом. Голосовые длиннее 3 минут отклоняются.</div>
+
+        <h2 id="receive">Что бот присылает в ответ</h2>
+        <p>Пока агент работает, одно статусное сообщение показывает прогресс («⏳ Working…», затем текущий инструмент). Когда задача готова, статусное сообщение заменяется компактной сводкой <strong>🛠 Tools</strong> — только названия инструментов, без сырых аргументов и результатов.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Результат</th><th>Как приходит в Telegram</th></tr></thead>
+            <tbody>
+              <tr><td>Текстовый ответ</td><td>Markdown преобразуется в Telegram HTML: жирный, списки, блоки кода, ссылки; длинные ответы разбиваются на удобные сообщения</td></tr>
+              <tr><td>Сгенерированные картинки</td><td>Отправляются как фото — результаты <code>generate_image</code> и локальные изображения из workspace</td></tr>
+              <tr><td>Скриншоты Playwright</td><td>Приходят как фото прямо в чат</td></tr>
+              <tr><td>GIF</td><td>Отправляется как анимация (крутится в чате)</td></tr>
+              <tr><td>Видео <code>.mp4 .webm .mov</code></td><td>Отправляется встроенным потоковым видео</td></tr>
+              <tr><td>Аудио</td><td>Отправляется как аудиосообщение</td></tr>
+              <tr><td>HTML / SVG-страница из workspace</td><td>Превращается в краткоживущую (2 часа) ссылку живого предпросмотра — тап в Telegram открывает страницу в браузере телефона без логина, мобильный аналог ▶ Live</td></tr>
+              <tr><td>Другие файлы workspace</td><td>Пути workspace (<code>workspace/…</code> или относительные) и ссылки <code>/api/files/raw</code> определяются автоматически и приходят документом</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Если ссылку живого предпросмотра собрать не удалось, HTML-файл приходит документом — его можно открыть в браузере.</p>
+
+        <h2 id="cron">Отчёты по расписанию в Telegram</h2>
+        <p>Тот же токен бота и chat ID работают и для <strong>задач по расписанию</strong>. Задача — это обычный cron из 5 полей плюс промпт: каждый запуск выполняет промпт тем же агентом, сохраняет отчёт в отдельный чат <strong>«⏰ имя»</strong> в Истории и отправляет его в Telegram.</p>
+        <div class="code-block"><button class="copy-btn" type="button" data-copy="0 9 * * *">Копировать</button><pre><code>0 9 * * *</code></pre></div>
+        <ul>
+          <li><strong>Попросите агента в чате</strong> — «Каждый день в 9:00 присылай короткий BTC-отчёт в Telegram» — и он создаст задачу через <code>cronjob_manage</code>.</li>
+          <li><strong>Или откройте «Настройки → Задачи»</strong>: укажите токен, chat ID по умолчанию и часовой пояс (пусто = системный), нажмите <strong>Сохранить</strong> и <strong>Отправить тест</strong>, затем создайте задачу: имя, расписание (<code>0 9 * * *</code> = ежедневно в 09:00), промпт и переключатель «Отправлять отчёт в Telegram».</li>
+          <li>На карточке каждой задачи в интерфейсе есть кнопки <strong>Запустить сейчас / Пауза / Изменить / Удалить</strong> и необязательный chat ID для конкретной задачи, если отчёт должен идти в другой чат.</li>
+        </ul>
+        <p>Типичный сценарий отчёта: <code>btc_report</code> → <code>btc_etf</code> → <code>write_file</code> → отчёт сохраняется в свой чат и в 09:00 доставляется в Telegram; все шаги инструментов и результаты доступны в веб-интерфейсе.</p>
+
+        <h2 id="security">Безопасность и приватность</h2>
+        <ul>
+          <li><strong>Приватность по chat ID.</strong> Пользоваться ботом может только указанный chat ID владельца. На сообщения с других аккаунтов бот отвечает «⛔ This bot is private.». Если chat ID ещё не задан, бот отвечает, что не настроен.</li>
+          <li><strong>Секреты не в коде.</strong> Токен бота и chat ID хранятся в <code>data/settings.json</code> внутри Docker-тома <code>data</code>. Не коммитьте их в репозиторий и не передавайте токен — любой, у кого он есть, управляет ботом.</li>
+          <li><strong>Никаких входящих портов.</strong> Контейнер сам опрашивает Telegram исходящими HTTPS-запросами; ничего не публикуется в интернет. Поэтому бот и работает на домашнем сервере за NAT.</li>
+          <li><strong>Те же границы, что у веб-интерфейса.</strong> Агент по-прежнему работает только внутри <code>workspace</code>, а при включённой изоляции Shell (по умолчанию) выполняет команды от непривилегированного пользователя <code>sandbox</code>.</li>
+          <li><strong>Сообщения проходят через Telegram.</strong> Ваши запросы и ответы бота идут через серверы Telegram, а шагу распознавания речи нужен интернет. Для полностью приватной работы с чувствительными данными используйте локальный веб-интерфейс; для удобства в дороге — бота.</li>
+        </ul>
+
+        <h2 id="examples">Практические примеры</h2>
+        <ul>
+          <li><strong>Утренний BTC-отчёт.</strong> Задача cron <code>0 9 * * *</code> с промптом «короткий BTC-отчёт: цена, потоки ETF, ключевые уровни» приходит в Telegram каждое утро — и сохраняется в отдельном чате.</li>
+          <li><strong>Скриншот сайта.</strong> «Открой example.com и сделай скриншот» — браузер Playwright MCP делает работу, а скриншот приходит фото.</li>
+          <li><strong>Вопрос по фото.</strong> Отправьте скриншот с текстом «Какая ошибка здесь показана и как её исправить?» — изображение уйдёт vision-модели вместе с вопросом.</li>
+          <li><strong>Голосовая задача в дороге.</strong> Голосовое: «Найди трёх конкурентов для моего магазина и кратко разбери их цены» — распознанный текст выполняется как обычная задача с веб-поиском.</li>
+          <li><strong>Живая страница для телефона.</strong> «Собери HTML-отчёт в workspace и пришли ссылку» — бот присылает ссылку живого предпросмотра, которая 2 часа открывается в браузере телефона без логина.</li>
+          <li><strong>Git или MCP.</strong> С подключённым MCP-сервером git или своим MCP-сервером задачи вроде «покажи последние коммиты в demo-repo» тоже работают из Telegram.</li>
+        </ul>
+
+        <h2 id="fix">Частые проблемы и решения</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
+            <tbody>
+              <tr><td>Бот вообще не отвечает</td><td>Не сохранены токен или chat ID, либо неверный токен</td><td>«Настройки → Общие → Telegram-бот»: вставьте оба значения и нажмите «Сохранить» (перезапуск не нужен); проверьте лог контейнера <code>docker compose logs --tail=100</code></td></tr>
+              <tr><td>«⛔ This bot is private.»</td><td>Пишете с другого аккаунта или чата, а не с chat ID владельца</td><td>Пишите с аккаунта, чей chat ID сохранён; проверьте ID через @userinfobot или <code>/id</code></td></tr>
+              <tr><td>«⚙ This bot is not configured yet…»</td><td>Поле chat ID пустое</td><td>Укажите Chat ID владельца в «Настройки → Общие → Telegram-бот» и сохраните</td></tr>
+              <tr><td>«Unknown command»</td><td>Команда не из списка /start, /help, /new, /id</td><td>Отправьте задачу обычным текстом; используйте только эти четыре команды</td></tr>
+              <tr><td>Голосовое не распознаётся</td><td>Нет интернета для распознавания речи, нечёткое аудио или дольше 3 минут</td><td>Напишите задачу текстом; проверьте, что у контейнера есть интернет; держите голосовые короче 3 минут</td></tr>
+              <tr><td>В ответе нет картинки</td><td>Ссылка или путь не распознаны как локальный файл</td><td>Используйте путь в workspace или ссылку <code>/api/files/raw</code>; поддерживаются изображения, GIF, MP4/WebM/MOV и аудио</td></tr>
+              <tr><td>Отчёт по cron не приходит в Telegram</td><td>Нет токена/chat ID в «Настройки → Задачи», неверный часовой пояс или выключен «Отправлять отчёт в Telegram»</td><td>Укажите те же токен и chat ID в «Настройки → Задачи», нажмите «Отправить тест», проверьте часовой пояс и переключатель на карточке задачи</td></tr>
+              <tr><td>Бот перестал отвечать после смены токена</td><td>Старый токен отозван или тот же токен использует второй контейнер</td><td>Сохраните новый токен в настройках; один токен бота — только один запущенный экземпляр агента</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="try">Попробуйте сами</h2>
+        <p>Установите агент, вставьте токен от @BotFather и chat ID в «Настройки → Общие → Telegram-бот» — и напишите боту задачу. Установка — четыре команды:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/ru/#install">Установка в 4 команды <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/ru/ollama/">Гайд по Ollama</a>
+          <a class="btn btn-ghost" href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
+        </div>
+        <p class="article-note">Работает и на Ollama, и на слабом железе — см. <a href="/ru/ollama/">гайд по Ollama</a>; а если хотите больше инструментов в Telegram, подключите MCP-сервер по <a href="/ru/mcp/">гайду по MCP</a>.</p>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/how-it-works/#memory">Как работает AI Agent Terminal — чаты, память, cron и Telegram</a> — место бота в архитектуре.</li>
+          <li><a href="/ru/ollama/">Как запустить локального ИИ-агента на Ollama в Docker</a> — полностью локальная модель за тем же Telegram-ботом.</li>
+          <li><a href="/ru/mcp/">Что такое MCP-сервер и как его подключить</a> — добавьте агенту браузер, память, git или удалённые инструменты.</li>
+          <li><a href="/ru/api/">Публичный API и машиночитаемые данные</a> — JSON-эндпоинты, OpenAPI и llms.txt для краулеров и ИИ-агентов.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">←</span> Вернуться на главную</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/ollama/">Гайд по Ollama</a>
+          <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/telegram/">Гайд по Telegram-боту</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+          <a href="/ru/api/">Публичный API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На странице</div>
+          <a href="#setup">Настройка за 2 минуты</a>
+          <a href="#send">Текст, фото, голос</a>
+          <a href="#receive">Картинки и живые страницы</a>
+          <a href="#cron">Отчёты по расписанию</a>
+          <a href="#security">Безопасность</a>
+          <a href="#fix">Ошибки</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "ИИ-агент в Telegram: свой бот с 35 инструментами",
+      "description": "Как запустить локального ИИ-агента в Telegram: настройка через @BotFather, chat ID владельца, отправка текста, фото и голосовых, ответы картинками, GIF, видео и живыми страницами, отчёты по cron и безопасность.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/telegram/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/telegram/",
+      "image": "https://aiagentterminal.space/assets/og-ru.png",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Docker (Linux, macOS, Windows)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://aiagentterminal.space/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайд по Telegram-боту",
+          "item": "https://aiagentterminal.space/ru/telegram/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261217f"></script>
+</body>
+</html>

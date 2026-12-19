@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Публичный API и машиночитаемые данные — AI Agent Terminal</title>
+  <meta name="description" content="Публичный discovery API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
+  <meta name="keywords" content="ai agent terminal api, публичный api json, openapi ии агент, llms.txt, машиночитаемые данные ии агент, список инструментов json, self-hosted ии агент api, ai agent terminal openapi">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ru/api/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/api/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/api/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/api/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/api/">
+  <meta property="og:title" content="Публичный API и машиночитаемые данные — AI Agent Terminal">
+  <meta property="og:description" content="Публичный discovery API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI Agent Terminal — публичный API и машиночитаемые данные">
+  <meta property="article:published_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Публичный API и машиночитаемые данные — AI Agent Terminal">
+  <meta name="twitter:description" content="Публичный discovery API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta name="twitter:image:alt" content="AI Agent Terminal — публичный API и машиночитаемые данные">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261219c">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/api/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Публичный API</span>
+      </nav>
+      <div class="kicker">ПУБЛИЧНЫЙ API</div>
+      <h1>Публичный API и машиночитаемые данные <span class="grad-text">для краулеров и ИИ-агентов</span></h1>
+      <p class="lead">aiagentterminal.space отдаёт небольшой статический discovery API только для чтения: сведения о проекте, список 35 встроенных инструментов, описание OpenAPI 3.1, llms.txt, sitemap и robots. Без ключа, без аккаунта, CORS открыт — и для чтения ничего не нужно устанавливать.</p>
+      <div class="article-meta">
+        <span>Обновлено 19.12.2026</span><span aria-hidden="true">·</span><span>~4 мин чтения</span><span aria-hidden="true">·</span><a href="#endpoints">Эндпоинты</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="Содержание">
+        <div class="toc-title">Содержание</div>
+        <a href="#overview">Что это за API</a>
+        <a href="#endpoints">Эндпоинты</a>
+        <a href="#info">Информация о проекте</a>
+        <a href="#tools">Список инструментов</a>
+        <a href="#openapi">OpenAPI 3.1</a>
+        <a href="#examples">Быстрый старт</a>
+        <a href="#scope">Границы и ограничения</a>
+        <a href="#try">Попробуйте сами</a>
+        <a href="#next">Что почитать дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">Эта страница описывает <strong>публичный discovery API</strong> AI Agent Terminal — JSON- и текстовые файлы, которые отдаются с <code>https://aiagentterminal.space</code> для поисковых краулеров, каталогов, ИИ-агентов и разработчиков. Всё это обычные статические файлы на CDN: <strong>только чтение, без авторизации, CORS включён</strong>, кэш на один час.</p>
+
+        <h2 id="overview">Что это за API</h2>
+        <p>Discovery API отвечает на три вопроса в машиночитаемом виде:</p>
+        <ul>
+          <li><strong>Что такое AI Agent Terminal?</strong> — <code>/api/info</code> возвращает возможности, команды установки, провайдеров, настройки безопасности, тесты железа, гайды и ссылки.</li>
+          <li><strong>Что умеет агент?</strong> — <code>/api/tools</code> перечисляет все 35 встроенных инструментов по категориям.</li>
+          <li><strong>Как описан этот сайт?</strong> — <code>/openapi.json</code>, <code>/llms.txt</code>, <code>/sitemap.xml</code>, <code>/robots.txt</code> и <code>/.well-known/ai-plugin.json</code>.</li>
+        </ul>
+        <div class="callout">Это <strong>не</strong> облачный ИИ-сервис и <strong>не</strong> HTTP-интерфейс самого агента. Агент запускается на вашей машине после установки на <code>http://localhost:8020</code> и защищён сессией входа — он никогда не публикуется на <code>aiagentterminal.space</code>.</div>
+
+        <h2 id="endpoints">Эндпоинты</h2>
+        <p>Все эндпоинты — <code>GET</code>, публичные и кэшируемые. Базовый URL: <code>https://aiagentterminal.space</code>.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>URL</th><th>Формат</th><th>Что возвращает</th></tr></thead>
+            <tbody>
+              <tr><td><code>/api/info</code> <span style="color:var(--dim)">(→ <code>/api/info.json</code>)</span></td><td>JSON</td><td>Информация о проекте: версия, описания EN и RU, лицензия, репозиторий, команды установки, возможности, 35 инструментов по категориям, провайдеры, флаги безопасности, тесты железа, гайды и страницы</td></tr>
+              <tr><td><code>/api/tools</code> <span style="color:var(--dim)">(→ <code>/api/tools.json</code>)</span></td><td>JSON</td><td>Все 35 встроенных инструментов в 8 категориях с количеством</td></tr>
+              <tr><td><code>/openapi.json</code></td><td>OpenAPI 3.1</td><td>Машиночитаемое описание этого публичного API</td></tr>
+              <tr><td><code>/llms.txt</code></td><td>text/plain</td><td>Краткое описание проекта, ключевые факты, эндпоинты и список страниц для LLM и ИИ-краулеров</td></tr>
+              <tr><td><code>/sitemap.xml</code></td><td>XML</td><td>Все индексируемые страницы с <code>hreflang</code>-альтернативами (en, ru, x-default) и датами lastmod</td></tr>
+              <tr><td><code>/robots.txt</code></td><td>text/plain</td><td>Правила для краулеров и ссылка на sitemap</td></tr>
+              <tr><td><code>/.well-known/ai-plugin.json</code></td><td>JSON</td><td>Манифест AI-плагина: имя, описание и ссылки</td></tr>
+              <tr><td><code>/.well-known/security.txt</code></td><td>text/plain</td><td>Контакт по вопросам безопасности</td></tr>
+              <tr><td><code>/api/</code> и <code>/ru/api/</code></td><td>HTML</td><td>Эта человекочитаемая страница (EN и RU)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>JSON-ответы отдаются с <code>Content-Type: application/json; charset=utf-8</code>, <code>Access-Control-Allow-Origin: *</code> и <code>Cache-Control: public, max-age=3600</code> — скрипты в браузере с любого origin могут запрашивать их напрямую.</p>
+
+        <h2 id="info">Информация о проекте — <code>/api/info</code></h2>
+        <p>Один JSON-объект с описанием проекта. Основные поля:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Поле</th><th>Что внутри</th></tr></thead>
+            <tbody>
+              <tr><td><code>name</code>, <code>slug</code>, <code>version</code></td><td>Название проекта, slug и версия последнего релиза</td></tr>
+              <tr><td><code>description</code>, <code>description_ru</code></td><td>Описание в один абзац на английском и русском</td></tr>
+              <tr><td><code>license</code>, <code>homepage</code>, <code>repository</code></td><td>AGPL-3.0, URL сайта и репозиторий на GitHub</td></tr>
+              <tr><td><code>install</code></td><td>Метод установки Docker, четыре команды, URL интерфейса после установки и однострочник</td></tr>
+              <tr><td><code>features</code></td><td>Список возможностей: 35 инструментов, MCP, Playwright, Telegram-бот, локальные модели, безопасность, i18n и другое</td></tr>
+              <tr><td><code>tools</code></td><td>Общее количество (35) и инструменты по категориям</td></tr>
+              <tr><td><code>providers</code></td><td>Поддерживаемые провайдеры: Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1, любой OpenAI-совместимый</td></tr>
+              <tr><td><code>security</code></td><td>Флаги: workspace-only, изоляция shell включена, полный доступ выключен по умолчанию</td></tr>
+              <tr><td><code>hardware_tests</code></td><td>Реальные тестовые машины: мини-ПК Intel N97, старый ноутбук с 2.2 ГБ RAM, ноутбук с RTX 3050 4 ГБ</td></tr>
+              <tr><td><code>guides</code>, <code>pages</code>, <code>sitemap</code>, <code>robots</code></td><td>URL гайдов EN/RU, список страниц и файлы для краулеров</td></tr>
+              <tr><td><code>sameAs</code></td><td>Ссылки на GitHub, Product Hunt, ClawHub и статью</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools">Список инструментов — <code>/api/tools</code></h2>
+        <p>Ответ перечисляет все <strong>35 встроенных инструментов</strong> в 8 категориях:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Категория</th><th>Кол-во</th><th>Инструменты</th></tr></thead>
+            <tbody>
+              <tr><td><code>shell_files</code></td><td>7</td><td><code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code></td></tr>
+              <tr><td><code>web_search</code></td><td>6</td><td><code>web_fetch</code>, <code>http_get</code>, <code>exa_search</code>, <code>news_search</code>, <code>crypto_news</code>, <code>semantic_core</code></td></tr>
+              <tr><td><code>crypto</code></td><td>5</td><td><code>btc_price</code>, <code>btc_report</code>, <code>btc_klines</code>, <code>btc_etf</code>, <code>btc_forecast</code></td></tr>
+              <tr><td><code>media</code></td><td>2</td><td><code>generate_image</code>, <code>art_search</code></td></tr>
+              <tr><td><code>memory</code></td><td>4</td><td><code>remember</code>, <code>recall</code>, <code>forget</code>, <code>chat_history</code></td></tr>
+              <tr><td><code>git_tunnel</code></td><td>4</td><td><code>git_status</code>, <code>git_diff</code>, <code>git_commit</code>, <code>ssh_tunnel</code></td></tr>
+              <tr><td><code>utilities</code></td><td>2</td><td><code>datetime</code>, <code>calculate</code></td></tr>
+              <tr><td><code>mcp_skills_cron</code></td><td>5</td><td><code>propose_mcp</code>, <code>remove_mcp</code>, <code>skills_list</code>, <code>skill_view</code>, <code>cronjob_manage</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="openapi">OpenAPI 3.1 — <code>/openapi.json</code></h2>
+        <p>Документ OpenAPI описывает публичные discovery-эндпоинты выше: <code>/api/info</code>, <code>/api/tools</code>, <code>/llms.txt</code>, <code>/sitemap.xml</code>, <code>/robots.txt</code> и эту страницу. В нём есть лицензия, URL сервера и краткое описание — его можно импортировать в Postman, Insomnia, Swagger UI или загрузчик инструментов ИИ-агента.</p>
+
+        <h2 id="examples">Быстрый старт</h2>
+        <p>Всё работает обычным <code>curl</code> — без заголовков и ключей:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s https://aiagentterminal.space/api/info&#10;curl -s https://aiagentterminal.space/api/tools&#10;curl -s https://aiagentterminal.space/openapi.json">Копировать</button><pre><code>curl -s https://aiagentterminal.space/api/info
+curl -s https://aiagentterminal.space/api/tools
+curl -s https://aiagentterminal.space/openapi.json</code></pre></div>
+        <p>Из браузера или Node.js (CORS открыт):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="const info = await fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json());&#10;console.log(info.name, info.version, info.tools.total + ' tools');">Копировать</button><pre><code>const info = await fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json());
+console.log(info.name, info.version, info.tools.total + ' tools');</code></pre></div>
+        <p>И из Python:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="import json, urllib.request&#10;info = json.load(urllib.request.urlopen('https://aiagentterminal.space/api/info'))&#10;print(info['name'], info['version'], info['tools']['total'])">Копировать</button><pre><code>import json, urllib.request
+info = json.load(urllib.request.urlopen('https://aiagentterminal.space/api/info'))
+print(info['name'], info['version'], info['tools']['total'])</code></pre></div>
+
+        <h2 id="scope">Границы и ограничения</h2>
+        <ul>
+          <li><strong>Только чтение и статика.</strong> Никаких операций записи, аккаунтов, токенов и ключей — файлы лежат на CDN и кэшируются на час.</li>
+          <li><strong>Discovery, а не инференс.</strong> API описывает проект, но не запускает модели и агента. Чтобы пользоваться агентом, установите Docker-контейнер — см. <a href="/ru/#install">раздел установки</a>.</li>
+          <li><strong>Это не API локального агента.</strong> У установленного агента свой HTTP-интерфейс на <code>http://localhost:8020</code> для веб-интерфейса, защищённый сессией входа. Он локальный для вашей машины и здесь как публичный API не документируется.</li>
+          <li><strong>Без телеметрии.</strong> Сайт отдаёт статические файлы; чтение этих эндпоинтов не требует аккаунта и его не создаёт.</li>
+        </ul>
+
+        <h2 id="try">Попробуйте сами</h2>
+        <p>Откройте эндпоинты выше в новой вкладке браузера или установите агента и посмотрите всё вживую — четыре команды:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/ru/#install">Установка в 4 команды <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/ru/telegram/">Гайд по Telegram-боту</a>
+          <a class="btn btn-ghost" href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
+        </div>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> — цикл агента, 35 инструментов, безопасность и обновления.</li>
+          <li><a href="/ru/telegram/">Гайд по Telegram-боту</a> — тот же агент и 35 инструментов в мессенджере.</li>
+          <li><a href="/ru/mcp/">Что такое MCP-сервер и как его подключить</a> — расширьте агента внешними инструментами.</li>
+          <li><a href="/ru/ollama/">Как запустить локального ИИ-агента на Ollama в Docker</a> — полностью локальные модели за агентом.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">←</span> Вернуться на главную</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/ollama/">Гайд по Ollama</a>
+          <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/telegram/">Гайд по Telegram-боту</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+          <a href="/ru/api/">Публичный API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На странице</div>
+          <a href="#endpoints">Эндпоинты</a>
+          <a href="#info">О проекте</a>
+          <a href="#tools">35 инструментов</a>
+          <a href="#openapi">OpenAPI</a>
+          <a href="#examples">Быстрый старт</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Публичный API и машиночитаемые данные для краулеров и ИИ-агентов",
+      "description": "Публичный discovery API AI Agent Terminal только для чтения: JSON о проекте, список 35 встроенных инструментов, OpenAPI 3.1, llms.txt, sitemap и robots. Без ключа, CORS открыт.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/api/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/api/",
+      "image": "https://aiagentterminal.space/assets/og-ru.png",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Docker (Linux, macOS, Windows)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://aiagentterminal.space/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Публичный API",
+          "item": "https://aiagentterminal.space/ru/api/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261217f"></script>
+</body>
+</html>

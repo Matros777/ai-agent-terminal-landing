@@ -10,6 +10,10 @@ index.html            — English page (default), SEO/OG/Twitter/JSON-LD (Softwa
 ru/index.html         — Russian page
 how-it-works/index.html — English "How it works" article (TechArticle + BreadcrumbList)
 ru/how-it-works/index.html — Russian "Как это работает" article
+telegram/index.html    — English "Telegram AI agent" guide (TechArticle + BreadcrumbList)
+ru/telegram/index.html — Russian "ИИ-агент в Telegram" guide
+api/index.html         — English human-readable public API overview
+ru/api/index.html      — Russian public API overview
 404.html              — custom 404 (via not_found_handling = "404-page")
 assets/
   style.css           — shared CSS (Grok/xAI-style dark theme)
