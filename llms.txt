@@ -36,8 +36,8 @@
 - Russian: https://aiagentterminal.space/ru/
 - How it works — architecture, agent loop, tools, models, security, updates (EN): https://aiagentterminal.space/how-it-works/
 - How it works (RU): https://aiagentterminal.space/ru/how-it-works/
-- Ollama guide — run a local AI agent on Ollama in Docker: install, model, connect, tuning for weak hardware and a 4 GB RTX 3050 laptop (EN): https://aiagentterminal.space/ollama/
-- Ollama guide (RU): https://aiagentterminal.space/ru/ollama/
+- Ollama guide — connect Ollama to a local AI agent in Docker: install, model, connect (host or LAN), tool calling, tuning for weak hardware and a 4 GB RTX 3050 laptop (EN): https://aiagentterminal.space/ollama/
+- Ollama + локальный ИИ-агент в Docker: гайд по подключению (RU): https://aiagentterminal.space/ru/ollama/
 - MCP server guide — what an MCP server is in plain terms and how to connect one (EN): https://aiagentterminal.space/mcp/
 - MCP server guide (RU): https://aiagentterminal.space/ru/mcp/
 - Ollama on HiveOS guide — running Ollama on a mining rig: overclock rules, start.sh, screen, context and LAN connection (EN): https://aiagentterminal.space/hiveos/

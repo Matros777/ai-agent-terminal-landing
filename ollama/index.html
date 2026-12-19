@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local AI Agent on Ollama: Step-by-Step Docker Guide</title>
-  <meta name="description" content="Run a self-hosted AI agent on Ollama with tool calling: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix errors.">
+  <title>Ollama + Local AI Agent in Docker: Step-by-Step Guide</title>
+  <meta name="description" content="How to connect Ollama to a local AI agent in Docker: install Ollama, pull Qwen 3.5 4B, connect from the container (host or LAN) and fix errors.">
   <meta name="keywords" content="ollama ai agent, local ai agent ollama, ollama docker, how to connect ollama to docker, ollama tool calling agent, qwen3.5 4b, ollama rtx 3050 4gb, local ai agent without gpu, host.docker.internal ollama, ollama docker compose, ollama telegram bot">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -21,20 +21,20 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/ollama/">
-  <meta property="og:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
-  <meta property="og:description" content="Run a self-hosted AI agent on Ollama with tool calling: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix errors.">
+  <meta property="og:title" content="Ollama + Local AI Agent in Docker: Step-by-Step Guide">
+  <meta property="og:description" content="How to connect Ollama to a local AI agent in Docker: install Ollama, pull Qwen 3.5 4B, connect from the container (host or LAN) and fix errors.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="AI Agent Terminal — how to run a local AI agent on Ollama in Docker">
+  <meta property="og:image:alt" content="AI Agent Terminal — how to connect Ollama to a local AI agent in Docker">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
-  <meta name="twitter:description" content="Run a self-hosted AI agent on Ollama with tool calling: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix errors.">
+  <meta name="twitter:title" content="Ollama + Local AI Agent in Docker: Step-by-Step Guide">
+  <meta name="twitter:description" content="How to connect Ollama to a local AI agent in Docker: install Ollama, pull Qwen 3.5 4B, connect from the container (host or LAN) and fix errors.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
-  <meta name="twitter:image:alt" content="AI Agent Terminal — how to run a local AI agent on Ollama in Docker">
+  <meta name="twitter:image:alt" content="AI Agent Terminal — how to connect Ollama to a local AI agent in Docker">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -82,7 +82,7 @@
         <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>Ollama guide</span>
       </nav>
       <div class="kicker">OLLAMA GUIDE</div>
-      <h1>How to run a local AI agent on Ollama <span class="grad-text">in Docker</span></h1>
+      <h1>Local AI agent in Docker: how to connect <span class="grad-text">Ollama</span></h1>
       <p class="lead">Ollama serves open models on your own machine behind an OpenAI-compatible API. This guide shows how to connect it to AI Agent Terminal step by step — from installing Ollama and pulling a model to tuning a small model on a 4 GB GPU and fixing the usual errors.</p>
       <div class="article-meta">
         <span>Updated 18 Dec 2026</span><span aria-hidden="true">·</span><span>~8 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
@@ -115,7 +115,7 @@
 
         <p class="article-intro"><strong>Ollama</strong> runs open language models on your own computer and serves them behind an OpenAI-compatible API. <strong>AI Agent Terminal</strong> can use that API as its brain: you keep all 35 built-in tools, memory, the Playwright browser, cron and Telegram, while every prompt is answered by a model on your hardware — no cloud key and no subscription. This guide covers the full path: install Ollama, pull a model, connect it to the Docker container, tune small models and fix the usual errors.</p>
 
-        <h2 id="what">Why run a local AI agent on Ollama in Docker</h2>
+        <h2 id="what">Why connect Ollama to a local AI agent in Docker</h2>
         <p>A local model removes the two usual dependencies of an AI agent: an API key and a monthly bill. Ollama downloads quantised open models, runs them on your CPU or GPU and exposes a <code>/v1</code> endpoint that speaks the same protocol as OpenAI. For the agent it is simply another provider — the same ReAct loop, tools and memory work exactly as with a cloud model.</p>
         <ul>
           <li><strong>Private by default.</strong> Prompts and tool results go from the agent container to Ollama on your machine — nowhere else.</li>
@@ -367,8 +367,8 @@ docker compose up -d --build</code></pre></div>
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "How to run a local AI agent on Ollama in Docker",
-      "description": "Step-by-step guide to running a self-hosted AI agent on Ollama in Docker: install Ollama, pull qwen2.5 or a 3–4B model, connect via host.docker.internal, tune for weak hardware and a 4 GB RTX 3050 laptop, and fix common errors.",
+      "headline": "Local AI agent in Docker: how to connect Ollama",
+      "description": "Step-by-step guide to connecting Ollama to a local AI agent in Docker: install Ollama, pull qwen2.5 or a 3–4B model, connect via host.docker.internal, tune for weak hardware and a 4 GB RTX 3050 laptop, and fix common errors.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/ollama/",
       "mainEntityOfPage": "https://aiagentterminal.space/ollama/",

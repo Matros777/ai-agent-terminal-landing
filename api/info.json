@@ -150,8 +150,8 @@
       "slug": "ollama",
       "en": "https://aiagentterminal.space/ollama/",
       "ru": "https://aiagentterminal.space/ru/ollama/",
-      "title_en": "How to run a local AI agent on Ollama in Docker",
-      "title_ru": "Как запустить локального ИИ-агента на Ollama в Docker"
+      "title_en": "Ollama + local AI agent in Docker: step-by-step guide",
+      "title_ru": "Ollama + локальный ИИ-агент в Docker: гайд по подключению"
     },
     {
       "slug": "mcp",

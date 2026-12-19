@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Локальный ИИ-агент на Ollama: пошаговый гайд в Docker</title>
-  <meta name="description" content="Как запустить локального ИИ-агента на Ollama в Docker: установка, модель Qwen 3.5 4B, подключение, tool calling, настройка на RTX 3050 4 ГБ и слабом ПК.">
+  <title>Ollama + локальный ИИ-агент в Docker: гайд по подключению</title>
+  <meta name="description" content="Как подключить Ollama к локальному ИИ-агенту в Docker: установка, модель Qwen 3.5 4B, подключение из контейнера (хост или LAN) и частые ошибки.">
   <meta name="keywords" content="локальный ии агент ollama, ollama ии агент, как подключить ollama к docker, ollama docker compose, ollama вызов инструментов, tool calling ollama, qwen3.5 4b, ollama rtx 3050 4 гб, локальный ии агент без видеокарты, host.docker.internal ollama, ollama телеграм бот">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -21,8 +21,8 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/ollama/">
-  <meta property="og:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
-  <meta property="og:description" content="Как запустить локального ИИ-агента на Ollama в Docker: установка, модель Qwen 3.5 4B, подключение, tool calling, настройка на RTX 3050 4 ГБ и слабом ПК.">
+  <meta property="og:title" content="Ollama + локальный ИИ-агент в Docker: гайд по подключению">
+  <meta property="og:description" content="Как подключить Ollama к локальному ИИ-агенту в Docker: установка, модель Qwen 3.5 4B, подключение из контейнера (хост или LAN) и частые ошибки.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
-  <meta name="twitter:description" content="Как запустить локального ИИ-агента на Ollama в Docker: установка, модель Qwen 3.5 4B, подключение, tool calling, настройка на RTX 3050 4 ГБ и слабом ПК.">
+  <meta name="twitter:title" content="Ollama + локальный ИИ-агент в Docker: гайд по подключению">
+  <meta name="twitter:description" content="Как подключить Ollama к локальному ИИ-агенту в Docker: установка, модель Qwen 3.5 4B, подключение из контейнера (хост или LAN) и частые ошибки.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — как запустить локального ИИ-агента на Ollama в Docker">
 
@@ -82,7 +82,7 @@
         <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Гайд по Ollama</span>
       </nav>
       <div class="kicker">ГАЙД ПО OLLAMA</div>
-      <h1>Как запустить локального ИИ-агента на Ollama <span class="grad-text">в Docker</span></h1>
+      <h1>Локальный ИИ-агент в Docker: как подключить <span class="grad-text">Ollama</span></h1>
       <p class="lead">Ollama отдаёт открытые модели на вашем компьютере через OpenAI-совместимый API. В этом гайде — как пошагово подключить её к AI Agent Terminal: от установки Ollama и загрузки модели до настройки небольшой модели на видеокарте 4 ГБ и разбора частых ошибок.</p>
       <div class="article-meta">
         <span>Обновлено 18.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
@@ -115,7 +115,7 @@
 
         <p class="article-intro"><strong>Ollama</strong> запускает открытые языковые модели на вашем компьютере и отдаёт их через OpenAI-совместимый API. <strong>AI Agent Terminal</strong> может использовать этот API как «мозг»: все 35 встроенных инструментов, память, браузер Playwright, cron и Telegram остаются на месте, а на каждый запрос отвечает модель на вашем железе — без облачного ключа и подписки. В этом гайде — весь путь: установка Ollama, загрузка модели, подключение к Docker-контейнеру, настройка под слабое железо и разбор частых ошибок.</p>
 
-        <h2 id="what">Зачем нужен локальный ИИ-агент на Ollama в Docker</h2>
+        <h2 id="what">Зачем подключать Ollama к локальному ИИ-агенту в Docker</h2>
         <p>Локальная модель убирает две привычные зависимости ИИ-агента: API-ключ и ежемесячный счёт. Ollama загружает квантованные открытые модели, запускает их на CPU или GPU и поднимает <code>/v1</code>-эндпоинт, говорящий на том же протоколе, что и OpenAI. Для агента это просто ещё один провайдер — тот же цикл ReAct, инструменты и память работают так же, как с облачной моделью.</p>
         <ul>
           <li><strong>Приватность по умолчанию.</strong> Запросы и результаты инструментов идут из контейнера агента в Ollama на вашей машине — и никуда больше.</li>
@@ -367,8 +367,8 @@ docker compose up -d --build</code></pre></div>
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Как запустить локального ИИ-агента на Ollama в Docker",
-      "description": "Пошаговый гайд: как запустить локального ИИ-агента на Ollama в Docker — установка Ollama, модель qwen2.5 или 3–4B, подключение через host.docker.internal, настройка на слабом железе и RTX 3050 Laptop 4 ГБ, решение частых ошибок.",
+      "headline": "Локальный ИИ-агент в Docker: как подключить Ollama",
+      "description": "Пошаговый гайд: как подключить Ollama к локальному ИИ-агенту в Docker — установка Ollama, модель qwen2.5 или 3–4B, подключение через host.docker.internal, настройка на слабом железе и RTX 3050 Laptop 4 ГБ, решение частых ошибок.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/ollama/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/ollama/",
