@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Public API &amp; Machine-Readable Data — AI Agent Terminal</title>
+  <title>AI Agent Terminal Public API: JSON, OpenAPI 3.1 and llms.txt</title>
   <meta name="description" content="Public discovery API of AI Agent Terminal: JSON project info, 35 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
-  <meta name="keywords" content="ai agent terminal api, public api json, openapi ai agent, llms.txt, machine readable ai agent, ai agent tools json, self-hosted ai agent api, ai agent terminal openapi">
+  <meta name="keywords" content="ai agent terminal api, public api ai agent, ai agent tools json, openapi ai agent, llms.txt, discovery api, machine readable ai agent, ai agent terminal openapi, ai agent terminal json">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/api/">
-  <meta property="og:title" content="Public API &amp; Machine-Readable Data — AI Agent Terminal">
+  <meta property="og:title" content="AI Agent Terminal Public API: JSON, OpenAPI 3.1 and llms.txt">
   <meta property="og:description" content="Public discovery API of AI Agent Terminal: JSON project info, 35 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <meta property="article:published_time" content="2026-12-19T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Public API &amp; Machine-Readable Data — AI Agent Terminal">
+  <meta name="twitter:title" content="AI Agent Terminal Public API: JSON, OpenAPI 3.1 and llms.txt">
   <meta name="twitter:description" content="Public discovery API of AI Agent Terminal: JSON project info, 35 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
   <meta name="twitter:image:alt" content="AI Agent Terminal — public API and machine-readable data">
@@ -102,6 +102,7 @@
         <a href="#examples">Quick start</a>
         <a href="#scope">Scope and limitations</a>
         <a href="#try">Try it yourself</a>
+        <a href="#faq">Public API FAQ</a>
         <a href="#next">What to read next</a>
       </aside>
 
@@ -109,7 +110,8 @@
 
         <p class="article-intro">This page documents the <strong>public discovery API</strong> of AI Agent Terminal — the JSON and text files served from <code>https://aiagentterminal.space</code> for search crawlers, directories, AI agents and developers. Everything here is an ordinary static file on the CDN edge: <strong>read-only, no authentication, CORS enabled</strong>, cached for one hour.</p>
 
-        <h2 id="overview">What this API is</h2>
+        <h2 id="overview">What this public API is and what it is not</h2>
+        <h3>Read-only static files, no API key</h3>
         <p>The discovery API answers three questions in a machine-readable way:</p>
         <ul>
           <li><strong>What is AI Agent Terminal?</strong> — <code>/api/info</code> returns features, install commands, providers, security flags, hardware tests, guides and links.</li>
@@ -118,7 +120,8 @@
         </ul>
         <div class="callout">This is <strong>not</strong> a hosted AI service and <strong>not</strong> the local agent's own HTTP interface. The agent runs on your machine after installation at <code>http://localhost:8020</code> and is protected by a login session — it is never exposed on <code>aiagentterminal.space</code>.</div>
 
-        <h2 id="endpoints">Endpoints</h2>
+        <h2 id="endpoints">API endpoints: JSON, OpenAPI 3.1, llms.txt and sitemap</h2>
+        <h3>All endpoints are public GET requests</h3>
         <p>All endpoints are <code>GET</code>, public and cacheable. Base URL: <code>https://aiagentterminal.space</code>.</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -138,9 +141,10 @@
         </div>
         <p>JSON responses are served with <code>Content-Type: application/json; charset=utf-8</code>, <code>Access-Control-Allow-Origin: *</code> and <code>Cache-Control: public, max-age=3600</code>, so browser scripts on any origin can fetch them directly.</p>
 
-        <h2 id="info">Project info — <code>/api/info</code></h2>
+        <h2 id="info">Project info JSON — <code>/api/info</code></h2>
         <p>A single JSON object describing the project. Main fields:</p>
-        <div class="article-table-wrap">
+                <h3>Fields in /api/info</h3>
+<div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Field</th><th>What is inside</th></tr></thead>
             <tbody>
@@ -159,9 +163,10 @@
           </table>
         </div>
 
-        <h2 id="tools">Tools list — <code>/api/tools</code></h2>
+        <h2 id="tools">Tools list JSON — <code>/api/tools</code>: 35 built-in tools</h2>
         <p>The response lists all <strong>35 built-in tools</strong> in 8 categories:</p>
-        <div class="article-table-wrap">
+                <h3>35 tools in 8 categories</h3>
+<div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Category</th><th>Count</th><th>Tools</th></tr></thead>
             <tbody>
@@ -180,21 +185,25 @@
         <h2 id="openapi">OpenAPI 3.1 — <code>/openapi.json</code></h2>
         <p>The OpenAPI document describes the public discovery endpoints above: <code>/api/info</code>, <code>/api/tools</code>, <code>/llms.txt</code>, <code>/sitemap.xml</code>, <code>/robots.txt</code> and this page. It includes the license, server URL and a short description — enough to import the API into Postman, Insomnia, Swagger UI or an agent's tool loader.</p>
 
-        <h2 id="examples">Quick start</h2>
+        <h2 id="examples">Quick start: curl, JavaScript and Python examples</h2>
         <p>Everything works with plain <code>curl</code> — no headers or keys:</p>
+        <h3>curl</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s https://aiagentterminal.space/api/info&#10;curl -s https://aiagentterminal.space/api/tools&#10;curl -s https://aiagentterminal.space/openapi.json">Copy</button><pre><code>curl -s https://aiagentterminal.space/api/info
 curl -s https://aiagentterminal.space/api/tools
 curl -s https://aiagentterminal.space/openapi.json</code></pre></div>
         <p>From a browser or Node.js (CORS is open):</p>
+        <h3>JavaScript (fetch, CORS open)</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="const info = await fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json());&#10;console.log(info.name, info.version, info.tools.total + ' tools');">Copy</button><pre><code>const info = await fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json());
 console.log(info.name, info.version, info.tools.total + ' tools');</code></pre></div>
         <p>And from Python:</p>
+        <h3>Python (urllib)</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="import json, urllib.request&#10;info = json.load(urllib.request.urlopen('https://aiagentterminal.space/api/info'))&#10;print(info['name'], info['version'], info['tools']['total'])">Copy</button><pre><code>import json, urllib.request
 info = json.load(urllib.request.urlopen('https://aiagentterminal.space/api/info'))
 print(info['name'], info['version'], info['tools']['total'])</code></pre></div>
 
-        <h2 id="scope">Scope and limitations</h2>
-        <ul>
+        <h2 id="scope">Scope, limitations and CORS</h2>
+                <h3>What the API does and does not do</h3>
+<ul>
           <li><strong>Read-only and static.</strong> There are no write operations, no accounts, no tokens and no rate-limit keys — the files sit on the CDN edge and are cached for an hour.</li>
           <li><strong>Discovery, not inference.</strong> The API describes the project; it does not run models or the agent. To actually use the agent, install the Docker container — see the <a href="/#install">install section</a>.</li>
           <li><strong>Not the local agent API.</strong> The installed agent has its own HTTP interface at <code>http://localhost:8020</code> for the web UI, protected by a login session. It is local to your machine and is not documented here as a public API.</li>
@@ -213,6 +222,36 @@ docker compose up -d --build</code></pre></div>
           <a class="btn btn-ghost" href="/mcp/">MCP server guide</a>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">↗</span></a>
         </div>
+
+        <h2 id="faq">Public API FAQ</h2>
+        <details class="faq">
+          <summary>Is there a public API for AI Agent Terminal?</summary>
+          <div class="faq-a">Yes — a static, read-only discovery API: /api/info (JSON project info), /api/tools (list of 35 built-in tools), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml and /robots.txt. No key, no account, CORS open.</div>
+        </details>
+        <details class="faq">
+          <summary>Does the API require an API key or an account?</summary>
+          <div class="faq-a">No. The endpoints are public static files on the CDN edge, cached for one hour, with Access-Control-Allow-Origin: *. There are no tokens, quotas or sign-ups.</div>
+        </details>
+        <details class="faq">
+          <summary>Does /api/info expose the agent's own HTTP API?</summary>
+          <div class="faq-a">No. /api/info describes the project. The installed agent runs its own HTTP interface at http://localhost:8020 on your machine, protected by a login session, and it is never exposed on aiagentterminal.space.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I get the list of 35 tools as JSON?</summary>
+          <div class="faq-a">GET https://aiagentterminal.space/api/tools (or /api/tools.json). The response lists all 35 tools in 8 categories: shell_files, web_search, crypto, media, memory, git_tunnel, utilities and mcp_skills_cron.</div>
+        </details>
+        <details class="faq">
+          <summary>What is llms.txt on this site?</summary>
+          <div class="faq-a">llms.txt is a plain-text summary of the project, key facts, endpoints and the page list for large language models and AI crawlers. Read it at https://aiagentterminal.space/llms.txt.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I call the API from a browser?</summary>
+          <div class="faq-a">Yes. Responses are JSON with CORS open: fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json()) works from any origin. The data is cached for an hour.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I run the agent itself?</summary>
+          <div class="faq-a">The API only describes the project. Install the agent locally with four Docker commands — git clone, cp .env.example .env, docker compose up -d --build — then open http://localhost:8020.</div>
+        </details>
 
         <h2 id="next">What to read next</h2>
         <ul>
@@ -263,6 +302,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#tools">35 tools</a>
           <a href="#openapi">OpenAPI</a>
           <a href="#examples">Quick start</a>
+          <a href="#faq">API FAQ</a>
         </div>
       </div>
     </div>
@@ -318,6 +358,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "Public API",
           "item": "https://aiagentterminal.space/api/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a public API for AI Agent Terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — a static, read-only discovery API: /api/info (JSON project info), /api/tools (list of 35 built-in tools), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml and /robots.txt. No key, no account, CORS open."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the API require an API key or an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The endpoints are public static files on the CDN edge, cached for one hour, with Access-Control-Allow-Origin: *. There are no tokens, quotas or sign-ups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does /api/info expose the agent's own HTTP API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. /api/info describes the project. The installed agent runs its own HTTP interface at http://localhost:8020 on your machine, protected by a login session, and it is never exposed on aiagentterminal.space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the list of 35 tools as JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GET https://aiagentterminal.space/api/tools (or /api/tools.json). The response lists all 35 tools in 8 categories: shell_files, web_search, crypto, media, memory, git_tunnel, utilities and mcp_skills_cron."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is llms.txt on this site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "llms.txt is a plain-text summary of the project, key facts, endpoints and the page list for large language models and AI crawlers. Read it at https://aiagentterminal.space/llms.txt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I call the API from a browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Responses are JSON with CORS open: fetch('https://aiagentterminal.space/api/info').then(r => r.json()) works from any origin. The data is cached for an hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run the agent itself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The API only describes the project. Install the agent locally with four Docker commands — git clone, cp .env.example .env, docker compose up -d --build — then open http://localhost:8020."
+          }
         }
       ]
     }

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Что такое MCP-сервер простыми словами и как его подключить</title>
-  <meta name="description" content="Что такое MCP-сервер простыми словами: как он даёт ИИ-агенту инструменты, stdio и HTTP, пресеты, подключение через чат с подтверждением и безопасность.">
-  <meta name="keywords" content="что такое mcp сервер, mcp сервер простыми словами, model context protocol, как подключить mcp сервер, mcp сервер для ии агента, mcp сервер docker, playwright mcp, stdio mcp http mcp, mcp сервер git, безопасность mcp">
+  <meta name="description" content="Что такое MCP-сервер простыми словами: как подключить его к ИИ-агенту, stdio и HTTP, пресеты (Playwright, Ollama, git), каталог серверов и безопасность.">
+  <meta name="keywords" content="что такое mcp сервер, mcp сервер простыми словами, model context protocol, как подключить mcp сервер к ии агенту, mcp сервер для ии агента, mcp сервер ollama, playwright mcp, mcp сервер git, mcp сервер docker, каталог mcp серверов, безопасность mcp">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/mcp/">
   <meta property="og:title" content="Что такое MCP-сервер простыми словами и как его подключить">
-  <meta property="og:description" content="Что такое MCP-сервер простыми словами: как он даёт ИИ-агенту инструменты, stdio и HTTP, пресеты, подключение через чат с подтверждением и безопасность.">
+  <meta property="og:description" content="Что такое MCP-сервер простыми словами: как подключить его к ИИ-агенту, stdio и HTTP, пресеты (Playwright, Ollama, git), каталог серверов и безопасность.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-mcp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Что такое MCP-сервер простыми словами и как его подключить">
-  <meta name="twitter:description" content="Что такое MCP-сервер простыми словами: как он даёт ИИ-агенту инструменты, stdio и HTTP, пресеты, подключение через чат с подтверждением и безопасность.">
+  <meta name="twitter:description" content="Что такое MCP-сервер простыми словами: как подключить его к ИИ-агенту, stdio и HTTP, пресеты (Playwright, Ollama, git), каталог серверов и безопасность.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-mcp.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — что такое MCP-сервер и как его подключить">
 
@@ -109,6 +109,7 @@
         <a href="#tune">Держите контекст компактным</a>
         <a href="#fix">Частые проблемы и решения</a>
         <a href="#try">Попробовать</a>
+        <a href="#faq">Частые вопросы про MCP</a>
         <a href="#next">Что почитать дальше</a>
       </aside>
 
@@ -119,7 +120,8 @@
         <h2 id="what">Что такое MCP-сервер простыми словами</h2>
         <p>Model Context Protocol — открытый стандарт, который соединяет AI-приложения с внешними возможностями. <strong>Сервер</strong> публикует список инструментов (функций с типизированными аргументами) и, опционально, источники данных. <strong>Клиент</strong> — здесь это агент AI Agent Terminal — запрашивает у сервера список инструментов, описывает их модели и вызывает, когда модель решает ими воспользоваться.</p>
         <p>Простыми словами: встроенный инструмент «вшит» в агента с самого начала, а MCP-сервер — это разъём со стандартным коннектором: его можно добавить, заменить или убрать, не трогая код агента. Каждый MCP-инструмент становится обычным инструментом модели с именем <code>mcp_&lt;сервер&gt;_&lt;инструмент&gt;</code>, например <code>mcp_git_git_status</code> или <code>mcp_playwright_browser_navigate</code>.</p>
-        <div class="article-table-wrap">
+                <h3>MCP-сервер и встроенный инструмент: в чём разница</h3>
+<div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th></th><th>Встроенный инструмент</th><th>MCP-сервер</th></tr></thead>
             <tbody>
@@ -131,7 +133,7 @@
           </table>
         </div>
 
-        <h2 id="why">Зачем агенту MCP</h2>
+        <h2 id="why">Зачем ИИ-агенту MCP-серверы</h2>
         <p>У любого агента фиксированный набор инструментов. MCP превращает его в экосистему: если для сервиса уже есть MCP-сервер, агент может им пользоваться, не дожидаясь встроенной интеграции. Конкретно AI Agent Terminal через MCP получает:</p>
         <ul>
           <li><strong>Настоящую автоматизацию браузера</strong> — Playwright MCP с headless Chromium уже предустановлен и включён по умолчанию.</li>
@@ -142,6 +144,7 @@
         </ul>
 
         <h2 id="how">Как AI Agent Terminal работает с MCP</h2>
+        <h3>Два транспорта: stdio и streamable HTTP</h3>
         <p>Поддерживаются два транспорта:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -154,10 +157,12 @@
             </tbody>
           </table>
         </div>
+        <h3>Как MCP-сервер превращается в инструменты агента</h3>
         <p>После сохранения сервера агент подключается к нему, запрашивает <code>tools/list</code>, кэширует описания инструментов и добавляет их в системный промпт. Конфигурация серверов хранится в Docker-томе <code>data</code>. При <strong>включённой изоляции Shell</strong> (по умолчанию) stdio MCP-серверы запускаются от непривилегированного пользователя <code>sandbox</code> и имеют доступ только к workspace — они не могут читать <code>.env</code> и папку <code>data/</code>.</p>
+        <h3>Подтверждение перед установкой</h3>
         <p>Установка MCP по умолчанию идёт через подтверждение: модель может только <em>предложить</em> сервер. Она вызывает <code>propose_mcp</code>, и в чате появляется карточка с именем сервера, транспортом, командой или URL, <strong>именами</strong> ключей/заголовков (без значений) и предупреждением. Ничего не сохраняется и не запускается, пока вы не нажмёте <strong>Подключить</strong>. Удаление устроено так же: <code>remove_mcp</code> показывает карточку с кнопками <strong>Удалить</strong> / <strong>Отмена</strong>. Режим «Без подтверждения (модель ставит сама)» в <strong>Настройках → MCP</strong> по умолчанию выключен.</p>
 
-        <h2 id="presets">Пресеты и предустановленный Playwright MCP</h2>
+        <h2 id="presets">Пресеты MCP и предустановленный Playwright MCP</h2>
         <p><strong>Playwright MCP уже включён</strong> из коробки: он запускает headless Chromium внутри контейнера и даёт 25 браузерных инструментов. Попросите агента открыть страницу, кликнуть, заполнить форму, прочитать DOM или сделать скриншот — скриншоты сохраняются в <code>workspace/uploads</code> и показываются прямо в чате. Остальные пресеты заполняют форму за вас:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -193,7 +198,7 @@
         </div>
         <p>Как читать таблицу: <strong>Пресет</strong> — форма в «Настройках → MCP» заполняется сама: нажмите пресет, проверьте поля, нажмите <strong>Проверить</strong>, чтобы увидеть инструменты, и <strong>Сохранить</strong>. <strong>Вручную</strong> — впишите команду или URL сами. Оставляйте включёнными только нужные серверы: каждый подключённый инструмент добавляется в системный промпт, а для небольших локальных моделей это особенно важно.</p>
 
-        <h2 id="connect">Как подключить MCP-сервер</h2>
+        <h2 id="connect">Как подключить MCP-сервер к ИИ-агенту</h2>
         <h3>Вариант A — попросить агента в чате</h3>
         <ol>
           <li>Напишите, что нужно, например: «Подключи MCP-сервер памяти» или «Поставь MCP-сервер для git».</li>
@@ -216,7 +221,7 @@ Command: uvx
 Arguments:
   mcp-server-git</code></pre></div>
 
-        <h2 id="examples">Реальные примеры</h2>
+        <h2 id="examples">Реальные примеры MCP: Playwright, git и удалённый HTTP</h2>
         <ul>
           <li><strong>Браузер (уже включён).</strong> Попросите: «Открой example.com и сделай скриншот». Агент задействует инструменты Playwright MCP, сохранит скриншот в workspace и покажет его в чате.</li>
           <li><strong>Память.</strong> Подключите пресет <code>memory</code> — у агента появятся инструменты графа знаний для заметок, которые сохраняются между чатами.</li>
@@ -224,6 +229,9 @@ Arguments:
           <li><strong>Удалённый HTTP.</strong> Пресет <code>btc-observer</code> указывает на публичный MCP-эндпоинт; для приватных API добавьте заголовок <code>Authorization: Bearer …</code> в поле «Заголовки».</li>
           <li><strong>Свой сервер.</strong> Подойдёт любой исполняемый файл, говорящий по MCP через stdio (<code>python3 my_server.py</code>, <code>npx my-mcp</code>), или streamable HTTP-эндпоинт — код агента менять не нужно.</li>
         </ul>
+
+        <h3>MCP-серверы и Ollama (локальные модели)</h3>
+        <p>С локальными моделями Ollama MCP работает так же: агент вызывает MCP-инструменты через тот же цикл ReAct, поэтому Playwright, память или git доступны без облачного ключа. На небольших моделях оставляйте включёнными только нужные инструменты — см. <a href="/ru/ollama/">гайд по Ollama</a>.</p>
 
         <h2 id="security">Безопасность: sandbox, ключи и подтверждение</h2>
         <ul>
@@ -237,7 +245,7 @@ Arguments:
         <h2 id="tune">Держите контекст компактным, особенно с локальными моделями</h2>
         <p>Каждый MCP-инструмент добавляет в системный промпт имя, описание и подсказку аргументов. Сервер с десятками инструментов может удвоить размер промпта и заставить небольшую модель Ollama выбирать не тот инструмент. В <strong>Настройках → MCP</strong> откройте карточку сервера и снимите галочки с ненужных инструментов; выключайте целые серверы, когда они не используются. Для локальных моделей также держите контекст диалога коротким (0–2 сообщения) и лимит шагов 5–8 — подробности в <a href="/ru/ollama/">гайде по Ollama</a>.</p>
 
-        <h2 id="fix">Частые проблемы и решения</h2>
+        <h2 id="fix">Частые проблемы с MCP-серверами и решения</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
@@ -265,6 +273,36 @@ docker compose up -d --build</code></pre></div>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
         </div>
         <p class="article-note">Хотите запускать MCP-серверы с полностью локальной моделью? Начните с <a href="/ru/ollama/">гайда по Ollama</a> — и оставляйте включёнными только нужные инструменты.</p>
+
+        <h2 id="faq">Частые вопросы про MCP-серверы</h2>
+        <details class="faq">
+          <summary>Что такое MCP-сервер простыми словами?</summary>
+          <div class="faq-a">MCP-сервер — это небольшая программа или удалённый эндпоинт, который отдаёт ИИ-агенту инструменты и данные по открытому протоколу Model Context Protocol: один стандартный интерфейс вместо самодельной интеграции под каждый сервис. В AI Agent Terminal каждый MCP-инструмент становится обычным инструментом модели с именем mcp_&lt;server&gt;_&lt;tool&gt;.</div>
+        </details>
+        <details class="faq">
+          <summary>Как подключить MCP-сервер к ИИ-агенту?</summary>
+          <div class="faq-a">Попросите агента в чате — он вызовет propose_mcp и покажет карточку подтверждения с кнопками «Подключить» и «Отмена» — или откройте «Настройки → MCP», выберите пресет либо нажмите «+ Добавить MCP-сервер», заполните команду и аргументы или URL и заголовки, нажмите «Проверить» и «Сохранить».</div>
+        </details>
+        <details class="faq">
+          <summary>Какие MCP-серверы работают с Ollama?</summary>
+          <div class="faq-a">Подходят любые серверы по stdio или streamable HTTP: с локальными моделями Ollama агент вызывает инструменты так же. Playwright уже предустановлен; для начала хороши memory, filesystem, sequential-thinking, everything, btc-observer и git. На небольших моделях оставляйте включёнными только нужные инструменты — подробности в гайде по Ollama.</div>
+        </details>
+        <details class="faq">
+          <summary>Playwright MCP уже установлен?</summary>
+          <div class="faq-a">Да. AI Agent Terminal поставляется с включённым Playwright MCP: headless Chromium внутри контейнера и 25 браузерных инструментов — переходы, клики, формы, консоль, сеть и скриншоты прямо в чат.</div>
+        </details>
+        <details class="faq">
+          <summary>Как подключить git MCP-сервер?</summary>
+          <div class="faq-a">Добавьте stdio-сервер с командой uvx и аргументом mcp-server-git. repo_path указывается относительно workspace без префикса workspace/, для git_branch нужен branch_type local, remote или all, а push делайте через shell git с SSH-ключом из «Настройки → Git».</div>
+        </details>
+        <details class="faq">
+          <summary>Безопасно ли устанавливать MCP-серверы?</summary>
+          <div class="faq-a">Относитесь к MCP-серверу как к коду, которому вы даёте доступ к инструментам. При включённой изоляции Shell stdio-серверы запускаются от непривилегированного пользователя sandbox и видят только workspace; секреты из env или заголовков передаются только этому серверу. По умолчанию модель может лишь предложить сервер — подключение подтверждаете вы.</div>
+        </details>
+        <details class="faq">
+          <summary>Работают ли MCP-серверы в Docker?</summary>
+          <div class="faq-a">Да. Всё работает в том же Docker-контейнере: npx, uvx и python3 уже есть в образе, а конфигурация серверов хранится в томе data. Браузер Playwright запускается только по требованию.</div>
+        </details>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
@@ -315,6 +353,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#presets">Пресеты</a>
           <a href="#connect">Подключить сервер</a>
           <a href="#security">Безопасность</a>
+          <a href="#faq">Частые вопросы</a>
           <a href="#fix">Ошибки</a>
         </div>
       </div>
@@ -371,6 +410,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "Гайд по MCP-серверам",
           "item": "https://aiagentterminal.space/ru/mcp/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое MCP-сервер простыми словами?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCP-сервер — это небольшая программа или удалённый эндпоинт, который отдаёт ИИ-агенту инструменты и данные по открытому протоколу Model Context Protocol: один стандартный интерфейс вместо самодельной интеграции под каждый сервис. В AI Agent Terminal каждый MCP-инструмент становится обычным инструментом модели с именем mcp_<server>_<tool>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как подключить MCP-сервер к ИИ-агенту?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Попросите агента в чате — он вызовет propose_mcp и покажет карточку подтверждения с кнопками «Подключить» и «Отмена» — или откройте «Настройки → MCP», выберите пресет либо нажмите «+ Добавить MCP-сервер», заполните команду и аргументы или URL и заголовки, нажмите «Проверить» и «Сохранить»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие MCP-серверы работают с Ollama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Подходят любые серверы по stdio или streamable HTTP: с локальными моделями Ollama агент вызывает инструменты так же. Playwright уже предустановлен; для начала хороши memory, filesystem, sequential-thinking, everything, btc-observer и git. На небольших моделях оставляйте включёнными только нужные инструменты — подробности в гайде по Ollama."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Playwright MCP уже установлен?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. AI Agent Terminal поставляется с включённым Playwright MCP: headless Chromium внутри контейнера и 25 браузерных инструментов — переходы, клики, формы, консоль, сеть и скриншоты прямо в чат."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как подключить git MCP-сервер?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Добавьте stdio-сервер с командой uvx и аргументом mcp-server-git. repo_path указывается относительно workspace без префикса workspace/, для git_branch нужен branch_type local, remote или all, а push делайте через shell git с SSH-ключом из «Настройки → Git»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Безопасно ли устанавливать MCP-серверы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Относитесь к MCP-серверу как к коду, которому вы даёте доступ к инструментам. При включённой изоляции Shell stdio-серверы запускаются от непривилегированного пользователя sandbox и видят только workspace; секреты из env или заголовков передаются только этому серверу. По умолчанию модель может лишь предложить сервер — подключение подтверждаете вы."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работают ли MCP-серверы в Docker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Всё работает в том же Docker-контейнере: npx, uvx и python3 уже есть в образе, а конфигурация серверов хранится в томе data. Браузер Playwright запускается только по требованию."
+          }
         }
       ]
     }

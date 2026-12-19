@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Публичный API и машиночитаемые данные — AI Agent Terminal</title>
-  <meta name="description" content="Публичный discovery API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
-  <meta name="keywords" content="ai agent terminal api, публичный api json, openapi ии агент, llms.txt, машиночитаемые данные ии агент, список инструментов json, self-hosted ии агент api, ai agent terminal openapi">
+  <title>Публичный API AI Agent Terminal: JSON, OpenAPI 3.1, llms.txt</title>
+  <meta name="description" content="Публичный API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
+  <meta name="keywords" content="api ai agent terminal, публичный api ии агент, openapi ии агент, llms.txt, список инструментов ии агента json, машиночитаемые данные ии агент, discovery api, api ии агента json">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -21,8 +21,8 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/api/">
-  <meta property="og:title" content="Публичный API и машиночитаемые данные — AI Agent Terminal">
-  <meta property="og:description" content="Публичный discovery API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
+  <meta property="og:title" content="Публичный API AI Agent Terminal: JSON, OpenAPI 3.1, llms.txt">
+  <meta property="og:description" content="Публичный API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@
   <meta property="article:published_time" content="2026-12-19T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Публичный API и машиночитаемые данные — AI Agent Terminal">
-  <meta name="twitter:description" content="Публичный discovery API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
+  <meta name="twitter:title" content="Публичный API AI Agent Terminal: JSON, OpenAPI 3.1, llms.txt">
+  <meta name="twitter:description" content="Публичный API AI Agent Terminal: JSON о проекте, список 35 инструментов, OpenAPI 3.1, llms.txt, sitemap и robots — только чтение, без ключа, CORS открыт.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
   <meta name="twitter:image:alt" content="AI Agent Terminal — публичный API и машиночитаемые данные">
 
@@ -102,6 +102,7 @@
         <a href="#examples">Быстрый старт</a>
         <a href="#scope">Границы и ограничения</a>
         <a href="#try">Попробуйте сами</a>
+        <a href="#faq">Частые вопросы про API</a>
         <a href="#next">Что почитать дальше</a>
       </aside>
 
@@ -109,7 +110,8 @@
 
         <p class="article-intro">Эта страница описывает <strong>публичный discovery API</strong> AI Agent Terminal — JSON- и текстовые файлы, которые отдаются с <code>https://aiagentterminal.space</code> для поисковых краулеров, каталогов, ИИ-агентов и разработчиков. Всё это обычные статические файлы на CDN: <strong>только чтение, без авторизации, CORS включён</strong>, кэш на один час.</p>
 
-        <h2 id="overview">Что это за API</h2>
+        <h2 id="overview">Что это за публичный API и чем он не является</h2>
+        <h3>Статические файлы только для чтения, без API-ключа</h3>
         <p>Discovery API отвечает на три вопроса в машиночитаемом виде:</p>
         <ul>
           <li><strong>Что такое AI Agent Terminal?</strong> — <code>/api/info</code> возвращает возможности, команды установки, провайдеров, настройки безопасности, тесты железа, гайды и ссылки.</li>
@@ -118,7 +120,8 @@
         </ul>
         <div class="callout">Это <strong>не</strong> облачный ИИ-сервис и <strong>не</strong> HTTP-интерфейс самого агента. Агент запускается на вашей машине после установки на <code>http://localhost:8020</code> и защищён сессией входа — он никогда не публикуется на <code>aiagentterminal.space</code>.</div>
 
-        <h2 id="endpoints">Эндпоинты</h2>
+        <h2 id="endpoints">Эндпоинты API: JSON, OpenAPI 3.1, llms.txt и sitemap</h2>
+        <h3>Все эндпоинты — публичные GET-запросы</h3>
         <p>Все эндпоинты — <code>GET</code>, публичные и кэшируемые. Базовый URL: <code>https://aiagentterminal.space</code>.</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -138,9 +141,10 @@
         </div>
         <p>JSON-ответы отдаются с <code>Content-Type: application/json; charset=utf-8</code>, <code>Access-Control-Allow-Origin: *</code> и <code>Cache-Control: public, max-age=3600</code> — скрипты в браузере с любого origin могут запрашивать их напрямую.</p>
 
-        <h2 id="info">Информация о проекте — <code>/api/info</code></h2>
+        <h2 id="info">Информация о проекте (JSON) — <code>/api/info</code></h2>
         <p>Один JSON-объект с описанием проекта. Основные поля:</p>
-        <div class="article-table-wrap">
+                <h3>Поля /api/info</h3>
+<div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Поле</th><th>Что внутри</th></tr></thead>
             <tbody>
@@ -159,9 +163,10 @@
           </table>
         </div>
 
-        <h2 id="tools">Список инструментов — <code>/api/tools</code></h2>
+        <h2 id="tools">Список инструментов (JSON) — <code>/api/tools</code>: 35 инструментов</h2>
         <p>Ответ перечисляет все <strong>35 встроенных инструментов</strong> в 8 категориях:</p>
-        <div class="article-table-wrap">
+                <h3>35 инструментов в 8 категориях</h3>
+<div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Категория</th><th>Кол-во</th><th>Инструменты</th></tr></thead>
             <tbody>
@@ -180,21 +185,25 @@
         <h2 id="openapi">OpenAPI 3.1 — <code>/openapi.json</code></h2>
         <p>Документ OpenAPI описывает публичные discovery-эндпоинты выше: <code>/api/info</code>, <code>/api/tools</code>, <code>/llms.txt</code>, <code>/sitemap.xml</code>, <code>/robots.txt</code> и эту страницу. В нём есть лицензия, URL сервера и краткое описание — его можно импортировать в Postman, Insomnia, Swagger UI или загрузчик инструментов ИИ-агента.</p>
 
-        <h2 id="examples">Быстрый старт</h2>
+        <h2 id="examples">Быстрый старт: примеры curl, JavaScript и Python</h2>
         <p>Всё работает обычным <code>curl</code> — без заголовков и ключей:</p>
+        <h3>curl</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s https://aiagentterminal.space/api/info&#10;curl -s https://aiagentterminal.space/api/tools&#10;curl -s https://aiagentterminal.space/openapi.json">Копировать</button><pre><code>curl -s https://aiagentterminal.space/api/info
 curl -s https://aiagentterminal.space/api/tools
 curl -s https://aiagentterminal.space/openapi.json</code></pre></div>
         <p>Из браузера или Node.js (CORS открыт):</p>
+        <h3>JavaScript (fetch, CORS открыт)</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="const info = await fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json());&#10;console.log(info.name, info.version, info.tools.total + ' tools');">Копировать</button><pre><code>const info = await fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json());
 console.log(info.name, info.version, info.tools.total + ' tools');</code></pre></div>
         <p>И из Python:</p>
+        <h3>Python (urllib)</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="import json, urllib.request&#10;info = json.load(urllib.request.urlopen('https://aiagentterminal.space/api/info'))&#10;print(info['name'], info['version'], info['tools']['total'])">Копировать</button><pre><code>import json, urllib.request
 info = json.load(urllib.request.urlopen('https://aiagentterminal.space/api/info'))
 print(info['name'], info['version'], info['tools']['total'])</code></pre></div>
 
-        <h2 id="scope">Границы и ограничения</h2>
-        <ul>
+        <h2 id="scope">Границы, ограничения и CORS</h2>
+                <h3>Что API делает и чего не делает</h3>
+<ul>
           <li><strong>Только чтение и статика.</strong> Никаких операций записи, аккаунтов, токенов и ключей — файлы лежат на CDN и кэшируются на час.</li>
           <li><strong>Discovery, а не инференс.</strong> API описывает проект, но не запускает модели и агента. Чтобы пользоваться агентом, установите Docker-контейнер — см. <a href="/ru/#install">раздел установки</a>.</li>
           <li><strong>Это не API локального агента.</strong> У установленного агента свой HTTP-интерфейс на <code>http://localhost:8020</code> для веб-интерфейса, защищённый сессией входа. Он локальный для вашей машины и здесь как публичный API не документируется.</li>
@@ -213,6 +222,36 @@ docker compose up -d --build</code></pre></div>
           <a class="btn btn-ghost" href="/ru/mcp/">Гайд по MCP-серверам</a>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
         </div>
+
+        <h2 id="faq">Частые вопросы про API</h2>
+        <details class="faq">
+          <summary>Есть ли у AI Agent Terminal публичный API?</summary>
+          <div class="faq-a">Да — статический discovery API только для чтения: /api/info (JSON о проекте), /api/tools (список 35 встроенных инструментов), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml и /robots.txt. Без ключа и аккаунта, CORS открыт.</div>
+        </details>
+        <details class="faq">
+          <summary>Нужен ли API-ключ или аккаунт?</summary>
+          <div class="faq-a">Нет. Эндпоинты — публичные статические файлы на CDN, кэш на один час, заголовок Access-Control-Allow-Origin: *. Токенов, квот и регистрации нет.</div>
+        </details>
+        <details class="faq">
+          <summary>/api/info открывает HTTP-API самого агента?</summary>
+          <div class="faq-a">Нет. /api/info описывает проект. Установленный агент поднимает собственный HTTP-интерфейс на http://localhost:8020 на вашей машине, защищённый сессией входа, и он никогда не публикуется на aiagentterminal.space.</div>
+        </details>
+        <details class="faq">
+          <summary>Как получить список 35 инструментов в JSON?</summary>
+          <div class="faq-a">GET https://aiagentterminal.space/api/tools (или /api/tools.json). Ответ перечисляет все 35 инструментов в 8 категориях: shell_files, web_search, crypto, media, memory, git_tunnel, utilities и mcp_skills_cron.</div>
+        </details>
+        <details class="faq">
+          <summary>Что такое llms.txt на этом сайте?</summary>
+          <div class="faq-a">llms.txt — текстовое описание проекта, ключевых фактов, эндпоинтов и списка страниц для больших языковых моделей и ИИ-краулеров. Читать: https://aiagentterminal.space/llms.txt.</div>
+        </details>
+        <details class="faq">
+          <summary>Можно ли обращаться к API из браузера?</summary>
+          <div class="faq-a">Да. Ответы — JSON с открытым CORS: fetch('https://aiagentterminal.space/api/info').then(r =&gt; r.json()) работает с любого origin. Данные кэшируются на час.</div>
+        </details>
+        <details class="faq">
+          <summary>Как запустить самого агента?</summary>
+          <div class="faq-a">API только описывает проект. Агент ставится локально четырьмя командами Docker — git clone, cp .env.example .env, docker compose up -d --build — после чего откройте http://localhost:8020.</div>
+        </details>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
@@ -263,6 +302,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#tools">35 инструментов</a>
           <a href="#openapi">OpenAPI</a>
           <a href="#examples">Быстрый старт</a>
+          <a href="#faq">Частые вопросы</a>
         </div>
       </div>
     </div>
@@ -318,6 +358,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "Публичный API",
           "item": "https://aiagentterminal.space/ru/api/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Есть ли у AI Agent Terminal публичный API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да — статический discovery API только для чтения: /api/info (JSON о проекте), /api/tools (список 35 встроенных инструментов), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml и /robots.txt. Без ключа и аккаунта, CORS открыт."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли API-ключ или аккаунт?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Эндпоинты — публичные статические файлы на CDN, кэш на один час, заголовок Access-Control-Allow-Origin: *. Токенов, квот и регистрации нет."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "/api/info открывает HTTP-API самого агента?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. /api/info описывает проект. Установленный агент поднимает собственный HTTP-интерфейс на http://localhost:8020 на вашей машине, защищённый сессией входа, и он никогда не публикуется на aiagentterminal.space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как получить список 35 инструментов в JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GET https://aiagentterminal.space/api/tools (или /api/tools.json). Ответ перечисляет все 35 инструментов в 8 категориях: shell_files, web_search, crypto, media, memory, git_tunnel, utilities и mcp_skills_cron."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что такое llms.txt на этом сайте?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "llms.txt — текстовое описание проекта, ключевых фактов, эндпоинтов и списка страниц для больших языковых моделей и ИИ-краулеров. Читать: https://aiagentterminal.space/llms.txt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли обращаться к API из браузера?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Ответы — JSON с открытым CORS: fetch('https://aiagentterminal.space/api/info').then(r => r.json()) работает с любого origin. Данные кэшируются на час."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как запустить самого агента?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "API только описывает проект. Агент ставится локально четырьмя командами Docker — git clone, cp .env.example .env, docker compose up -d --build — после чего откройте http://localhost:8020."
+          }
         }
       ]
     }

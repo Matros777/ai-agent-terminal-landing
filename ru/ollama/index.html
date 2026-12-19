@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Локальный ИИ-агент на Ollama: пошаговый гайд в Docker</title>
-  <meta name="description" content="Как запустить локального ИИ-агента на Ollama: установка, модель Qwen 3.5 4B, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
-  <meta name="keywords" content="локальный ии агент ollama, ollama ии агент, как подключить ollama к docker, ollama api docker, qwen3.5 4b агент, ollama rtx 3050 4 гб, локальный ии агент без видеокарты, host.docker.internal ollama, ollama вызов инструментов">
+  <meta name="description" content="Как запустить локального ИИ-агента на Ollama в Docker: установка, модель Qwen 3.5 4B, подключение, tool calling, настройка на RTX 3050 4 ГБ и слабом ПК.">
+  <meta name="keywords" content="локальный ии агент ollama, ollama ии агент, как подключить ollama к docker, ollama docker compose, ollama вызов инструментов, tool calling ollama, qwen3.5 4b, ollama rtx 3050 4 гб, локальный ии агент без видеокарты, host.docker.internal ollama, ollama телеграм бот">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/ollama/">
   <meta property="og:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
-  <meta property="og:description" content="Как запустить локального ИИ-агента на Ollama: установка, модель Qwen 3.5 4B, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
+  <meta property="og:description" content="Как запустить локального ИИ-агента на Ollama в Docker: установка, модель Qwen 3.5 4B, подключение, tool calling, настройка на RTX 3050 4 ГБ и слабом ПК.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Локальный ИИ-агент на Ollama: пошаговый гайд в Docker">
-  <meta name="twitter:description" content="Как запустить локального ИИ-агента на Ollama: установка, модель Qwen 3.5 4B, подключение к Docker, настройка на RTX 3050 4 ГБ и слабом ПК, частые ошибки.">
+  <meta name="twitter:description" content="Как запустить локального ИИ-агента на Ollama в Docker: установка, модель Qwen 3.5 4B, подключение, tool calling, настройка на RTX 3050 4 ГБ и слабом ПК.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — как запустить локального ИИ-агента на Ollama в Docker">
 
@@ -107,6 +107,7 @@
         <a href="#security">Что остаётся локально</a>
         <a href="#fix">Частые проблемы и решения</a>
         <a href="#try">Попробовать</a>
+        <a href="#faq">Частые вопросы</a>
         <a href="#next">Что почитать дальше</a>
       </aside>
 
@@ -114,7 +115,7 @@
 
         <p class="article-intro"><strong>Ollama</strong> запускает открытые языковые модели на вашем компьютере и отдаёт их через OpenAI-совместимый API. <strong>AI Agent Terminal</strong> может использовать этот API как «мозг»: все 35 встроенных инструментов, память, браузер Playwright, cron и Telegram остаются на месте, а на каждый запрос отвечает модель на вашем железе — без облачного ключа и подписки. В этом гайде — весь путь: установка Ollama, загрузка модели, подключение к Docker-контейнеру, настройка под слабое железо и разбор частых ошибок.</p>
 
-        <h2 id="what">Зачем нужен ИИ-агент на Ollama</h2>
+        <h2 id="what">Зачем нужен локальный ИИ-агент на Ollama в Docker</h2>
         <p>Локальная модель убирает две привычные зависимости ИИ-агента: API-ключ и ежемесячный счёт. Ollama загружает квантованные открытые модели, запускает их на CPU или GPU и поднимает <code>/v1</code>-эндпоинт, говорящий на том же протоколе, что и OpenAI. Для агента это просто ещё один провайдер — тот же цикл ReAct, инструменты и память работают так же, как с облачной моделью.</p>
         <ul>
           <li><strong>Приватность по умолчанию.</strong> Запросы и результаты инструментов идут из контейнера агента в Ollama на вашей машине — и никуда больше.</li>
@@ -132,7 +133,7 @@
 ollama list</code></pre></div>
         <p>Вторая команда показывает уже скачанные модели; на чистой установке список пустой.</p>
 
-        <h2 id="model">2. Скачайте модель</h2>
+        <h2 id="model">2. Скачайте модель (Qwen 3.5 4B для видеокарты 4 ГБ)</h2>
         <p>Для видеокарты на 4 ГБ рекомендуем начать с <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) — современная мультимодальная модель с сильными рассуждениями и работой с инструментами для своего размера (3.3–4.0 ГБ загрузки при Q4, контекст 256K). Она помещается в NVIDIA RTX 3050 Laptop 4 ГБ и хорошо на ней работает. На машине с 16 ГБ RAM или 8+ ГБ VRAM можно также скачать модель побольше на 7–9B — <code>qwen2.5:7b</code> или <code>qwen3.5:9b</code> — для более тяжёлых рассуждений:</p>
         <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:4b">Копировать</button><pre><code>ollama pull qwen3.5:4b</code></pre></div>
         <p>Опционально модели побольше (им нужно больше 4 ГБ VRAM — см. раздел про модели больше 4 ГБ ниже):</p>
@@ -150,7 +151,7 @@ ollama pull qwen3.5:9b</code></pre></div>
         </div>
         <div class="callout"><strong>Рекомендуемая видеокарта на 4 ГБ — NVIDIA RTX 3050 Laptop 4 ГБ.</strong> Проверенная конфигурация: локальные модели на ней работают хорошо, а <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) — первая модель, которую советуем поставить: она помещается в 4 ГБ VRAM, уверенно вызывает инструменты и заметно сильнее старых 3B-моделей. Модели больше 4 ГБ — <code>qwen2.5:7b</code>, <code>qwen3.5:9b</code> и выше — на этой карте тоже работают, но Ollama частично выгружает их слои в оперативную память: желательно 16 ГБ RAM и больше, ответы будут медленнее, а контекст лучше держать умеренным. На карте 4 ГБ держите контекст диалога 0–2 сообщения, лимит шагов 6–8 и отключайте лишние инструменты. Чтобы запускать большие модели на полной скорости на нескольких GPU, смотрите <a href="/ru/hiveos/">гайд Ollama на HiveOS</a>.</div>
 
-        <h2 id="connect">3. Подключите Ollama к AI Agent Terminal</h2>
+        <h2 id="connect">3. Подключите Ollama к AI Agent Terminal в Docker</h2>
         <p>Если агент ещё не установлен, начните с <a href="/ru/#install">четырёх команд установки</a>. Затем откройте <code>http://localhost:8020</code> и подключите локальную модель:</p>
         <ol>
           <li>Откройте <strong>Настройки → Провайдеры</strong> и выберите пресет <strong>Ollama (local)</strong>.</li>
@@ -201,7 +202,7 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker exec -it ollama ollama pull qwen3.5:4b">Копировать</button><pre><code>docker exec -it ollama ollama pull qwen3.5:4b</code></pre></div>
         <p>В Docker Desktop base URL агента остаётся <code>http://host.docker.internal:11434/v1</code>. Если оба контейнера запущены в одном Docker Compose проекте, используйте имя сервиса — например, <code>http://ollama:11434/v1</code>.</p>
 
-        <h2 id="gpu">Слабое железо и видеокарта на 4 ГБ</h2>
+        <h2 id="gpu">Слабое железо, отсутствие GPU и RTX 3050 на 4 ГБ</h2>
         <p>Сам контейнер лёгкий: один процесс Python и SQLite, а headless Chromium запускается только при вызове Playwright. Требовательна только модель — здесь важны её размер и настройки:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -217,8 +218,9 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
         <h3>Модели больше 4 ГБ VRAM</h3>
         <p>Модели вроде <code>qwen2.5:7b</code> (7–8B) и <code>qwen3.5:9b</code> (9B) требуют примерно 4.5–6.6 ГБ при Q4. На видеокарте 4 ГБ Ollama автоматически делит их между GPU и CPU: они запускаются, но генерация становится медленнее, и важна оперативная память — практический минимум 16 ГБ, комфортно 32 ГБ. Если нужны большие модели на полной скорости, используйте карту с 8–12 ГБ VRAM или многокарточную машину — например, майнинг-ферму с HiveOS и тремя GPU: <a href="/ru/hiveos/">как мы запускаем Ollama на HiveOS</a>.</p>
 
-        <h2 id="tune">Настройка небольших моделей для надёжных вызовов инструментов</h2>
-        <ul>
+        <h2 id="tune">Настройка небольших моделей Ollama для надёжного вызова инструментов</h2>
+                <h3>Лимит шагов, контекст и число инструментов</h3>
+<ul>
           <li><strong>Контекст диалога.</strong> <strong>Настройки → Общие → Контекст диалога → Сколько истории загружать</strong> (или <code>ctx</code> в поле ввода): начните с 0 или 2 сообщений. Маленькие модели теряют фокус, когда промпт забит историей.</li>
           <li><strong>Лимит шагов.</strong> <strong>Настройки → Общие → Лимит шагов инструментов</strong>: 5–8 шагов достаточно для большинства задач и не даёт слабой модели зациклиться. По умолчанию — 10.</li>
           <li><strong>Меньше инструментов.</strong> В <strong>Настройках → Инструменты</strong> снимите галочки с ненужных. Каждый включённый инструмент добавляет строки в системный промпт; короткий список — меньше ошибок в выборе инструментов и быстрее ответы.</li>
@@ -227,15 +229,16 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
         </ul>
         <div class="callout"><strong>Держите контекст Ollama умеренным на слабых GPU.</strong> Большой контекст съедает VRAM и выталкивает слои модели на CPU. Если часто нужны длинные документы — обрабатывайте их облачной моделью или используйте видеокарту побольше.</div>
 
-        <h2 id="security">Что остаётся на вашей машине</h2>
-        <ul>
+        <h2 id="security">Что остаётся на вашей машине: приватность и данные</h2>
+                <h3>Без облачного ключа и подписки</h3>
+<ul>
           <li>Запросы, результаты инструментов и файлы остаются между контейнером агента и Ollama на вашем железе. Без телеметрии, аккаунта и внешнего AI-провайдера.</li>
           <li>Чаты, память, API-ключи и конфигурация MCP лежат в Docker-томах (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>).</li>
           <li>Файловые инструменты ограничены workspace, а команды shell выполняются от непривилегированного пользователя <code>sandbox</code> без доступа к <code>.env</code> и <code>data/</code> — обе защиты включены по умолчанию.</li>
           <li>Ollama не требует API-ключа; значение в форме провайдера нужно только для формата OpenAI-совместимого клиента.</li>
         </ul>
 
-        <h2 id="fix">Частые проблемы и решения</h2>
+        <h2 id="fix">Ollama + Docker: частые проблемы и решения</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
@@ -264,6 +267,36 @@ docker compose up -d --build</code></pre></div>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
         </div>
         <p class="article-note">Уже запущено? Попросите агента обновить контейнер командой <code>cd ai-agent-terminal &amp;&amp; git pull &amp;&amp; docker compose up -d --build</code> — или следуйте <a href="/ru/how-it-works/#update">инструкции по обновлению</a>.</p>
+
+        <h2 id="faq">Частые вопросы: ИИ-агент на Ollama</h2>
+        <details class="faq">
+          <summary>Как подключить Ollama к ИИ-агенту в Docker?</summary>
+          <div class="faq-a">Запустите Ollama на хосте или другой машине, скачайте модель, затем в AI Agent Terminal откройте «Настройки → Провайдеры → Ollama»: base URL http://host.docker.internal:11434/v1 на той же машине (в Linux добавьте host.docker.internal:host-gateway в docker-compose.yml) или http://&lt;IP-машины-с-Ollama&gt;:11434/v1 для удалённой, API-ключ ollama, нажмите «Загрузить модели», «Добавить», затем «Настройки → Модели → Использовать».</div>
+        </details>
+        <details class="faq">
+          <summary>Можно ли запустить локального ИИ-агента на Ollama без видеокарты?</summary>
+          <div class="faq-a">Да. На мини-ПК с Intel N97 и 16 ГБ RAM модели 7–8B работают на CPU. В экстремальном тесте на старом ноутбуке с 2.2 ГБ RAM агент выполнил все 35 инструментов с бесплатным облачным ключом, а локальным моделям Ollama нужно около 16 ГБ RAM.</div>
+        </details>
+        <details class="faq">
+          <summary>Какая модель Ollama влезет в видеокарту на 4 ГБ?</summary>
+          <div class="faq-a">Qwen 3.5 4B (qwen3.5:4b) помещается в 4 ГБ VRAM и проверена на NVIDIA RTX 3050 Laptop 4 ГБ. Модели побольше, например qwen2.5:7b или qwen3.5:9b, работают с частичной выгрузкой на CPU — рекомендуется 16 ГБ RAM.</div>
+        </details>
+        <details class="faq">
+          <summary>Почему модель Ollama плохо вызывает инструменты?</summary>
+          <div class="faq-a">Небольшим моделям нужен короткий промпт: держите контекст диалога 0–2 сообщения, лимит шагов 5–8, отключайте лишние инструменты и MCP-серверы и просите одно чёткое действие за раз. Для длинных цепочек вызовов надёжнее облачные провайдеры.</div>
+        </details>
+        <details class="faq">
+          <summary>Ollama поддерживает вызов инструментов с ИИ-агентом?</summary>
+          <div class="faq-a">Да. AI Agent Terminal общается с Ollama через её OpenAI-совместимый API /v1 и использует собственный JSON-цикл ReAct, поэтому инструменты работают с моделями, которые следуют JSON-формату вызовов; битый JSON агент чинит или повторяет шаг.</div>
+        </details>
+        <details class="faq">
+          <summary>Приватны ли данные с локальной моделью Ollama?</summary>
+          <div class="faq-a">Инференс модели идёт на вашей машине: запросы, результаты инструментов и файлы остаются в локальном контейнере и Ollama, облачный API-ключ не нужен. Исходящие запросы всё равно идут только к включённым инструментам — веб-поиск, Telegram или добавленные MCP-серверы.</div>
+        </details>
+        <details class="faq">
+          <summary>Где запускать Ollama: на хосте, в Docker или на другом ПК?</summary>
+          <div class="faq-a">Где угодно, лишь бы контейнер агента его видел: на хосте через host.docker.internal, как Docker-сервис в той же сети compose или на другой машине либо ферме HiveOS по LAN-IP на порту 11434. Ollama в Docker на том же хосте должна слушать 0.0.0.0 и публиковать порт.</div>
+        </details>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
@@ -316,6 +349,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#connect">Подключить Ollama</a>
           <a href="#gpu">Видеокарта 4 ГБ</a>
           <a href="#tune">Настройка моделей</a>
+          <a href="#faq">Частые вопросы</a>
           <a href="#fix">Ошибки</a>
         </div>
       </div>
@@ -372,6 +406,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "Гайд по Ollama",
           "item": "https://aiagentterminal.space/ru/ollama/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как подключить Ollama к ИИ-агенту в Docker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Запустите Ollama на хосте или другой машине, скачайте модель, затем в AI Agent Terminal откройте «Настройки → Провайдеры → Ollama»: base URL http://host.docker.internal:11434/v1 на той же машине (в Linux добавьте host.docker.internal:host-gateway в docker-compose.yml) или http://<IP-машины-с-Ollama>:11434/v1 для удалённой, API-ключ ollama, нажмите «Загрузить модели», «Добавить», затем «Настройки → Модели → Использовать»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли запустить локального ИИ-агента на Ollama без видеокарты?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. На мини-ПК с Intel N97 и 16 ГБ RAM модели 7–8B работают на CPU. В экстремальном тесте на старом ноутбуке с 2.2 ГБ RAM агент выполнил все 35 инструментов с бесплатным облачным ключом, а локальным моделям Ollama нужно около 16 ГБ RAM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какая модель Ollama влезет в видеокарту на 4 ГБ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Qwen 3.5 4B (qwen3.5:4b) помещается в 4 ГБ VRAM и проверена на NVIDIA RTX 3050 Laptop 4 ГБ. Модели побольше, например qwen2.5:7b или qwen3.5:9b, работают с частичной выгрузкой на CPU — рекомендуется 16 ГБ RAM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему модель Ollama плохо вызывает инструменты?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Небольшим моделям нужен короткий промпт: держите контекст диалога 0–2 сообщения, лимит шагов 5–8, отключайте лишние инструменты и MCP-серверы и просите одно чёткое действие за раз. Для длинных цепочек вызовов надёжнее облачные провайдеры."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ollama поддерживает вызов инструментов с ИИ-агентом?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. AI Agent Terminal общается с Ollama через её OpenAI-совместимый API /v1 и использует собственный JSON-цикл ReAct, поэтому инструменты работают с моделями, которые следуют JSON-формату вызовов; битый JSON агент чинит или повторяет шаг."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Приватны ли данные с локальной моделью Ollama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Инференс модели идёт на вашей машине: запросы, результаты инструментов и файлы остаются в локальном контейнере и Ollama, облачный API-ключ не нужен. Исходящие запросы всё равно идут только к включённым инструментам — веб-поиск, Telegram или добавленные MCP-серверы."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где запускать Ollama: на хосте, в Docker или на другом ПК?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Где угодно, лишь бы контейнер агента его видел: на хосте через host.docker.internal, как Docker-сервис в той же сети compose или на другой машине либо ферме HiveOS по LAN-IP на порту 11434. Ollama в Docker на том же хосте должна слушать 0.0.0.0 и публиковать порт."
+          }
         }
       ]
     }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What Is an MCP Server and How to Connect One: Guide</title>
-  <meta name="description" content="What an MCP server is in plain language: how it gives a local AI agent tools, stdio vs HTTP, presets, chat install with confirmation and sandbox safety.">
-  <meta name="keywords" content="what is an mcp server, mcp server explained, model context protocol, how to connect mcp server, mcp server for ai agent, mcp server docker, playwright mcp, stdio mcp http mcp, mcp server github, mcp server security">
+  <title>What Is an MCP Server? How to Connect One to an AI Agent</title>
+  <meta name="description" content="What is an MCP server and how to connect one to an AI agent: stdio vs HTTP, Playwright, Ollama and git examples, presets, confirmation and sandbox safety.">
+  <meta name="keywords" content="what is mcp server, mcp server explained, model context protocol, how to connect mcp server to ai agent, mcp server for ai agent, mcp server ollama, playwright mcp server, mcp server git, mcp server docker, stdio vs http mcp, mcp server security, mcp server catalog">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -21,8 +21,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/mcp/">
-  <meta property="og:title" content="What Is an MCP Server and How to Connect One: Guide">
-  <meta property="og:description" content="What an MCP server is in plain language: how it gives a local AI agent tools, stdio vs HTTP, presets, chat install with confirmation and sandbox safety.">
+  <meta property="og:title" content="What Is an MCP Server? How to Connect One to an AI Agent">
+  <meta property="og:description" content="What is an MCP server and how to connect one to an AI agent: stdio vs HTTP, Playwright, Ollama and git examples, presets, confirmation and sandbox safety.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-mcp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="What Is an MCP Server and How to Connect One: Guide">
-  <meta name="twitter:description" content="What an MCP server is in plain language: how it gives a local AI agent tools, stdio vs HTTP, presets, chat install with confirmation and sandbox safety.">
+  <meta name="twitter:title" content="What Is an MCP Server? How to Connect One to an AI Agent">
+  <meta name="twitter:description" content="What is an MCP server and how to connect one to an AI agent: stdio vs HTTP, Playwright, Ollama and git examples, presets, confirmation and sandbox safety.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-mcp.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — what is an MCP server and how to connect one">
 
@@ -109,6 +109,7 @@
         <a href="#tune">Keep context small</a>
         <a href="#fix">Common issues and fixes</a>
         <a href="#try">Try it yourself</a>
+        <a href="#faq">MCP server FAQ</a>
         <a href="#next">What to read next</a>
       </aside>
 
@@ -119,7 +120,8 @@
         <h2 id="what">What is an MCP server in plain terms</h2>
         <p>The Model Context Protocol is an open standard for connecting AI applications to external capabilities. A <strong>server</strong> publishes a list of tools (functions with typed arguments) and, optionally, data resources. A <strong>client</strong> — here, the AI Agent Terminal agent — asks the server for its tool list, describes those tools to the model, and calls them when the model decides to.</p>
         <p>In everyday terms: a built-in tool is wired into the agent from the start, while an MCP server is a plug with a standard connector — you can add it, replace it or remove it without touching the agent's code. Each MCP tool becomes a normal model tool named <code>mcp_&lt;server&gt;_&lt;tool&gt;</code>, for example <code>mcp_git_git_status</code> or <code>mcp_playwright_browser_navigate</code>.</p>
-        <div class="article-table-wrap">
+                <h3>MCP server vs built-in tool</h3>
+<div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th></th><th>Built-in tool</th><th>MCP server</th></tr></thead>
             <tbody>
@@ -131,7 +133,7 @@
           </table>
         </div>
 
-        <h2 id="why">Why an agent needs MCP</h2>
+        <h2 id="why">Why an AI agent needs MCP servers</h2>
         <p>Every agent ships a fixed set of tools. MCP turns that set into an ecosystem: if a service already has an MCP server, the agent can use it without waiting for a built-in integration. For AI Agent Terminal specifically, MCP adds:</p>
         <ul>
           <li><strong>Real browser automation</strong> — Playwright MCP with headless Chromium is preinstalled and enabled by default.</li>
@@ -142,6 +144,7 @@
         </ul>
 
         <h2 id="how">How AI Agent Terminal works with MCP</h2>
+        <h3>Two transports: stdio and streamable HTTP</h3>
         <p>Two transports are supported:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -154,10 +157,12 @@
             </tbody>
           </table>
         </div>
+        <h3>How an MCP server becomes agent tools</h3>
         <p>When a server is saved, the agent connects to it, fetches its <code>tools/list</code>, caches the tool descriptions and adds them to the system prompt. Server configuration lives in the agent's <code>data</code> Docker volume. With <strong>Shell isolation ON</strong> (the default), stdio MCP servers run as the unprivileged <code>sandbox</code> user with access to the workspace only — they cannot read <code>.env</code> or the <code>data/</code> folder.</p>
+        <h3>Confirmation before install</h3>
         <p>MCP installation is confirmation-based by default: the model can only <em>propose</em> a server. It calls <code>propose_mcp</code>, and a card appears in the chat with the server name, transport, command or URL, the <strong>names</strong> of keys/headers (never their values) and a warning. Nothing is saved or started until you press <strong>Connect</strong>. Removal works the same way: <code>remove_mcp</code> shows a card with <strong>Delete</strong> / <strong>Cancel</strong>. The alternative mode — “Without confirmation (model installs itself)” — is off by default in <strong>Settings → MCP</strong>.</p>
 
-        <h2 id="presets">Presets and the preinstalled Playwright MCP</h2>
+        <h2 id="presets">MCP presets and the preinstalled Playwright MCP server</h2>
         <p><strong>Playwright MCP is already enabled</strong> out of the box: it runs headless Chromium inside the container and exposes 25 browser tools. Ask the agent to open a page, click, fill a form, read the DOM or take a screenshot — screenshots are saved to <code>workspace/uploads</code> and shown right in the chat. Other presets fill in the form for you:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -193,7 +198,7 @@
         </div>
         <p>How to read the table: <strong>Preset</strong> means the form is filled in for you in Settings → MCP — press the preset, check the fields, press <strong>Check</strong> to see the tools and <strong>Save</strong>. <strong>Manual</strong> means type the command or URL yourself. Keep only the servers you need: every connected tool is added to the system prompt, which matters most for small local models.</p>
 
-        <h2 id="connect">How to connect an MCP server</h2>
+        <h2 id="connect">How to connect an MCP server to an AI agent</h2>
         <h3>Option A — ask the agent in chat</h3>
         <ol>
           <li>Write what you need, for example: “Connect the memory MCP server” or “Install an MCP server for git”.</li>
@@ -216,7 +221,7 @@ Command: uvx
 Arguments:
   mcp-server-git</code></pre></div>
 
-        <h2 id="examples">Real examples</h2>
+        <h2 id="examples">Real MCP examples: Playwright, git and remote HTTP</h2>
         <ul>
           <li><strong>Browser (already on).</strong> Ask: “Open example.com and take a screenshot”. The agent uses the Playwright MCP tools, saves the screenshot to the workspace and displays it in the chat.</li>
           <li><strong>Memory.</strong> Connect the <code>memory</code> preset; the agent gets knowledge-graph tools to store and retrieve notes that persist across chats.</li>
@@ -224,6 +229,9 @@ Arguments:
           <li><strong>Remote HTTP.</strong> The <code>btc-observer</code> preset points to a public MCP endpoint; for private APIs add an <code>Authorization: Bearer …</code> header in the Headers field.</li>
           <li><strong>Your own server.</strong> Any executable that speaks MCP over stdio (<code>python3 my_server.py</code>, <code>npx my-mcp</code>) or a streamable HTTP endpoint works without changing the agent.</li>
         </ul>
+
+        <h3>MCP servers with Ollama (local models)</h3>
+        <p>MCP works the same way with local Ollama models: the agent calls MCP tools through the same ReAct loop, so Playwright, memory or git work without a cloud key. Keep the enabled tool list short on small models — see the <a href="/ollama/">Ollama guide</a>.</p>
 
         <h2 id="security">Security: sandbox, keys and confirmation</h2>
         <ul>
@@ -237,7 +245,7 @@ Arguments:
         <h2 id="tune">Keep context small, especially with local models</h2>
         <p>Every MCP tool adds its name, description and argument hint to the system prompt. A server with dozens of tools can double the prompt size and make a small Ollama model choose the wrong tool. In <strong>Settings → MCP</strong>, open a server card and uncheck tools you do not need; disable entire servers when they are not in use. For local models also keep the dialog context short (0–2 messages) and the step limit at 5–8 — see the <a href="/ollama/">Ollama guide</a> for tuning details.</p>
 
-        <h2 id="fix">Common issues and fixes</h2>
+        <h2 id="fix">Common MCP server issues and fixes</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
@@ -265,6 +273,36 @@ docker compose up -d --build</code></pre></div>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">↗</span></a>
         </div>
         <p class="article-note">Want to run MCP servers with a completely local model? Start with the <a href="/ollama/">Ollama guide</a> — and keep only the tools you really need enabled.</p>
+
+        <h2 id="faq">MCP server FAQ</h2>
+        <details class="faq">
+          <summary>What is an MCP server in simple terms?</summary>
+          <div class="faq-a">An MCP server is a small program or remote endpoint that exposes tools and data to an AI agent over the Model Context Protocol — one standard interface instead of a custom integration for every service. In AI Agent Terminal each MCP tool becomes a normal model tool named mcp_&lt;server&gt;_&lt;tool&gt;.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I connect an MCP server to an AI agent?</summary>
+          <div class="faq-a">Ask the agent in chat — it calls propose_mcp and shows a confirmation card with Connect and Cancel — or open Settings → MCP, pick a preset or press + Add MCP server, fill command and arguments or URL and headers, press Check and Save.</div>
+        </details>
+        <details class="faq">
+          <summary>Which MCP servers work with Ollama?</summary>
+          <div class="faq-a">Any stdio or streamable HTTP server works: the agent calls tools the same way with local Ollama models. Playwright is preinstalled; memory, filesystem, sequential-thinking, everything, btc-observer and git are good first choices. On small models keep the enabled tool list short — see the Ollama guide for tuning.</div>
+        </details>
+        <details class="faq">
+          <summary>Is Playwright MCP preinstalled?</summary>
+          <div class="faq-a">Yes. AI Agent Terminal ships with Playwright MCP enabled by default: headless Chromium inside the container with 25 browser tools — navigate, click, forms, console, network and screenshots straight into the chat.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I connect a git MCP server?</summary>
+          <div class="faq-a">Add a stdio server with command uvx and argument mcp-server-git. repo_path is relative to the workspace without the workspace/ prefix, git_branch needs branch_type local, remote or all, and push through the shell git with an SSH key added in Settings → Git.</div>
+        </details>
+        <details class="faq">
+          <summary>Are MCP servers safe to install?</summary>
+          <div class="faq-a">Treat an MCP server as code you give tool access to. With Shell isolation ON, stdio servers run as the unprivileged sandbox user and only see the workspace; secrets in env or headers are passed only to that server. By default the model can only propose a server — you press Connect.</div>
+        </details>
+        <details class="faq">
+          <summary>Do MCP servers run in Docker?</summary>
+          <div class="faq-a">Yes. Everything runs in the same Docker container: npx, uvx and python3 are already in the image, and server configuration lives in the data volume. The Playwright browser starts only on demand.</div>
+        </details>
 
         <h2 id="next">What to read next</h2>
         <ul>
@@ -315,6 +353,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#presets">Presets</a>
           <a href="#connect">Connect a server</a>
           <a href="#security">Security</a>
+          <a href="#faq">FAQ</a>
           <a href="#fix">Fixes</a>
         </div>
       </div>
@@ -371,6 +410,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "MCP server guide",
           "item": "https://aiagentterminal.space/mcp/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an MCP server in simple terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An MCP server is a small program or remote endpoint that exposes tools and data to an AI agent over the Model Context Protocol — one standard interface instead of a custom integration for every service. In AI Agent Terminal each MCP tool becomes a normal model tool named mcp_<server>_<tool>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I connect an MCP server to an AI agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the agent in chat — it calls propose_mcp and shows a confirmation card with Connect and Cancel — or open Settings → MCP, pick a preset or press + Add MCP server, fill command and arguments or URL and headers, press Check and Save."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which MCP servers work with Ollama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any stdio or streamable HTTP server works: the agent calls tools the same way with local Ollama models. Playwright is preinstalled; memory, filesystem, sequential-thinking, everything, btc-observer and git are good first choices. On small models keep the enabled tool list short — see the Ollama guide for tuning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Playwright MCP preinstalled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AI Agent Terminal ships with Playwright MCP enabled by default: headless Chromium inside the container with 25 browser tools — navigate, click, forms, console, network and screenshots straight into the chat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I connect a git MCP server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add a stdio server with command uvx and argument mcp-server-git. repo_path is relative to the workspace without the workspace/ prefix, git_branch needs branch_type local, remote or all, and push through the shell git with an SSH key added in Settings → Git."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are MCP servers safe to install?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Treat an MCP server as code you give tool access to. With Shell isolation ON, stdio servers run as the unprivileged sandbox user and only see the workspace; secrets in env or headers are passed only to that server. By default the model can only propose a server — you press Connect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do MCP servers run in Docker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Everything runs in the same Docker container: npx, uvx and python3 are already in the image, and server configuration lives in the data volume. The Playwright browser starts only on demand."
+          }
         }
       ]
     }

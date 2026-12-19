@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Local AI Agent on Ollama: Step-by-Step Docker Guide</title>
-  <meta name="description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
-  <meta name="keywords" content="ollama ai agent, local ai agent ollama, how to connect ollama to docker, ollama docker api, qwen3.5 4b agent, ollama on rtx 3050 4gb, local ai agent without gpu, host.docker.internal ollama, ollama tool calling agent">
+  <meta name="description" content="Run a self-hosted AI agent on Ollama with tool calling: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix errors.">
+  <meta name="keywords" content="ollama ai agent, local ai agent ollama, ollama docker, how to connect ollama to docker, ollama tool calling agent, qwen3.5 4b, ollama rtx 3050 4gb, local ai agent without gpu, host.docker.internal ollama, ollama docker compose, ollama telegram bot">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/ollama/">
   <meta property="og:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
-  <meta property="og:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
+  <meta property="og:description" content="Run a self-hosted AI agent on Ollama with tool calling: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix errors.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Local AI Agent on Ollama: Step-by-Step Docker Guide">
-  <meta name="twitter:description" content="Run a self-hosted AI agent on Ollama: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix common errors.">
+  <meta name="twitter:description" content="Run a self-hosted AI agent on Ollama with tool calling: install Ollama, pull Qwen 3.5 4B, connect it to Docker, tune models for a 4 GB RTX 3050 and fix errors.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — how to run a local AI agent on Ollama in Docker">
 
@@ -107,6 +107,7 @@
         <a href="#security">What stays local</a>
         <a href="#fix">Common problems and fixes</a>
         <a href="#try">Try it yourself</a>
+        <a href="#faq">Ollama FAQ</a>
         <a href="#next">What to read next</a>
       </aside>
 
@@ -114,7 +115,7 @@
 
         <p class="article-intro"><strong>Ollama</strong> runs open language models on your own computer and serves them behind an OpenAI-compatible API. <strong>AI Agent Terminal</strong> can use that API as its brain: you keep all 35 built-in tools, memory, the Playwright browser, cron and Telegram, while every prompt is answered by a model on your hardware — no cloud key and no subscription. This guide covers the full path: install Ollama, pull a model, connect it to the Docker container, tune small models and fix the usual errors.</p>
 
-        <h2 id="what">Why run an AI agent on Ollama</h2>
+        <h2 id="what">Why run a local AI agent on Ollama in Docker</h2>
         <p>A local model removes the two usual dependencies of an AI agent: an API key and a monthly bill. Ollama downloads quantised open models, runs them on your CPU or GPU and exposes a <code>/v1</code> endpoint that speaks the same protocol as OpenAI. For the agent it is simply another provider — the same ReAct loop, tools and memory work exactly as with a cloud model.</p>
         <ul>
           <li><strong>Private by default.</strong> Prompts and tool results go from the agent container to Ollama on your machine — nowhere else.</li>
@@ -132,7 +133,7 @@
 ollama list</code></pre></div>
         <p>The second command shows the models already downloaded; a fresh install is empty.</p>
 
-        <h2 id="model">2. Pull a model</h2>
+        <h2 id="model">2. Pull a model (Qwen 3.5 4B for a 4 GB GPU)</h2>
         <p>For a 4 GB GPU our recommended starting point is <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) — a modern multimodal model with strong reasoning and tool use for its size (3.3–4.0 GB download at Q4, 256K context). It fits an NVIDIA RTX 3050 Laptop 4 GB and works well there. On a machine with 16 GB of RAM or 8+ GB of VRAM you can also pull a larger 7–9B model — <code>qwen2.5:7b</code> or <code>qwen3.5:9b</code> — for heavier reasoning:</p>
         <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:4b">Copy</button><pre><code>ollama pull qwen3.5:4b</code></pre></div>
         <p>Optional larger models (they need more than 4 GB of VRAM — see the section on models above 4 GB below):</p>
@@ -150,7 +151,7 @@ ollama pull qwen3.5:9b</code></pre></div>
         </div>
         <div class="callout"><strong>Recommended 4 GB GPU — NVIDIA RTX 3050 Laptop 4 GB.</strong> Tested configuration: local models run well on this card, and <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) is the model we recommend first — it fits in 4 GB of VRAM, follows tool calls well and is noticeably stronger than older 3B models. Models larger than 4 GB — <code>qwen2.5:7b</code>, <code>qwen3.5:9b</code> and above — still work on this card, but Ollama offloads part of the layers to system RAM: use 16 GB RAM or more, expect slower replies, and keep the context window moderate. On a 4 GB card keep dialog context at 0–2 messages, step limit 6–8 and disable unused tools. To run larger models at full speed on several GPUs, see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</div>
 
-        <h2 id="connect">3. Connect Ollama to AI Agent Terminal</h2>
+        <h2 id="connect">3. Connect Ollama to AI Agent Terminal in Docker</h2>
         <p>If you have not installed the agent yet, start with the <a href="/#install">four install commands</a>. Then open <code>http://localhost:8020</code> and connect the local model:</p>
         <ol>
           <li>Go to <strong>Settings → Providers</strong> and choose the <strong>Ollama (local)</strong> preset.</li>
@@ -201,7 +202,7 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker exec -it ollama ollama pull qwen3.5:4b">Copy</button><pre><code>docker exec -it ollama ollama pull qwen3.5:4b</code></pre></div>
         <p>With Docker Desktop the agent's base URL stays <code>http://host.docker.internal:11434/v1</code>. If both containers run in the same Docker Compose project, use the service name instead — for example <code>http://ollama:11434/v1</code>.</p>
 
-        <h2 id="gpu">Weak hardware and a 4 GB GPU</h2>
+        <h2 id="gpu">Weak hardware, no GPU and a 4 GB RTX 3050</h2>
         <p>The container itself is light — one Python process and SQLite, with headless Chromium started only when a Playwright tool is called. The only demanding part is the model, and that is where the right size and settings matter:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -217,8 +218,9 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
         <h3>Models larger than 4 GB of VRAM</h3>
         <p>Models such as <code>qwen2.5:7b</code> (7–8B) and <code>qwen3.5:9b</code> (9B) need roughly 4.5–6.6 GB at Q4. On a 4 GB GPU Ollama automatically splits them between GPU and CPU: they still run, but generation becomes slower and system RAM matters — 16 GB is the practical minimum, 32 GB is comfortable. If you want full-speed larger models, use a card with 8–12 GB of VRAM or a multi-GPU machine — for example a HiveOS mining rig with three GPUs: <a href="/hiveos/">how we run Ollama on HiveOS</a>.</p>
 
-        <h2 id="tune">Tune small models for reliable tool calls</h2>
-        <ul>
+        <h2 id="tune">Tune small Ollama models for reliable tool calling</h2>
+                <h3>Step limit, context window and enabled tools</h3>
+<ul>
           <li><strong>Dialog context.</strong> Open <strong>Settings → General → Dialog context → How much history to load</strong> (or the <code>ctx</code> control in the input field) and start with 0 or 2 messages. Small models lose focus when the prompt is stuffed with history.</li>
           <li><strong>Max tool steps.</strong> <strong>Settings → General → Max tool steps</strong>: 5–8 steps is plenty for most tasks and prevents a weak model from looping. The default is 10.</li>
           <li><strong>Fewer tools.</strong> In <strong>Settings → Tools</strong> uncheck what you do not need. Every enabled tool adds lines to the system prompt; a shorter list means fewer wrong tool choices and faster answers.</li>
@@ -227,15 +229,16 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
         </ul>
         <div class="callout"><strong>Keep Ollama's context window moderate on small GPUs.</strong> A large context consumes VRAM and can push layers out to CPU. If you often need long documents, use a cloud model for those chats or run a bigger GPU.</div>
 
-        <h2 id="security">What stays on your machine</h2>
-        <ul>
+        <h2 id="security">What stays on your machine: privacy and data</h2>
+                <h3>No cloud key, no subscription</h3>
+<ul>
           <li>Prompts, tool results and files stay between the agent container and Ollama on your hardware. No telemetry, no account, no external AI provider.</li>
           <li>Chats, memory, API keys and MCP configuration live in Docker volumes (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>).</li>
           <li>File tools are limited to the workspace, and shell commands run as the unprivileged <code>sandbox</code> user with no access to <code>.env</code> or <code>data/</code> — both protections are on by default.</li>
           <li>Ollama itself does not require an API key; the value you enter in the provider form only satisfies the OpenAI-compatible client format.</li>
         </ul>
 
-        <h2 id="fix">Common problems and fixes</h2>
+        <h2 id="fix">Ollama + Docker: common problems and fixes</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
@@ -264,6 +267,36 @@ docker compose up -d --build</code></pre></div>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">↗</span></a>
         </div>
         <p class="article-note">Already running? Ask the agent to update the container with <code>cd ai-agent-terminal &amp;&amp; git pull &amp;&amp; docker compose up -d --build</code> — or follow the <a href="/how-it-works/#update">update guide</a>.</p>
+
+        <h2 id="faq">Ollama + AI agent FAQ</h2>
+        <details class="faq">
+          <summary>How do I connect Ollama to an AI agent in Docker?</summary>
+          <div class="faq-a">Run Ollama on the host or another machine, pull a model, then in AI Agent Terminal open Settings → Providers → Ollama: base URL http://host.docker.internal:11434/v1 on the same machine (on Linux add host.docker.internal:host-gateway to docker-compose.yml) or http://&lt;IP-of-the-Ollama-machine&gt;:11434/v1 for a remote one, API key ollama, press Fetch models, click Add, then Settings → Models → Use.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I run a local AI agent with Ollama without a GPU?</summary>
+          <div class="faq-a">Yes. On a mini-PC with an Intel N97 and 16 GB RAM, 7–8B models run on CPU. An extreme test on an old laptop with 2.2 GB RAM ran the agent with all 35 tools using a free cloud key, while local Ollama models need about 16 GB RAM.</div>
+        </details>
+        <details class="faq">
+          <summary>Which Ollama model fits a 4 GB GPU?</summary>
+          <div class="faq-a">Qwen 3.5 4B (qwen3.5:4b) fits in 4 GB VRAM and was tested on an NVIDIA RTX 3050 Laptop 4 GB. Larger models such as qwen2.5:7b or qwen3.5:9b run with partial CPU offload — 16 GB RAM recommended.</div>
+        </details>
+        <details class="faq">
+          <summary>Why does my Ollama model call tools badly?</summary>
+          <div class="faq-a">Small models need a short prompt: keep dialog context at 0–2 messages, the step limit at 5–8, fewer enabled tools and MCP servers, and ask for one clear action at a time. Cloud providers are more reliable for long tool chains.</div>
+        </details>
+        <details class="faq">
+          <summary>Does Ollama support tool calling with an AI agent?</summary>
+          <div class="faq-a">Yes. AI Agent Terminal talks to Ollama through its OpenAI-compatible /v1 API and uses its own JSON-based ReAct loop, so tools work with models that follow the JSON tool format; broken JSON is repaired or the step is retried.</div>
+        </details>
+        <details class="faq">
+          <summary>Is my data private with a local Ollama model?</summary>
+          <div class="faq-a">Model inference runs on your machine: prompts, tool results and files stay in the local container and Ollama, and no cloud API key is needed. Outbound calls still happen only to the tools you enable — web search, Telegram or MCP servers you add.</div>
+        </details>
+        <details class="faq">
+          <summary>Where should Ollama run: on the host, in Docker or another PC?</summary>
+          <div class="faq-a">Anywhere reachable from the agent container: on the host via host.docker.internal, as a Docker service on the same compose network, or on another machine or HiveOS rig by LAN IP on port 11434. Ollama in Docker on the same host must listen on 0.0.0.0 and publish the port.</div>
+        </details>
 
         <h2 id="next">What to read next</h2>
         <ul>
@@ -316,6 +349,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#connect">Connect Ollama</a>
           <a href="#gpu">4 GB GPU</a>
           <a href="#tune">Tune small models</a>
+          <a href="#faq">FAQ</a>
           <a href="#fix">Fixes</a>
         </div>
       </div>
@@ -372,6 +406,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "Ollama guide",
           "item": "https://aiagentterminal.space/ollama/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I connect Ollama to an AI agent in Docker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run Ollama on the host or another machine, pull a model, then in AI Agent Terminal open Settings → Providers → Ollama: base URL http://host.docker.internal:11434/v1 on the same machine (on Linux add host.docker.internal:host-gateway to docker-compose.yml) or http://<IP-of-the-Ollama-machine>:11434/v1 for a remote one, API key ollama, press Fetch models, click Add, then Settings → Models → Use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run a local AI agent with Ollama without a GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On a mini-PC with an Intel N97 and 16 GB RAM, 7–8B models run on CPU. An extreme test on an old laptop with 2.2 GB RAM ran the agent with all 35 tools using a free cloud key, while local Ollama models need about 16 GB RAM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Ollama model fits a 4 GB GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Qwen 3.5 4B (qwen3.5:4b) fits in 4 GB VRAM and was tested on an NVIDIA RTX 3050 Laptop 4 GB. Larger models such as qwen2.5:7b or qwen3.5:9b run with partial CPU offload — 16 GB RAM recommended."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my Ollama model call tools badly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small models need a short prompt: keep dialog context at 0–2 messages, the step limit at 5–8, fewer enabled tools and MCP servers, and ask for one clear action at a time. Cloud providers are more reliable for long tool chains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ollama support tool calling with an AI agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AI Agent Terminal talks to Ollama through its OpenAI-compatible /v1 API and uses its own JSON-based ReAct loop, so tools work with models that follow the JSON tool format; broken JSON is repaired or the step is retried."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data private with a local Ollama model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Model inference runs on your machine: prompts, tool results and files stay in the local container and Ollama, and no cloud API key is needed. Outbound calls still happen only to the tools you enable — web search, Telegram or MCP servers you add."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should Ollama run: on the host, in Docker or another PC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anywhere reachable from the agent container: on the host via host.docker.internal, as a Docker service on the same compose network, or on another machine or HiveOS rig by LAN IP on port 11434. Ollama in Docker on the same host must listen on 0.0.0.0 and publish the port."
+          }
         }
       ]
     }
