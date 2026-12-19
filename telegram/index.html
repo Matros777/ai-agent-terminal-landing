@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Telegram AI Agent: Self-Hosted Bot with 35 Tools and Cron</title>
-  <meta name="description" content="Run a self-hosted AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and scheduled cron reports.">
-  <meta name="keywords" content="telegram ai agent, self-hosted telegram bot, ai agent telegram bot, ollama telegram bot, telegram bot docker, telegram voice message ai, telegram cron reports, local ai agent telegram, open source ai agent telegram bot">
+  <meta name="description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
+  <meta name="keywords" content="telegram ai agent, self-hosted telegram bot, ai agent telegram bot, open source telegram ai agent, how to create telegram ai agent, telegram ai agent n8n, ollama telegram bot, telegram bot with local llm, telegram bot docker, telegram voice message ai, telegram bot cron reports, local ai agent telegram, self hosted telegram ai agent github">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/telegram/">
   <meta property="og:title" content="Telegram AI Agent: Self-Hosted Bot with 35 Tools and Cron">
-  <meta property="og:description" content="Run a self-hosted AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and scheduled cron reports.">
+  <meta property="og:description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-telegram.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Telegram AI Agent: Self-Hosted Bot with 35 Tools and Cron">
-  <meta name="twitter:description" content="Run a self-hosted AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and scheduled cron reports.">
+  <meta name="twitter:description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-telegram.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — your self-hosted AI agent right in Telegram">
 
@@ -85,7 +85,7 @@
       <h1>Telegram AI agent: your self-hosted bot <span class="grad-text">with 35 tools</span></h1>
       <p class="lead">AI Agent Terminal already includes a Telegram bot: the same agent, 35 tools, memory and history — no domain, port forwarding or extra service. Connect @BotFather once and text your agent from any device: tasks in text, photos and voice, answers with images and live pages, and scheduled reports on time.</p>
       <div class="article-meta">
-        <span>Updated 19 Dec 2026</span><span aria-hidden="true">·</span><span>~8 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
+        <span>Updated 19 Dec 2026</span><span aria-hidden="true">·</span><span>~10 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
       </div>
       <figure class="article-cover">
         <img src="/assets/telegram-bot-guide.gif" alt="Telegram chat with the AI Agent Terminal bot: the user asks for a screenshot of example.com, the bot runs Playwright and sends back a screenshot" width="960" height="540">
@@ -98,14 +98,17 @@
     <div class="wrap article-grid">
       <aside class="article-toc" aria-label="On this page">
         <div class="toc-title">On this page</div>
-        <a href="#why">Why a Telegram bot</a>
-        <a href="#setup">Setup in 2 minutes</a>
+        <a href="#why">Why a Telegram AI agent</a>
+        <a href="#setup">How to create a bot in 2 minutes</a>
         <a href="#commands">Commands and sessions</a>
-        <a href="#send">What you can send</a>
-        <a href="#receive">What the bot sends back</a>
-        <a href="#cron">Scheduled reports</a>
+        <a href="#send">Text, photos and voice messages</a>
+        <a href="#receive">Images, GIF, video and live pages</a>
+        <a href="#cron">Scheduled reports with cron</a>
+        <a href="#compare">Telegram AI agent vs n8n and OpenClaw</a>
+        <a href="#ollama">Telegram bot with Ollama</a>
         <a href="#security">Security and privacy</a>
         <a href="#examples">Practical examples</a>
+        <a href="#faq">FAQ: Telegram AI agent</a>
         <a href="#fix">Common problems and fixes</a>
         <a href="#try">Try it yourself</a>
         <a href="#next">What to read next</a>
@@ -113,9 +116,9 @@
 
       <article class="article">
 
-        <p class="article-intro">A <strong>Telegram bot</strong> turns your self-hosted AI agent into a messenger contact. AI Agent Terminal runs one Python process in a Docker container; the Telegram bot is part of that process — no extra service, no public domain and no port forwarding. You connect @BotFather once, paste the token and your chat ID in Settings, and the same agent with all <strong>35 tools</strong>, memory, skills, Playwright browser and cron is available from your phone.</p>
+        <p class="article-intro">A <strong>Telegram bot</strong> turns your self-hosted AI agent into a messenger contact. AI Agent Terminal is an open-source, self-hosted AI agent that runs as one Python process in a Docker container; the Telegram bot is part of that process — no extra service, no public domain and no port forwarding. You connect @BotFather once, paste the token and your chat ID in Settings, and the same agent with all <strong>35 tools</strong>, memory, skills, Playwright browser and cron is available from your phone.</p>
 
-        <h2 id="why">Why run an AI agent in Telegram</h2>
+        <h2 id="why">Why run a self-hosted AI agent in Telegram</h2>
         <p>Telegram is already installed on your phone and desktop. Instead of exposing the web UI to the internet, you let the bot talk to Telegram itself: the container makes outgoing requests (long polling), so it works behind NAT on a home server, a mini-PC or a laptop.</p>
         <ul>
           <li><strong>Works from anywhere without a domain.</strong> No reverse proxy, no SSL certificate, no open ports — the bot connects out to Telegram and receives your messages.</li>
@@ -137,18 +140,25 @@
           </table>
         </div>
 
-        <h2 id="setup">Setup in 2 minutes</h2>
+        <h2 id="setup">How to create a Telegram AI agent bot in 2 minutes</h2>
         <p>The bot needs two values: the <strong>bot token</strong> from @BotFather and your <strong>chat ID</strong>. Both are entered in the web UI — nothing is hard-coded.</p>
-        <ol>
-          <li><strong>Create a bot.</strong> Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> in Telegram, send <code>/newbot</code>, choose a name and a username ending with <code>bot</code> (for example <code>my_agent_terminal_bot</code>). BotFather replies with a token like <code>123456789:AA…</code> — keep it private.</li>
-          <li><strong>Find your chat ID.</strong> Send <code>/start</code> to <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — it replies with your numeric ID. That is your owner chat ID (for a private chat it equals your user ID). You can also check it later with the bot command <code>/id</code>.</li>
-          <li><strong>Save the settings.</strong> In AI Agent Terminal open <strong>Settings → General → Telegram bot</strong>, paste the <strong>Bot token</strong> and <strong>Owner chat ID</strong>, press <strong>Save</strong>. The bot starts automatically — no container restart.</li>
-          <li><strong>Check the connection.</strong> Open <strong>Settings → Tasks</strong> and press <strong>Send test</strong> — a test message arrives in Telegram. These two fields are shared: the same token and chat ID are used for the bot and for scheduled reports.</li>
-        </ol>
+
+        <h3 id="botfather">Step 1 — create a bot with @BotFather</h3>
+        <p>Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> in Telegram, send <code>/newbot</code>, choose a name and a username ending with <code>bot</code> (for example <code>my_agent_terminal_bot</code>). BotFather replies with a token like <code>123456789:AA…</code> — keep it private.</p>
+
+        <h3 id="chat-id">Step 2 — find your Telegram chat ID</h3>
+        <p>Send <code>/start</code> to <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — it replies with your numeric ID. That is your owner chat ID (for a private chat it equals your user ID). You can also check it later with the bot command <code>/id</code>.</p>
+
+        <h3 id="connect-bot">Step 3 — save the token and chat ID in Settings</h3>
+        <p>In AI Agent Terminal open <strong>Settings → General → Telegram bot</strong>, paste the <strong>Bot token</strong> and <strong>Owner chat ID</strong>, press <strong>Save</strong>. The bot starts automatically — no container restart.</p>
+
+        <h3 id="test-bot">Step 4 — test the connection</h3>
+        <p>Open <strong>Settings → Tasks</strong> and press <strong>Send test</strong> — a test message arrives in Telegram. These two fields are shared: the same token and chat ID are used for the bot and for scheduled reports.</p>
+
         <p>On first start the bot configures itself through the Telegram API: it sets its <strong>name</strong>, <strong>description</strong>, <strong>command list</strong> (/start, /new, /id, /help) and uploads the project <strong>logo as its avatar</strong>. Then send the bot any message — it replies with “⏳ Working…” and starts the agent.</p>
         <div class="callout"><strong>Token leaked?</strong> Open @BotFather → <code>/revoke</code> to issue a new token, paste it in Settings → General → Telegram bot and save again. The bot reconnects automatically.</div>
 
-        <h2 id="commands">Commands and sessions</h2>
+        <h2 id="commands">Telegram bot commands and sessions</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -166,16 +176,24 @@
           <li>Bot status messages are in English; the agent answers in the language of your message.</li>
         </ul>
 
-        <h2 id="send">What you can send to the bot</h2>
-        <ul>
-          <li><strong>Text.</strong> Any task you would type in the web chat: “Check BTC price and send a short report”, “Find 5 SEO keywords for my landing”, “Create an HTML invoice and send the link”.</li>
-          <li><strong>Photos.</strong> Attach a photo or an image as a file (with or without a caption). The image is saved to <code>workspace/uploads</code> and passed to a <strong>vision-capable model</strong>: “What is in this screenshot?”, “Find the error in this chart”, “Describe this product photo and write a listing”.</li>
-          <li><strong>Voice messages.</strong> Send a voice message up to <strong>3 minutes</strong> — the bot recognises speech (<code>🎤 Recognizing voice…</code>), shows the recognised text and runs it as a task. The recognition language follows your Telegram client language; a caption is kept as extra context.</li>
-          <li><strong>Image documents.</strong> Sending an image as a file works the same way as a photo.</li>
-        </ul>
+        <h2 id="send">What you can send: text, photos and voice messages</h2>
+        <p>The bot accepts the same kinds of work you would bring to the web UI, plus voice on the go.</p>
+
+        <h3>Text tasks</h3>
+        <p>Any task you would type in the web chat: “Check BTC price and send a short report”, “Find 5 SEO keywords for my landing”, “Create an HTML invoice and send the link”.</p>
+
+        <h3>Photos and vision models</h3>
+        <p>Attach a photo or an image as a file (with or without a caption). The image is saved to <code>workspace/uploads</code> and passed to a <strong>vision-capable model</strong>: “What is in this screenshot?”, “Find the error in this chart”, “Describe this product photo and write a listing”.</p>
+
+        <h3>Voice messages and speech recognition (up to 3 minutes)</h3>
+        <p>Send a voice message up to <strong>3 minutes</strong> — the bot recognises speech (<code>🎤 Recognizing voice…</code>), shows the recognised text and runs it as a task. The recognition language follows your Telegram client language; a caption is kept as extra context.</p>
+
+        <h3>Image documents</h3>
+        <p>Sending an image as a file works the same way as a photo.</p>
+
         <div class="callout"><strong>Voice recognition needs internet.</strong> The bot converts the voice message to text with the SpeechRecognition library, so the container must be able to reach the recognition service. If recognition fails, the bot tells you and you can simply type the task. Voice messages longer than 3 minutes are rejected.</div>
 
-        <h2 id="receive">What the bot sends back</h2>
+        <h2 id="receive">What the bot sends back: images, GIF, video and live pages</h2>
         <p>While the agent works, a single status message shows progress (“⏳ Working…”, then the current tool). When the task is done, the status message is replaced by a compact <strong>🛠 Tools</strong> summary — just the tool names, without raw arguments or results.</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -192,28 +210,72 @@
             </tbody>
           </table>
         </div>
-        <p>If a live preview link cannot be built, the HTML file is sent as a document that you can open in a browser.</p>
 
-        <h2 id="cron">Scheduled reports in Telegram</h2>
+        <h3>Live preview pages for your phone</h3>
+        <p>Markdown links to HTML or SVG files in the workspace become short-lived (2 hours) links that open in the phone browser without login — the mobile equivalent of ▶ Live. If a live preview link cannot be built, the HTML file is sent as a document that you can open in a browser.</p>
+
+        <h2 id="cron">Scheduled reports in Telegram with cron</h2>
         <p>The same bot token and chat ID power <strong>scheduled tasks</strong>. A task is standard 5-field cron plus a prompt: every run executes the prompt with the same agent, saves the report in its own chat <strong>«⏰ name»</strong> in History and sends it to Telegram.</p>
-        <div class="code-block"><button class="copy-btn" type="button" data-copy="0 9 * * *">Copy</button><pre><code>0 9 * * *</code></pre></div>
+
+        <h3>Cron schedule format</h3>
+        <p>Five fields: minute, hour, day of month, month, day of week. For example, every day at 09:00:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="0 9 * * *">Copy</button><pre><code>0 9 * * *</code></pre></div>
+
+        <h3>Create a task in Settings → Tasks</h3>
         <ul>
-          <li><strong>Ask the agent in chat</strong> — “Every day at 9:00 send me a short BTC report to Telegram” — and it creates the task with <code>cronjob_manage</code>.</li>
-          <li><strong>Or use Settings → Tasks</strong>: set the token, default chat ID and timezone (empty = system time zone), press <strong>Save</strong> and <strong>Send test</strong>, then create the task: name, schedule (<code>0 9 * * *</code> = every day at 09:00), prompt and the “Send report to Telegram” toggle.</li>
+          <li>Set the token, default chat ID and timezone (empty = system time zone), press <strong>Save</strong> and <strong>Send test</strong>.</li>
+          <li>Create the task: name, schedule (<code>0 9 * * *</code> = every day at 09:00), prompt and the “Send report to Telegram” toggle.</li>
           <li>Each task card in the UI has <strong>Run now / Pause / Edit / Delete</strong> buttons, and an optional per-task chat ID if the report should go to another chat.</li>
         </ul>
-        <p>Typical report scenario: <code>btc_report</code> → <code>btc_etf</code> → <code>write_file</code> → the report is saved to its chat and delivered to Telegram at 09:00 — full tool steps and results are available in the web UI.</p>
 
-        <h2 id="security">Security and privacy</h2>
-        <ul>
-          <li><strong>Private by chat ID.</strong> Only the configured owner chat ID can use the bot. Messages from any other account get “⛔ This bot is private.” If no chat ID is set yet, the bot replies that it is not configured.</li>
-          <li><strong>Secrets are not in code.</strong> The bot token and chat ID live in <code>data/settings.json</code> inside the Docker <code>data</code> volume. Do not put them in the repository or share the token — anyone with the token controls the bot.</li>
-          <li><strong>No inbound ports.</strong> The container polls Telegram with outgoing HTTPS requests; nothing is exposed to the internet. That is why the bot works on a home server behind NAT.</li>
-          <li><strong>Same boundaries as the web UI.</strong> The agent still works only inside <code>workspace</code> and, with Shell isolation ON (default), runs commands as the unprivileged <code>sandbox</code> user.</li>
-          <li><strong>Telegram carries the messages.</strong> Your requests and the bot’s answers pass through Telegram servers, and the speech recognition step needs internet. For fully private work with sensitive data, use the local web UI; for convenience on the go, use the bot.</li>
-        </ul>
+        <h3>Ask the agent to create a task</h3>
+        <p>Simply write “Every day at 9:00 send me a short BTC report to Telegram” — the agent creates the task itself with <code>cronjob_manage</code>. Typical scenario: <code>btc_report</code> → <code>btc_etf</code> → <code>write_file</code> → the report is saved to its chat and delivered to Telegram at 09:00 — full tool steps and results are available in the web UI.</p>
 
-        <h2 id="examples">Practical examples</h2>
+        <h2 id="compare">Telegram AI agent vs n8n and OpenClaw</h2>
+        <p>If you are choosing how to put an AI agent into Telegram, three options come up most often: a workflow builder like n8n, a personal assistant runtime like OpenClaw, or a ready self-hosted agent container. They solve different jobs.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th></th><th>AI Agent Terminal</th><th>n8n + AI Agent node</th><th>OpenClaw</th></tr></thead>
+            <tbody>
+              <tr><td>What it is</td><td>Ready self-hosted AI agent in one Docker container</td><td>Workflow automation builder with an AI Agent node</td><td>Personal AI assistant runtime you host yourself</td></tr>
+              <tr><td>Telegram setup</td><td>4 Docker commands + @BotFather token and chat ID (about 2 minutes)</td><td>Install n8n, add Telegram Trigger, AI Agent and Send nodes, wire credentials</td><td>Install the runtime, configure skills and the Telegram channel</td></tr>
+              <tr><td>Tools out of the box</td><td>35 built-in tools, Playwright MCP preinstalled, MCP servers, memory, skills, cron</td><td>Nodes you add and connect yourself</td><td>Skills and plugins you add</td></tr>
+              <tr><td>Best fit</td><td>“I want a working AI agent in Telegram today”</td><td>“I already have workflows or a CRM to route into”</td><td>“A personal assistant I configure per skill”</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>An honest note: n8n is excellent when the bot is a triage layer over existing workflows — if you already run n8n, keep it. AI Agent Terminal is for the case where you want the agent itself, with 35 tools, a real browser, memory and a scheduler, talking to you in Telegram without assembling nodes.</p>
+
+        <h2 id="ollama">Telegram bot with a local Ollama model</h2>
+        <p>The Telegram bot is just a channel to the same agent, and the agent is model-agnostic: connect Ollama and a local model answers your Telegram messages with the same 35 tools, memory and cron. No cloud API key is needed for inference — prompts and tool results stay on your machine, only Telegram messages travel through Telegram.</p>
+
+        <h3>Connect Ollama in 3 steps</h3>
+        <ol>
+          <li>Install Ollama and pull a model — for example <code>ollama pull qwen3.5:4b</code> (fits a 4 GB GPU) or <code>qwen2.5:7b</code> for 16 GB RAM.</li>
+          <li>In AI Agent Terminal open <strong>Settings → Providers → Ollama</strong>, set the base URL to <code>http://host.docker.internal:11434/v1</code> (same machine) or <code>http://&lt;IP-of-the-Ollama-machine&gt;:11434/v1</code> (another PC or HiveOS rig) and the API key to <code>ollama</code>; press <strong>Fetch models</strong>, click <strong>Add</strong>, then open <strong>Settings → Models</strong> and press <strong>Use</strong>.</li>
+          <li>Write the bot in Telegram — the same agent replies with the local model.</li>
+        </ol>
+
+        <h3>What needs internet</h3>
+        <p>Telegram itself is a cloud messenger, and voice messages are transcribed by the SpeechRecognition service. The model inference stays on your machine. For fully offline work with sensitive data, use the local web UI. Full setup and tuning for weak hardware: <a href="/ollama/">Ollama guide</a>.</p>
+
+        <h2 id="security">Telegram AI agent security and privacy</h2>
+        <h3>Private by chat ID</h3>
+        <p>Only the configured owner chat ID can use the bot. Messages from any other account get “⛔ This bot is private.” If no chat ID is set yet, the bot replies that it is not configured.</p>
+
+        <h3>No domain and no open ports</h3>
+        <p>The container polls Telegram with outgoing HTTPS requests; nothing is exposed to the internet. That is why the bot works on a home server behind NAT.</p>
+
+        <h3>Token and chat ID stay in settings</h3>
+        <p>The bot token and chat ID live in <code>data/settings.json</code> inside the Docker <code>data</code> volume. Do not put them in the repository or share the token — anyone with the token controls the bot. If it leaks, revoke it in @BotFather and save the new token.</p>
+
+        <h3>Same sandbox as the web UI</h3>
+        <p>The agent still works only inside <code>workspace</code> and, with Shell isolation ON (default), runs commands as the unprivileged <code>sandbox</code> user.</p>
+
+        <h3>What travels through Telegram</h3>
+        <p>Your requests and the bot’s answers pass through Telegram servers, and speech recognition needs internet. For fully private work with sensitive data, use the local web UI; for convenience on the go, use the bot.</p>
+
+        <h2 id="examples">Practical examples: BTC reports, screenshots and voice tasks</h2>
         <ul>
           <li><strong>Morning BTC report.</strong> A cron task at <code>0 9 * * *</code> with “short BTC report: price, ETF flows, key levels” arrives in Telegram every morning — and is saved in its own chat.</li>
           <li><strong>Screenshot a website.</strong> “Open example.com and take a screenshot” — the Playwright MCP browser does the work and the screenshot arrives as a photo.</li>
@@ -222,6 +284,36 @@
           <li><strong>Live page for your phone.</strong> “Build an HTML report in workspace and send me the link” — the bot sends a live preview link that opens in the phone browser without login for 2 hours.</li>
           <li><strong>Git or MCP work.</strong> With the git MCP server or your own MCP server connected, tasks like “show the last commits in demo-repo” work from Telegram too.</li>
         </ul>
+
+        <h2 id="faq">FAQ: Telegram AI agent</h2>
+        <details class="faq">
+          <summary>How do I create a Telegram AI agent bot?</summary>
+          <div class="faq-a">Create a bot with @BotFather (/newbot), copy the token, find your chat ID with @userinfobot, then paste both into Settings → General → Telegram bot and press Save. The bot starts automatically — no restart, domain or port forwarding needed.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I run a Telegram AI agent with a local Ollama model?</summary>
+          <div class="faq-a">Yes. Connect Ollama in Settings → Providers → Ollama, select the model in Settings → Models, and the same bot answers with a local model — text, photos and voice tasks run with the same 35 tools. Setup details are in the Ollama guide.</div>
+        </details>
+        <details class="faq">
+          <summary>Is this a self-hosted alternative to n8n for a Telegram AI agent?</summary>
+          <div class="faq-a">n8n is a workflow builder: there you assemble Telegram, AI Agent and tool nodes yourself. AI Agent Terminal is a ready Docker container with 35 built-in tools, a Playwright browser, MCP servers, memory, skills and cron already wired — install it in four commands and connect @BotFather once.</div>
+        </details>
+        <details class="faq">
+          <summary>Does the Telegram bot need a domain, port forwarding or a public IP?</summary>
+          <div class="faq-a">No. The container polls Telegram with outgoing HTTPS requests (long polling), so it works behind NAT on a home server, mini-PC or laptop. There are no inbound ports to open.</div>
+        </details>
+        <details class="faq">
+          <summary>Can other people write to my Telegram bot?</summary>
+          <div class="faq-a">No. Only the owner chat ID saved in Settings can use the bot; messages from other accounts get “This bot is private.” The token and chat ID are stored in data/settings.json inside the Docker data volume.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I get my Telegram chat ID?</summary>
+          <div class="faq-a">Send /start to @userinfobot — it replies with your numeric ID. In a private chat it equals your user ID; you can also check it later with the /id command of your bot.</div>
+        </details>
+        <details class="faq">
+          <summary>Does the bot understand voice messages and photos?</summary>
+          <div class="faq-a">Yes. Voice messages up to 3 minutes are transcribed by speech recognition and run as text tasks; photos are saved to workspace/uploads and passed to a vision-capable model. Answers, screenshots, GIF, video and live page links come back in the same chat.</div>
+        </details>
 
         <h2 id="fix">Common problems and fixes</h2>
         <div class="article-table-wrap">
@@ -298,12 +390,11 @@ docker compose up -d --build</code></pre></div>
         </div>
         <div class="footer-col">
           <div class="t">On this page</div>
-          <a href="#setup">Setup in 2 minutes</a>
-          <a href="#send">Send text, photos, voice</a>
-          <a href="#receive">Images and live pages</a>
-          <a href="#cron">Scheduled reports</a>
+          <a href="#setup">Create a bot in 2 minutes</a>
+          <a href="#compare">vs n8n and OpenClaw</a>
+          <a href="#ollama">Ollama in Telegram</a>
+          <a href="#faq">FAQ</a>
           <a href="#security">Security</a>
-          <a href="#fix">Fixes</a>
         </div>
       </div>
     </div>
@@ -321,7 +412,7 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Telegram AI agent: your self-hosted bot with 35 tools",
-      "description": "How to run a self-hosted AI agent as a Telegram bot: @BotFather setup, owner chat ID, sending text, photos and voice messages, receiving images, GIF, video and live pages, scheduled cron reports and security.",
+      "description": "How to create a Telegram AI agent bot with an open-source self-hosted agent: @BotFather setup, owner chat ID, text, photos and voice messages, images, GIF, video, live pages, cron reports, n8n and OpenClaw comparison, Ollama local models and security.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/telegram/",
       "mainEntityOfPage": "https://aiagentterminal.space/telegram/",
@@ -359,6 +450,67 @@ docker compose up -d --build</code></pre></div>
           "position": 2,
           "name": "Telegram bot guide",
           "item": "https://aiagentterminal.space/telegram/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I create a Telegram AI agent bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Create a bot with @BotFather (/newbot), copy the token, find your chat ID with @userinfobot, then paste both into Settings → General → Telegram bot and press Save. The bot starts automatically — no restart, domain or port forwarding needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run a Telegram AI agent with a local Ollama model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Connect Ollama in Settings → Providers → Ollama, select the model in Settings → Models, and the same bot answers with a local model — text, photos and voice tasks run with the same 35 tools. Setup details are in the Ollama guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a self-hosted alternative to n8n for a Telegram AI agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "n8n is a workflow builder: there you assemble Telegram, AI Agent and tool nodes yourself. AI Agent Terminal is a ready Docker container with 35 built-in tools, a Playwright browser, MCP servers, memory, skills and cron already wired — install it in four commands and connect @BotFather once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Telegram bot need a domain, port forwarding or a public IP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The container polls Telegram with outgoing HTTPS requests (long polling), so it works behind NAT on a home server, mini-PC or laptop. There are no inbound ports to open."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can other people write to my Telegram bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only the owner chat ID saved in Settings can use the bot; messages from other accounts get a private-bot refusal. The token and chat ID are stored in data/settings.json inside the Docker data volume."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get my Telegram chat ID?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send /start to @userinfobot — it replies with your numeric ID. In a private chat it equals your user ID; you can also check it later with the /id command of your bot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the bot understand voice messages and photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Voice messages up to 3 minutes are transcribed by speech recognition and run as text tasks; photos are saved to workspace/uploads and passed to a vision-capable model. Answers, screenshots, GIF, video and live page links come back in the same chat."
+          }
         }
       ]
     }
