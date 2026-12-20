@@ -655,11 +655,11 @@
 /* AI Agents Directory badge: dark theme via CSS filter (HTML snippet stays official) */
 a[href="https://aiagentsdirectory.com"] > img[src*="featured-badge"]{filter:invert(1) hue-rotate(180deg) brightness(1.06)}
 
-/* Final CTA: OG cover card (half size, centered; top gap; mobile-friendly) */
-.cta-cover{margin:48px auto 0;max-width:320px}
+/* Final CTA: OG cover card - centered vertically between CTA block and footer: 36px above + 36px below on all screens */
+.cta-cover{margin:36px auto 0;max-width:320px}
 .cta-cover img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5);background:#050505}
 @media (max-width:700px){
-  .cta-cover{margin:32px auto 0;max-width:none;width:100%}
+  .cta-cover{margin:36px auto 0;max-width:none;width:100%}
   .cta-cover img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
 }
 /* Final CTA section: card above the footer with a modest gap */
