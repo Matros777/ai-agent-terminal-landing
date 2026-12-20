@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ollama on HiveOS: Local AI Models on a GPU Mining Rig</title>
-  <meta name="description" content="Run Ollama on a HiveOS mining rig: remove the overclock, start it with screen and start.sh, pull Qwen 3.5 models and connect an AI agent over LAN.">
-  <meta name="keywords" content="ollama hiveos, ollama mining rig, run ollama on hiveos, ollama p106-100, ollama nvidia overclock xid 13, ollama screen start.sh, qwen3.5 9b hiveos, local ai agent hiveos, ollama cuda illegal memory access">
+  <meta name="description" content="Install Ollama on HiveOS step by step: remove the overclock and mem lock, start.sh in screen, 131072 context, and every error we hit (Xid 13, CUDA illegal memory access, nvtool, PL resets) with fixes.">
+  <meta name="keywords" content="ollama hiveos, ollama mining rig, run ollama on hiveos, install ollama hiveos, ollama p106-100, ollama nvidia overclock xid 13, ollama screen start.sh, qwen3.5 9b hiveos, local ai agent hiveos, ollama cuda illegal memory access">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -20,17 +20,17 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/hiveos/">
   <meta property="og:title" content="Ollama on HiveOS: Local AI Models on a GPU Mining Rig">
-  <meta property="og:description" content="Run Ollama on a HiveOS mining rig: remove the overclock, start it with screen and start.sh, pull Qwen 3.5 models and connect an AI agent over LAN.">
+  <meta property="og:description" content="Install Ollama on HiveOS step by step: remove the overclock and mem lock, start.sh in screen, 131072 context, and every error we hit with fixes.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-hiveos.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — Ollama on HiveOS mining rig guide">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-20T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ollama on HiveOS: Local AI Models on a GPU Mining Rig">
-  <meta name="twitter:description" content="Run Ollama on a HiveOS mining rig: remove the overclock, start it with screen and start.sh, pull Qwen 3.5 models and connect an AI agent over LAN.">
+  <meta name="twitter:description" content="Install Ollama on HiveOS step by step: remove the overclock and mem lock, start.sh in screen, 131072 context, and every error we hit with fixes.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-hiveos.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — Ollama on HiveOS mining rig guide">
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -79,9 +79,9 @@
       </nav>
       <div class="kicker">HIVEOS GUIDE</div>
       <h1>Ollama on HiveOS: <span class="grad-text">running local models on a mining rig</span></h1>
-      <p class="lead">A mining rig is already a multi-GPU server. This guide shows how we run Ollama on HiveOS: disable the mining overclock, start Ollama from start.sh in screen, keep models on the rig, choose the context length and connect AI Agent Terminal over the LAN.</p>
+      <p class="lead">A mining rig is already a multi-GPU server. This is the full guide we wrote from our own HiveOS rig: install Ollama, remove the mining overclock and memory lock, start the server from <code>start.sh</code> in <code>screen</code>, pick the context length, connect AI Agent Terminal over the LAN — and every problem we actually hit on the way, with the exact commands that fixed it.</p>
       <div class="article-meta">
-        <span>Updated 18 Dec 2026</span><span aria-hidden="true">·</span><span>~7 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
+        <span>Updated 20 Dec 2026</span><span aria-hidden="true">·</span><span>~15 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
       </div>
       <figure class="article-cover">
         <img src="/assets/ollama-hiveos-guide.gif" alt="Ollama on HiveOS guide cover — running local AI models on a mining rig with NVIDIA GPUs" width="960" height="540">
@@ -95,20 +95,23 @@
       <aside class="article-toc" aria-label="On this page">
         <div class="toc-title">On this page</div>
         <a href="#why">Why a mining rig</a>
-        <a href="#prepare">Remove the overclock</a>
-        <a href="#install">Install and start.sh</a>
-        <a href="#models">Models and context</a>
-        <a href="#start">Start and stop</a>
-        <a href="#connect">Connect the agent</a>
-        <a href="#mining">Mining ↔ Ollama</a>
+        <a href="#need">What you need</a>
+        <a href="#prepare">1. Prepare HiveOS</a>
+        <a href="#install">2. Install Ollama + start.sh</a>
+        <a href="#models">3. Models and context</a>
+        <a href="#start">4. Start and stop</a>
+        <a href="#connect">5. Connect the agent</a>
+        <a href="#mining">6. Mining ↔ Ollama</a>
+        <a href="#problems">Problems we hit</a>
         <a href="#fix">Errors and fixes</a>
+        <a href="#faq">FAQ</a>
         <a href="#security">Security</a>
         <a href="#next">Read next</a>
       </aside>
 
       <article class="article">
 
-        <p class="article-intro">A mining rig is already a small GPU server — and on HiveOS it runs 24/7 with NVIDIA cards that can serve local <strong>Ollama</strong> models just as well as they mine. This guide documents how we run Ollama on a HiveOS rig: disabling the mining overclock, starting Ollama with a simple <code>start.sh</code> in <code>screen</code>, storing models on the rig, choosing context length and connecting AI Agent Terminal over the LAN.</p>
+        <p class="article-intro">A mining rig is already a small GPU server — and on HiveOS it runs 24/7 with NVIDIA cards that can serve local <strong>Ollama</strong> models just as well as they mine. We installed Ollama on our own HiveOS rig (HiveOS 0.6-231, NVIDIA driver 550.142, 3× P106-100 6 GB) and wrote down every step and every failure: the mining overclock that pops <code>Xid 13</code>, the memory-clock lock that has to be released too, the missing systemd, the 27B model that does not fit, and the agent connection over the LAN.</p>
 
         <h2 id="why">Why run Ollama on a mining rig</h2>
         <ul>
@@ -118,37 +121,84 @@
           <li><strong>Separation.</strong> The agent lives in Docker on your main machine; the rig only serves the model over HTTP, so a crash or reboot of the agent does not affect the rig.</li>
         </ul>
 
-        <h2 id="prepare">1. Prepare HiveOS and remove the overclock</h2>
-        <p><strong>The most important rule:</strong> Ollama and mining overclocks do not mix. On Pascal cards (P106-100, GTX 10xx) a memory/clock offset produces <code>Xid 13 Graphics SM Warp Exception</code> and <code>CUDA illegal memory access</code> inside <code>launch_mul_mat_q</code> — <code>llama.cpp</code> crashes as soon as it tries to generate. Remove the overclock before starting Ollama:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc">Copy</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc</code></pre></div>
-        <p>When you go back to mining, restore your offset (this is the value used on our rig; adjust it to yours):</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;250&quot;/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc">Copy</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK="250"/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc</code></pre></div>
-        <p>Check that the GPUs are visible before continuing:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="nvidia-smi">Copy</button><pre><code>nvidia-smi</code></pre></div>
-
-        <h2 id="install">2. Install Ollama and create start.sh</h2>
-        <p>HiveOS does not use systemd for user services, so Ollama is started by a small shell script inside <code>screen</code>. Install the Linux Ollama build on the rig, then create a working folder, a model folder that survives reboots and the startup script:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="mkdir -p /home/user/ollama /home/user/ollama-models">Copy</button><pre><code>mkdir -p /home/user/ollama /home/user/ollama-models</code></pre></div>
-        <p>Create <code>/home/user/ollama/start.sh</code>:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="#!/usr/bin/env bash&#10;export OLLAMA_HOST=0.0.0.0:11434&#10;export OLLAMA_MODELS=/home/user/ollama-models&#10;export OLLAMA_KEEP_ALIVE=5m&#10;export OLLAMA_CONTEXT_LENGTH=65536&#10;exec ollama serve">Copy</button><pre><code>#!/usr/bin/env bash
-export OLLAMA_HOST=0.0.0.0:11434
-export OLLAMA_MODELS=/home/user/ollama-models
-export OLLAMA_KEEP_ALIVE=5m
-export OLLAMA_CONTEXT_LENGTH=65536
-exec ollama serve</code></pre></div>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="chmod +x /home/user/ollama/start.sh">Copy</button><pre><code>chmod +x /home/user/ollama/start.sh</code></pre></div>
+        <h2 id="need">What you need before you start</h2>
         <ul>
-          <li><code>OLLAMA_HOST=0.0.0.0:11434</code> — listens on all interfaces so other machines on the LAN can reach the API. Do not expose this port to the internet: Ollama has no authentication.</li>
-          <li><code>OLLAMA_MODELS=/home/user/ollama-models</code> — keeps downloaded models in a stable folder on the rig.</li>
-          <li><code>OLLAMA_KEEP_ALIVE=5m</code> — keeps the model loaded for 5 minutes after the last request, then frees VRAM.</li>
-          <li><code>OLLAMA_CONTEXT_LENGTH=65536</code> — a balanced context size; raise to <code>131072</code> if your card memory allows and the overclock is off.</li>
+          <li><strong>A HiveOS rig with NVIDIA cards.</strong> We tested on HiveOS <code>0.6-231@261017</code>, NVIDIA driver <code>550.142</code>, 3× P106-100 (6 GB, Pascal). Any NVIDIA HiveOS rig works the same way; the overclock part is Pascal-specific but harmless on newer cards.</li>
+          <li><strong>SSH access to the rig</strong> (or the HiveOS web terminal) — every command below runs in the rig's shell.</li>
+          <li><strong>Free disk space for models</strong> — a 9B model is several gigabytes; check with <code>df -h /home/user</code>.</li>
+          <li><strong>Your main machine with Docker</strong> — AI Agent Terminal will connect to the rig over the local network.</li>
+          <li><strong>Two helpers that are already on HiveOS:</strong> <code>screen</code> (we start Ollama in it) and <code>nvtool</code> (<code>/hive/sbin/nvtool</code>, controls the memory clock lock on Pascal cards).</li>
         </ul>
 
-        <h2 id="models">3. Pull models and choose context length</h2>
-        <p>Run commands as the same user that starts the service (or set <code>OLLAMA_MODELS</code> explicitly) and pull the models you need:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:9b&#10;ollama pull qwen3.5:4b">Copy</button><pre><code>ollama pull qwen3.5:9b
-ollama pull qwen3.5:4b</code></pre></div>
-        <p><strong>Qwen 3.5 4B</strong> is a light model for quick tasks and cards with less free VRAM; <strong>Qwen 3.5 9B</strong> (or <code>qwen2.5:7b</code>) is better for reasoning and tool chains on a multi-GPU rig. With the overclock removed we tested a context of <strong>131072</strong> tokens: the server started with <code>n_ctx_slot=131072</code>, completed warm-up and returned answers with zero errors. With the overclock enabled it crashed even at 8192 — that is why step 1 matters. Keep the agent's context setting equal to or below the server value.</p>
+        <h2 id="prepare">1. Prepare HiveOS: remove the overclock and the memory lock</h2>
+        <p><strong>The most important rule:</strong> Ollama and a mining overclock do not mix. On Pascal cards (P106-100, GTX 10xx) a memory/clock offset produces <code>Xid 13 Graphics SM Warp Exception</code> and <code>CUDA illegal memory access</code> inside <code>launch_mul_mat_q</code> — <code>llama.cpp</code> crashes as soon as it tries to generate. With the overclock enabled our server crashed even at a tiny 8192 context.</p>
+        <p>Before starting Ollama, back up the HiveOS overclock config, clear the clock offset and <strong>release the memory-clock lock</strong> as well. On Pascal, the 810 MHz lock we use for mining is applied with <code>nvtool</code> — leaving it on also breaks CUDA:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)&#10;sudo /hive/bin/miner stop&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;nvidia-smi">Copy</button><pre><code>sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)
+sudo /hive/bin/miner stop
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf
+nvidia-smi</code></pre></div>
+        <p>Expected result: <code>CLOCK=""</code> in the config and all three GPUs visible in <code>nvidia-smi</code>. When you go back to mining, restore your offset (this is the value used on our rig — adjust it to yours):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;200&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;sudo /hive/bin/miner start&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'">Copy</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK="200"/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+sudo /hive/bin/miner start
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
+sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
+        <div class="callout"><strong>HiveOS rewrites the overclock config on its own.</strong> Changing the Power Limit in the HiveOS web UI overwrites <code>/hive-config/nvidia-oc.conf</code> (the memory-lock value and the clock offset are reset), and restarting the miner can re-apply the offset. After any change in the web panel — and after every rig reboot — run the check again: <code>grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code> and <code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code> before starting Ollama. That is why we keep the backup file from the first command.</div>
+        <p><strong>nvtool needs X11.</strong> On HiveOS <code>nvtool</code> talks to the display server, so without <code>DISPLAY</code> it fails. In an SSH session run it as <code>sudo DISPLAY=:0 /hive/sbin/nvtool …</code> (in the local HiveOS console <code>DISPLAY=:0</code> is usually already set). For the same reason there is no systemd unit for the memory lock: we tried a <code>nvtool</code> service/timer and it failed without a display, so the lock is applied manually.</p>
+        <p>One more Pascal detail: <code>nvidia-smi -lmc</code> (locked memory clocks) is <strong>not supported</strong> on the P106-100 — the 810 MHz lock only works through <code>nvtool</code>.</p>
+
+        <h2 id="install">2. Install Ollama and create start.sh</h2>
+        <p>Ollama is not part of the HiveOS image, so install the Linux build first (the official script puts the binary in <code>/usr/local/bin/ollama</code> and creates its own service files):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://ollama.com/install.sh | sh&#10;ollama --version&#10;which ollama">Copy</button><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+ollama --version
+which ollama</code></pre></div>
+        <p>HiveOS does not run systemd user services the way a desktop Linux does, so Ollama is started by a small shell script inside <code>screen</code>. Create a working folder, a model folder that survives reboots and the startup script:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="mkdir -p /home/user/ollama /home/user/ollama-models">Copy</button><pre><code>mkdir -p /home/user/ollama /home/user/ollama-models</code></pre></div>
+        <p>Create <code>/home/user/ollama/start.sh</code> — this is the exact script from our rig, with settings for a multi-GPU Pascal machine:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="#!/bin/bash&#10;export OLLAMA_HOST=0.0.0.0:11434&#10;export OLLAMA_MODELS=/home/user/ollama-models&#10;export OLLAMA_KEEP_ALIVE=-1&#10;export OLLAMA_MAX_LOADED_MODELS=1&#10;export OLLAMA_NUM_PARALLEL=1&#10;export OLLAMA_FLASH_ATTENTION=1&#10;export OLLAMA_KV_CACHE_TYPE=q8_0&#10;export OLLAMA_SCHED_SPREAD=1&#10;export OLLAMA_CONTEXT_LENGTH=131072&#10;exec /usr/local/bin/ollama serve &gt;&gt; /home/user/ollama/serve.log 2&gt;&amp;1">Copy</button><pre><code>#!/bin/bash
+export OLLAMA_HOST=0.0.0.0:11434
+export OLLAMA_MODELS=/home/user/ollama-models
+export OLLAMA_KEEP_ALIVE=-1
+export OLLAMA_MAX_LOADED_MODELS=1
+export OLLAMA_NUM_PARALLEL=1
+export OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KV_CACHE_TYPE=q8_0
+export OLLAMA_SCHED_SPREAD=1
+export OLLAMA_CONTEXT_LENGTH=131072
+exec /usr/local/bin/ollama serve &gt;&gt; /home/user/ollama/serve.log 2&gt;&amp;1</code></pre></div>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="chmod +x /home/user/ollama/start.sh">Copy</button><pre><code>chmod +x /home/user/ollama/start.sh</code></pre></div>
+        <ul>
+          <li><code>OLLAMA_HOST=0.0.0.0:11434</code> — listens on all interfaces so the agent on your main machine can reach the API. Never expose this port to the internet: Ollama has no authentication.</li>
+          <li><code>OLLAMA_MODELS=/home/user/ollama-models</code> — keeps downloaded models in a stable folder on the rig.</li>
+          <li><code>OLLAMA_KEEP_ALIVE=-1</code> — keeps the model loaded between requests instead of unloading it after 5 minutes, which is what an interactive agent wants.</li>
+          <li><code>OLLAMA_MAX_LOADED_MODELS=1</code> and <code>OLLAMA_NUM_PARALLEL=1</code> — one model and one stream at a time: on 6 GB cards this avoids two models fighting for the same VRAM.</li>
+          <li><code>OLLAMA_FLASH_ATTENTION=1</code> and <code>OLLAMA_KV_CACHE_TYPE=q8_0</code> — flash attention with an 8-bit KV cache; this is what makes a huge context affordable on small cards.</li>
+          <li><code>OLLAMA_SCHED_SPREAD=1</code> — spreads model layers across all GPUs instead of filling one card first.</li>
+          <li><code>OLLAMA_CONTEXT_LENGTH=131072</code> — the context we tested and use; lower it (32768 or 65536) for very large models, see the next section.</li>
+          <li><code>exec … serve &gt;&gt; /home/user/ollama/serve.log</code> — writes the server log to a file so you can see prefill timing and CUDA errors.</li>
+        </ul>
+
+        <h2 id="models">3. Pull models and choose the context length</h2>
+        <p>Run commands as the user that starts the service (or set <code>OLLAMA_MODELS</code> explicitly) and pull the models you need:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:9b&#10;ollama pull qwen3.5:4b&#10;ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen3.5:9b
+ollama pull qwen3.5:4b
+ollama pull qwen2.5:7b</code></pre></div>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Model</th><th>Why we use it</th><th>Notes on our 3× P106-100 rig</th></tr></thead>
+            <tbody>
+              <tr><td><code>qwen3.5:9b</code></td><td>Main reasoning and tool-chain model for the agent</td><td>Fits and works with the 131072 context when the overclock is off</td></tr>
+              <tr><td><code>qwen3.5:4b</code></td><td>Light, quick answers and experiments</td><td>Fast even with a smaller VRAM budget</td></tr>
+              <tr><td><code>qwen2.5:7b</code></td><td>Cheap task model (chat titles, tags, service requests)</td><td>Not a thinking model — stops endless background generation</td></tr>
+              <tr><td>27B class (e.g. <code>bonsai-2:27b</code>)</td><td>Only for experiments</td><td>Does not fit cleanly: 18% CPU / 82% GPU split at 131072 — use 32768–65536 context or skip it</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Context length.</strong> With the overclock and memory lock removed we tested <strong>131072</strong> tokens: the server started with <code>n_ctx_slot=131072</code>, completed warm-up and returned answers with zero errors. With the mining overclock on it crashed even at 8192 — that is why step 1 matters. Keep the agent's context setting equal to or below the server value, otherwise prompts are rejected with <code>prompt longer than context</code>.</p>
+        <p><strong>Large models need less context.</strong> A 27B model with 131072 tokens is split between CPU and GPU and becomes slow; the 9B model with 131072 and an 8-bit KV cache is the sweet spot for us.</p>
 
         <figure class="article-figure">
           <img src="/assets/ollama-hiveos-start.gif" alt="Starting Ollama on HiveOS in a screen session and checking the local API on port 11434" width="960" height="540" loading="lazy" decoding="async">
@@ -156,60 +206,144 @@ ollama pull qwen3.5:4b</code></pre></div>
         </figure>
 
         <h2 id="start">4. Start, check and stop Ollama</h2>
-        <p>Start the server in a detached <code>screen</code> session:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -dmS ollama /home/user/ollama/start.sh">Copy</button><pre><code>screen -dmS ollama /home/user/ollama/start.sh</code></pre></div>
-        <p>Check that the API is alive and the models are visible:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s http://127.0.0.1:11434/api/tags">Copy</button><pre><code>curl -s http://127.0.0.1:11434/api/tags</code></pre></div>
+        <p>Start the server in a detached <code>screen</code> session and check that it is really up:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -dmS ollama /home/user/ollama/start.sh&#10;sleep 10&#10;pgrep -af &quot;ollama serve&quot;&#10;ss -ltn | grep 11434&#10;curl -s http://127.0.0.1:11434/api/tags">Copy</button><pre><code>screen -dmS ollama /home/user/ollama/start.sh
+sleep 10
+pgrep -af "ollama serve"
+ss -ltn | grep 11434
+curl -s http://127.0.0.1:11434/api/tags</code></pre></div>
         <p>Warm up a model (the first load takes a while; adjust the model name):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s -m 300 http://127.0.0.1:11434/api/chat -d &#x27;{&quot;model&quot;:&quot;qwen3.5:9b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;hi&quot;}],&quot;stream&quot;:false}&#x27;">Copy</button><pre><code>curl -s -m 300 http://127.0.0.1:11434/api/chat -d '{"model":"qwen3.5:9b","messages":[{"role":"user","content":"hi"}],"stream":false}'</code></pre></div>
-        <p>Stop Ollama before switching back to mining:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit&#10;sudo pkill -9 -f &quot;ollama serve&quot;&#10;sudo pkill -9 -f &quot;llama-server&quot;">Copy</button><pre><code>screen -S ollama -X quit
+        <p>Check what is loaded, with the real context and the GPU/CPU split, and look at the log if something is slow or fails:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="/usr/local/bin/ollama ps&#10;tail -50 /home/user/ollama/serve.log&#10;grep -aiE &quot;error|panic|CUDA|out of memory|illegal&quot; /home/user/ollama/serve.log | tail&#10;nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv">Copy</button><pre><code>/usr/local/bin/ollama ps
+tail -50 /home/user/ollama/serve.log
+grep -aiE "error|panic|CUDA|out of memory|illegal" /home/user/ollama/serve.log | tail
+nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv</code></pre></div>
+        <p>You can also check that the environment from <code>start.sh</code> was really applied to the running process:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="PID=$(pgrep -f &quot;ollama serve&quot; | head -1)&#10;sudo tr &#x27;\0&#x27; &#x27;\n&#x27; &lt; /proc/$PID/environ | grep -E &quot;OLLAMA_(CONTEXT_LENGTH|NUM_PARALLEL|KV_CACHE_TYPE|FLASH_ATTENTION|SCHED_SPREAD|KEEP_ALIVE|MAX_LOADED)&quot;">Copy</button><pre><code>PID=$(pgrep -f "ollama serve" | head -1)
+sudo tr '\0' '\n' &lt; /proc/$PID/environ | grep -E "OLLAMA_(CONTEXT_LENGTH|NUM_PARALLEL|KV_CACHE_TYPE|FLASH_ATTENTION|SCHED_SPREAD|KEEP_ALIVE|MAX_LOADED)"</code></pre></div>
+        <p>To unload one model without stopping Ollama (useful before switching to mining or freeing VRAM):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s -X POST http://127.0.0.1:11434/api/generate -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;model&quot;:&quot;qwen3.5:9b&quot;,&quot;keep_alive&quot;:0}&#x27;">Copy</button><pre><code>curl -s -X POST http://127.0.0.1:11434/api/generate -H "Content-Type: application/json" -d '{"model":"qwen3.5:9b","keep_alive":0}'</code></pre></div>
+        <p>Stop Ollama before switching back to mining — note that <code>llama-server</code> is a separate process and can keep port 11434 busy on its own:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit&#10;sudo pkill -9 -f &quot;ollama serve&quot;&#10;sudo pkill -9 -f &quot;llama-server&quot;&#10;sleep 2&#10;pgrep -af &quot;ollama serve&quot; || echo &quot;ollama stopped&quot;">Copy</button><pre><code>screen -S ollama -X quit
 sudo pkill -9 -f "ollama serve"
-sudo pkill -9 -f "llama-server"</code></pre></div>
+sudo pkill -9 -f "llama-server"
+sleep 2
+pgrep -af "ollama serve" || echo "ollama stopped"</code></pre></div>
 
         <h2 id="connect">5. Connect AI Agent Terminal to the rig</h2>
-        <p>AI Agent Terminal runs in Docker on your main machine and talks to Ollama over HTTP. In the agent open <strong>Settings → Providers</strong>, choose <strong>Ollama (local)</strong> and set:</p>
+        <p>AI Agent Terminal runs in Docker on your main machine and talks to Ollama over HTTP. Open <strong>Settings → Providers</strong>, choose <strong>Ollama (local)</strong> and set:</p>
         <ul>
-          <li><strong>Base URL:</strong> <code>http://&lt;HIVEOS-IP&gt;:11434/v1</code> — for example <code>http://192.168.0.100:11434/v1</code>. Unlike a local Ollama on the same host, here you use the rig's LAN address; <code>host.docker.internal</code> will not reach another machine.</li>
+          <li><strong>Base URL:</strong> <code>http://&lt;HIVEOS-IP&gt;:11434/v1</code> — for example <code>http://192.168.0.105:11434/v1</code>. Unlike a local Ollama on the same host, here you use the rig's LAN address; <code>host.docker.internal</code> will not reach another machine.</li>
           <li><strong>API key:</strong> any non-empty value, for example <code>ollama</code>.</li>
         </ul>
         <p>Press <strong>Save</strong>; in the provider card press <strong>Fetch models</strong> and click <strong>Add</strong> next to the model you need. Then open <strong>Settings → Models</strong> (or the model picker in the input field) and press <strong>Use</strong>. Send a short test message; the first request loads the model on the rig.</p>
-        <p>More on connecting and tuning small models: <a href="/ollama/">Ollama guide</a>.</p>
+        <p>Alternatively register the rig as a secondary local provider via <code>.env</code> — handy when the agent runs on a server and the rig address should stay in configuration:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.0.105:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:9b,qwen3.5:4b">Copy</button><pre><code>FARM_BASE_URL=http://192.168.0.105:11434/v1
+FARM_API_KEY=ollama
+FARM_MODELS=qwen3.5:9b,qwen3.5:4b</code></pre></div>
+        <p>After editing <code>.env</code> run <code>docker compose up -d</code>. Quick reachability check from inside the agent container (use your rig's IP):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker compose exec -T ai-agent curl -s http://192.168.0.105:11434/api/tags">Copy</button><pre><code>docker compose exec -T ai-agent curl -s http://192.168.0.105:11434/api/tags</code></pre></div>
+        <p>More on connecting and tuning small models: <a href="/ollama/">Ollama in Docker guide</a>. Everything about the agent's local models: <a href="/#models">Local models</a>.</p>
 
-        <h2 id="mining">Switching between mining and Ollama</h2>
-        <ol>
-          <li>Stop the miner (or pause it on HiveOS) and wait for the GPUs to free up.</li>
-          <li>Remove the overclock (<code>CLOCK=""</code>) — see step 1.</li>
-          <li>Start Ollama with <code>screen -dmS ollama /home/user/ollama/start.sh</code>.</li>
-          <li>To return to mining: stop Ollama with the three commands above, restore the overclock (<code>CLOCK="250"</code>) and start the miner again.</li>
-        </ol>
-        <div class="callout"><strong>Different profiles for different work.</strong> Mining wants a fixed low-power memory overclock; Ollama wants stable compute and as much VRAM as the model needs. Keeping the two scripts separate and switching the overclock with <code>nvidia-oc</code> avoids the CUDA crash at startup.</div>
+        <h2 id="mining">6. Switching between mining and Ollama</h2>
+        <p>The rig is either mining or serving Ollama — never both. Two sets of commands, kept side by side:</p>
+        <p><strong>Mining → Ollama:</strong></p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo /hive/bin/miner stop&#10;sleep 3&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;screen -dmS ollama /home/user/ollama/start.sh">Copy</button><pre><code>sudo /hive/bin/miner stop
+sleep 3
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf
+screen -dmS ollama /home/user/ollama/start.sh</code></pre></div>
+        <p><strong>Ollama → Mining:</strong></p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit 2&gt;/dev/null || true&#10;sudo pkill -9 -f &quot;ollama serve&quot; 2&gt;/dev/null || true&#10;sudo pkill -9 -f &quot;llama-server&quot; 2&gt;/dev/null || true&#10;sleep 2&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;200&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;sudo /hive/bin/miner start&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'">Copy</button><pre><code>screen -S ollama -X quit 2&gt;/dev/null || true
+sudo pkill -9 -f "ollama serve" 2&gt;/dev/null || true
+sudo pkill -9 -f "llama-server" 2&gt;/dev/null || true
+sleep 2
+sudo sed -i 's/^CLOCK=.*/CLOCK="200"/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+sudo /hive/bin/miner start
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
+sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
+        <div class="callout"><strong>Different profiles for different work.</strong> Mining wants a fixed low-power memory overclock plus the 810 MHz lock; Ollama wants stable compute and as much VRAM as the model needs. Keeping the two command blocks separate and switching the profile with <code>nvidia-oc</code> and <code>nvtool</code> avoids the CUDA crash at startup.</div>
 
-        <h2 id="fix">Common errors and fixes</h2>
+        <h2 id="problems">Problems we actually hit (and what fixed them)</h2>
+        <h3>1. <code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code></h3>
+        <p>The first launch of Ollama failed inside <code>launch_mul_mat_q</code> in <code>llama.cpp</code>: the GPU stopped with <code>Xid 13 Graphics SM Warp Exception</code>, then CUDA reported <em>illegal memory access</em>. The cause was the mining overclock (<code>CLOCK</code>) still applied to the Pascal cards. Setting <code>CLOCK=""</code> and re-applying <code>/hive/sbin/nvidia-oc</code> fixed it — and the context that crashed at 8192 started working at 131072.</p>
+        <h3>2. The memory-clock lock has to be released too</h3>
+        <p>During mining we lock the memory at 810 MHz with <code>nvtool --setmem 810</code>. That lock also breaks CUDA: before Ollama run <code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code>. On the P106-100 <code>nvidia-smi -lmc</code> does not exist, so <code>nvtool</code> is the only way — and it needs <code>DISPLAY=:0</code>; without X11 it just fails. Our attempt to automate this with a systemd service/timer failed for the same reason and was removed: run it manually.</p>
+        <h3>3. HiveOS quietly resets the overclock config</h3>
+        <p>Changing the Power Limit in the HiveOS web UI rewrites <code>/hive-config/nvidia-oc.conf</code> — the clock line comes back and the memory-lock value is cleared. Restarting the miner can also re-apply the offset. So “it worked yesterday” means nothing: before every Ollama launch check <code>grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code>, re-apply <code>CLOCK=""</code> if needed and release the memory lock. Keep the <code>.bak-…</code> copy from step 1 so you can always get your mining values back.</p>
+        <h3>4. No systemd for user services on HiveOS</h3>
+        <p>We tried to make Ollama and the memory lock into systemd units — it does not work out of the box on HiveOS (a unit for <code>nvtool</code> cannot get a display, and the whole boot is managed by HiveOS). The reliable way is the one in this guide: <code>start.sh</code> started in a detached <code>screen</code> session, stopped with <code>screen -S ollama -X quit</code> and <code>pkill</code>.</p>
+        <h3>5. A 27B model does not fit the way a 9B does</h3>
+        <p>With <code>bonsai-2:27b</code> and the 131072 context Ollama split the model 18% CPU / 82% GPU, and generation became painfully slow. For 27B-class models lower <code>OLLAMA_CONTEXT_LENGTH</code> to 32768–65536 or stay on <code>qwen3.5:9b</code> — with the 8-bit KV cache the 9B model at 131072 is comfortable on our 3× P106-100 rig.</p>
+        <h3>6. Long prefill (60–70 seconds) before the answer</h3>
+        <p>When the chat history was huge, a request with the 131072 context spent 60–70 seconds in prefill without producing a token. The fix: start a new chat (shorter history) and keep the agent's dialog context small; watch <code>serve.log</code> to see prefill vs generation time.</p>
+        <h3>7. Endless generation after the model already answered</h3>
+        <p>Background requests from a WebUI (chat titles, tags, follow-up suggestions) kept hitting a thinking model and generated forever. We turned off automatic title/tags/follow-up requests in that interface and pointed its task model at <code>qwen2.5:7b</code> (not a thinking model).</p>
+        <h3>8. Port 11434 is still busy after stopping Ollama</h3>
+        <p><code>screen -S ollama -X quit</code> does not always take the child process with it: <code>llama-server</code> survived and kept the port. Kill both: <code>sudo pkill -9 -f "ollama serve"</code> and <code>sudo pkill -9 -f "llama-server"</code>, then wait a couple of seconds.</p>
+
+        <h2 id="fix">Common errors and fixes (quick table)</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
             <tbody>
-              <tr><td><code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code> in <code>launch_mul_mat_q</code></td><td>Mining overclock is still active</td><td>Set <code>CLOCK=""</code> in <code>/hive-config/nvidia-oc.conf</code> and apply <code>sudo /hive/sbin/nvidia-oc</code>; restart Ollama</td></tr>
-              <tr><td><code>llama-server</code> crashes or CUDA out of memory</td><td>Context window too large or model too big for free VRAM</td><td>Lower <code>OLLAMA_CONTEXT_LENGTH</code> (for example 32768 or 65536), pull a smaller model or free VRAM from other processes</td></tr>
+              <tr><td><code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code> in <code>launch_mul_mat_q</code></td><td>Mining overclock (<code>CLOCK</code>) is still active</td><td>Set <code>CLOCK=""</code> in <code>/hive-config/nvidia-oc.conf</code> and apply <code>sudo /hive/sbin/nvidia-oc</code>; restart Ollama</td></tr>
+              <tr><td>Same CUDA crash with the overclock already off</td><td>The 810 MHz memory-clock lock is still applied via <code>nvtool</code></td><td><code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code>, then restart Ollama</td></tr>
+              <tr><td><code>nvtool: cannot open display</code> / nvtool does nothing</td><td><code>nvtool</code> needs X11</td><td>Run it as <code>sudo DISPLAY=:0 /hive/sbin/nvtool …</code>; do not wrap it in a systemd unit</td></tr>
+              <tr><td><code>CLOCK</code> or the mem lock came back after a while</td><td>HiveOS rewrote <code>nvidia-oc.conf</code> (Power Limit change in the web UI) or the miner restarted</td><td>Re-check <code>grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code>, clear <code>CLOCK</code> and re-apply <code>/hive/sbin/nvidia-oc</code> + <code>nvtool --setmem 0</code></td></tr>
+              <tr><td><code>llama-server</code> crashes or CUDA out of memory</td><td>Context window too large or model too big for free VRAM</td><td>Lower <code>OLLAMA_CONTEXT_LENGTH</code> (32768 or 65536), pull a smaller model or free VRAM</td></tr>
+              <tr><td>27B model is very slow — 18% CPU / 82% GPU</td><td>Model does not fit fully in VRAM at 131072 context</td><td>Use 32768–65536 context or stay on 9B models</td></tr>
               <tr><td><code>curl</code> connection refused on 11434</td><td>Ollama is not running or bound to localhost</td><td>Check <code>screen -ls</code>; make sure <code>OLLAMA_HOST=0.0.0.0:11434</code> is exported in <code>start.sh</code></td></tr>
-              <tr><td>The agent cannot reach the rig</td><td>Wrong IP, firewall, or URL uses <code>localhost</code></td><td>Use the rig's LAN IP in the base URL and allow TCP 11434 from your LAN only</td></tr>
-              <tr><td>Model answers but stops early</td><td>Context size smaller than the prompt or agent history too long</td><td>Raise <code>OLLAMA_CONTEXT_LENGTH</code> or reduce the agent's dialog context</td></tr>
+              <tr><td>Port 11434 busy right after stopping Ollama</td><td><code>llama-server</code> is still alive</td><td><code>sudo pkill -9 -f "ollama serve"</code> and <code>sudo pkill -9 -f "llama-server"</code></td></tr>
+              <tr><td>The agent cannot reach the rig</td><td>Wrong IP, firewall, or URL uses <code>localhost</code>/<code>host.docker.internal</code></td><td>Use the rig's LAN IP in the base URL and allow TCP 11434 from your LAN only; test with <code>curl http://&lt;IP&gt;:11434/api/tags</code></td></tr>
+              <tr><td><code>prompt longer than context</code> or the model answers but stops early</td><td>Agent prompt exceeds the server context</td><td>Keep the agent's context setting ≤ <code>OLLAMA_CONTEXT_LENGTH</code> or reduce the dialog context</td></tr>
             </tbody>
           </table>
         </div>
 
+        <h2 id="faq">Ollama on HiveOS FAQ</h2>
+        <details class="faq">
+          <summary>Does Ollama work on HiveOS?</summary>
+          <div class="faq-a">Yes. HiveOS is Ubuntu-based, so the official Linux Ollama build installs with the standard script. The two things that differ from a desktop Linux are that there is no usable systemd for user services (we start Ollama from start.sh in a screen session) and that mining overclock settings must be removed before the server can use the GPUs.</div>
+        </details>
+        <details class="faq">
+          <summary>Why does Ollama / llama.cpp crash with Xid 13 or CUDA illegal memory access on a mining rig?</summary>
+          <div class="faq-a">Because the mining overclock is still applied. On Pascal cards (P106-100) a memory bus offset or the 810 MHz memory-clock lock makes llama.cpp fail inside launch_mul_mat_q with Xid 13 Graphics SM Warp Exception and CUDA illegal memory access. Set CLOCK="" in /hive-config/nvidia-oc.conf, apply /hive/sbin/nvidia-oc, release the lock with sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0, then restart Ollama.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I start Ollama on HiveOS?</summary>
+          <div class="faq-a">Install the Linux build, create /home/user/ollama/start.sh with OLLAMA_HOST=0.0.0.0:11434, OLLAMA_MODELS=/home/user/ollama-models and your context/settings, then run: screen -dmS ollama /home/user/ollama/start.sh. Check it with curl -s http://127.0.0.1:11434/api/tags and /usr/local/bin/ollama ps. Stop it with screen -S ollama -X quit plus pkill -9 -f "ollama serve" and pkill -9 -f "llama-server".</div>
+        </details>
+        <details class="faq">
+          <summary>Can Ollama and mining run at the same time on one rig?</summary>
+          <div class="faq-a">No. Mining uses the GPUs and needs the overclock and memory-clock lock that break CUDA for llama.cpp. Switch between two profiles: stop the miner, release the lock (nvtool --setmem 0) and clear CLOCK before starting Ollama; stop Ollama, restore CLOCK and the 810 MHz lock and start the miner to mine again.</div>
+        </details>
+        <details class="faq">
+          <summary>What context length can I use on 3x P106-100 with Qwen 3.5 9B?</summary>
+          <div class="faq-a">With the overclock and memory lock removed we ran OLLAMA_CONTEXT_LENGTH=131072 with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE=q8_0: the server started with n_ctx_slot=131072, finished warm-up and answered without errors. For 27B-class models lower it to 32768-65536, otherwise the model splits to CPU (18% CPU / 82% GPU) and becomes slow. Keep the agent's context setting at or below the server value.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I connect AI Agent Terminal to Ollama on a HiveOS rig?</summary>
+          <div class="faq-a">In AI Agent Terminal open Settings, then Providers, choose Ollama (local) and set the base URL to http://IP-OF-THE-RIG:11434/v1 with any API key (for example ollama). Press Fetch models, click Add next to the model, then Settings, Models, Use. host.docker.internal will not work because the rig is another machine - use its LAN IP. Alternatively set FARM_BASE_URL, FARM_API_KEY and FARM_MODELS in .env.</div>
+        </details>
+
         <h2 id="security">Security notes</h2>
         <ul>
-          <li>Ollama has no built-in authentication: bind it to <code>0.0.0.0</code> only on a trusted LAN, or keep <code>127.0.0.1</code> and use an SSH tunnel.</li>
+          <li>Ollama has no built-in authentication: bind it to <code>0.0.0.0</code> only on a trusted LAN, or keep <code>127.0.0.1</code> and use an SSH tunnel (<code>ssh -N -L 11434:127.0.0.1:11434 user@RIG-IP</code>).</li>
           <li>Never port-forward 11434 directly to the internet; if remote access is needed, use a VPN or an authenticated reverse proxy.</li>
           <li>AI Agent Terminal still keeps chats, keys and files on your side — the rig only receives prompts and returns model output.</li>
+          <li>Rig SSH: use a key, not a password, and keep the HiveOS web panel on your local network only.</li>
         </ul>
 
         <h2 id="next">What to read next</h2>
         <ul>
-          <li><a href="/telegram/">Telegram bot guide: your self-hosted AI agent in Telegram</a> — @BotFather setup, voice tasks, photos and scheduled reports.</li>
+          <li><a href="/hiveos-nvtool/">HiveOS nvtool: 810 MHz memory clock lock on a P106-100</a> — nvtool --setmem, DISPLAY=:0, why LMEM resets after a Power Limit change, mining ↔ compute profiles.</li>
           <li><a href="/ollama/">Ollama + local AI agent in Docker: step-by-step guide</a> — installing Ollama, connecting the agent, tuning models for a 4 GB GPU.</li>
+          <li><a href="/telegram/">Telegram bot guide: your self-hosted AI agent in Telegram</a> — @BotFather setup, voice tasks, photos and scheduled reports.</li>
           <li><a href="/mcp/">What is an MCP server and how to connect one</a> — browser, memory, git and remote tools.</li>
           <li><a href="/how-it-works/">How AI Agent Terminal works</a> — architecture, tools and security.</li>
         </ul>
@@ -255,7 +389,9 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
           <a href="#install">start.sh</a>
           <a href="#start">Start / stop</a>
           <a href="#connect">Connect agent</a>
+          <a href="#problems">Problems we hit</a>
           <a href="#fix">Fixes</a>
+          <a href="#faq">FAQ</a>
         </div>
       </div>
     </div>
@@ -273,13 +409,13 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Ollama on HiveOS: running local models on a mining rig",
-      "description": "How to run Ollama on a HiveOS mining rig: disable the overclock that breaks llama.cpp, start Ollama with start.sh in screen, store models in /home/user/ollama-models, configure OLLAMA_HOST and context, connect AI Agent Terminal over LAN.",
+      "description": "Step-by-step guide to install and run Ollama on a HiveOS mining rig: remove the overclock and the 810 MHz memory-clock lock that break llama.cpp (Xid 13, CUDA illegal memory access), install Ollama, start.sh in screen, 131072 context with Qwen 3.5 9B, switch between mining and Ollama, connect AI Agent Terminal over LAN — plus every problem we hit and the exact fixes.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/hiveos/",
       "mainEntityOfPage": "https://aiagentterminal.space/hiveos/",
-      "image": "https://aiagentterminal.space/assets/og.png",
+      "image": "https://aiagentterminal.space/assets/og-hiveos.jpg",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
@@ -311,6 +447,59 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
           "position": 2,
           "name": "Ollama on HiveOS",
           "item": "https://aiagentterminal.space/hiveos/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Ollama work on HiveOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. HiveOS is Ubuntu-based, so the official Linux Ollama build installs with the standard script. The two things that differ from a desktop Linux are that there is no usable systemd for user services (start Ollama from start.sh in a screen session) and that mining overclock settings must be removed before the server can use the GPUs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Ollama or llama.cpp crash with Xid 13 or CUDA illegal memory access on a mining rig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the mining overclock is still applied. On Pascal cards such as the P106-100 a memory bus offset or the 810 MHz memory-clock lock makes llama.cpp fail inside launch_mul_mat_q with Xid 13 Graphics SM Warp Exception and CUDA illegal memory access. Set CLOCK to an empty value in /hive-config/nvidia-oc.conf, apply /hive/sbin/nvidia-oc, release the lock with sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0, then restart Ollama."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start Ollama on HiveOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the Linux build, create /home/user/ollama/start.sh with OLLAMA_HOST=0.0.0.0:11434, OLLAMA_MODELS=/home/user/ollama-models and your context and settings, then run: screen -dmS ollama /home/user/ollama/start.sh. Check it with curl -s http://127.0.0.1:11434/api/tags and /usr/local/bin/ollama ps. Stop it with screen -S ollama -X quit plus pkill -9 -f \"ollama serve\" and pkill -9 -f \"llama-server\"."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Ollama and mining run at the same time on one rig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Mining uses the GPUs and needs the overclock and memory-clock lock that break CUDA for llama.cpp. Switch between two profiles: stop the miner, release the lock (nvtool --setmem 0) and clear CLOCK before starting Ollama; stop Ollama, restore CLOCK and the 810 MHz lock and start the miner to mine again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What context length can I use on 3x P106-100 with Qwen 3.5 9B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With the overclock and memory lock removed we ran OLLAMA_CONTEXT_LENGTH=131072 with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE=q8_0: the server started with n_ctx_slot=131072, finished warm-up and answered without errors. For 27B-class models lower it to 32768-65536, otherwise the model splits to CPU (18% CPU / 82% GPU) and becomes slow. Keep the agent context setting at or below the server value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I connect AI Agent Terminal to Ollama on a HiveOS rig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In AI Agent Terminal open Settings, then Providers, choose Ollama (local) and set the base URL to http://IP-OF-THE-RIG:11434/v1 with any API key (for example ollama). Press Fetch models, click Add next to the model, then Settings, Models, Use. host.docker.internal will not work because the rig is another machine - use its LAN IP. Alternatively set FARM_BASE_URL, FARM_API_KEY and FARM_MODELS in .env."
+          }
         }
       ]
     }

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ollama на HiveOS: локальные ИИ-модели на майнинг-ферме с GPU</title>
-  <meta name="description" content="Как запустить Ollama на HiveOS: снять разгон, поднять сервер через screen и start.sh, скачать Qwen 3.5, выбрать контекст и подключить ИИ-агента по LAN.">
-  <meta name="keywords" content="ollama hiveos, ollama майнинг ферма, запуск ollama на hiveos, ollama p106-100, ollama разгон xid 13, ollama screen start.sh, qwen3.5 9b hiveos, локальный ии агент hiveos, ollama cuda illegal memory access">
+  <meta name="description" content="Пошаговая установка Ollama на HiveOS: снять разгон и лок памяти, start.sh в screen, контекст 131072 и все проблемы, с которыми мы столкнулись (Xid 13, CUDA illegal memory access, nvtool, сброс PL) с решениями.">
+  <meta name="keywords" content="ollama hiveos, ollama майнинг ферма, установка ollama hiveos, запуск ollama на hiveos, ollama p106-100, ollama разгон xid 13, ollama screen start.sh, qwen3.5 9b hiveos, локальный ии агент hiveos, ollama cuda illegal memory access">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -20,17 +20,17 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/hiveos/">
   <meta property="og:title" content="Ollama на HiveOS: локальные ИИ-модели на майнинг-ферме с GPU">
-  <meta property="og:description" content="Как запустить Ollama на HiveOS: снять разгон, поднять сервер через screen и start.sh, скачать Qwen 3.5, выбрать контекст и подключить ИИ-агента по LAN.">
+  <meta property="og:description" content="Пошаговая установка Ollama на HiveOS: снять разгон и лок памяти, start.sh в screen, контекст 131072 и все проблемы, с которыми мы столкнулись, с решениями.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-hiveos.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — гайд по Ollama на HiveOS">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-20T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ollama на HiveOS: локальные ИИ-модели на майнинг-ферме с GPU">
-  <meta name="twitter:description" content="Как запустить Ollama на HiveOS: снять разгон, поднять сервер через screen и start.sh, скачать Qwen 3.5, выбрать контекст и подключить ИИ-агента по LAN.">
+  <meta name="twitter:description" content="Пошаговая установка Ollama на HiveOS: снять разгон и лок памяти, start.sh в screen, контекст 131072 и все проблемы, с которыми мы столкнулись, с решениями.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-hiveos.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — гайд по Ollama на HiveOS">
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -79,9 +79,9 @@
       </nav>
       <div class="kicker">ГАЙД ПО HIVEOS</div>
       <h1>Ollama на HiveOS: <span class="grad-text">локальные модели на майнинг-ферме</span></h1>
-      <p class="lead">Майнинг-ферма — это уже готовый много-GPU сервер. В этом гайде — как мы запускали Ollama на HiveOS: снятие майнингового разгона, запуск из start.sh в screen, хранение моделей на ферме, выбор длины контекста и подключение AI Agent Terminal по локальной сети.</p>
+      <p class="lead">Майнинг-ферма — это уже готовый много-GPU сервер. Это полный гайд, написанный на нашей же ферме с HiveOS: установка Ollama, снятие майнингового разгона и лока памяти, запуск сервера из <code>start.sh</code> в <code>screen</code>, выбор длины контекста, подключение AI Agent Terminal по локальной сети — и все проблемы, с которыми мы реально столкнулись, с точными командами, которые их решили.</p>
       <div class="article-meta">
-        <span>Обновлено 18.12.2026</span><span aria-hidden="true">·</span><span>~7 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
+        <span>Обновлено 20.12.2026</span><span aria-hidden="true">·</span><span>~15 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
       </div>
       <figure class="article-cover">
         <img src="/assets/ollama-hiveos-guide.gif" alt="Обложка гайда Ollama на HiveOS — локальные ИИ-модели на майнинг-ферме с видеокартами NVIDIA" width="960" height="540">
@@ -95,20 +95,23 @@
       <aside class="article-toc" aria-label="Содержание">
         <div class="toc-title">Содержание</div>
         <a href="#why">Зачем ферма</a>
-        <a href="#prepare">Снять разгон</a>
-        <a href="#install">Установка и start.sh</a>
-        <a href="#models">Модели и контекст</a>
-        <a href="#start">Запуск и остановка</a>
-        <a href="#connect">Подключить агента</a>
-        <a href="#mining">Майнинг ↔ Ollama</a>
+        <a href="#need">Что нужно</a>
+        <a href="#prepare">1. Подготовка HiveOS</a>
+        <a href="#install">2. Установка Ollama + start.sh</a>
+        <a href="#models">3. Модели и контекст</a>
+        <a href="#start">4. Запуск и остановка</a>
+        <a href="#connect">5. Подключить агента</a>
+        <a href="#mining">6. Майнинг ↔ Ollama</a>
+        <a href="#problems">Наши проблемы</a>
         <a href="#fix">Ошибки и решения</a>
+        <a href="#faq">Вопросы и ответы</a>
         <a href="#security">Безопасность</a>
         <a href="#next">Что дальше</a>
       </aside>
 
       <article class="article">
 
-        <p class="article-intro">Майнинг-ферма — это уже небольшой GPU-сервер: на HiveOS она работает круглосуточно, а видеокарты NVIDIA могут не только майнить, но и обслуживать локальные модели <strong>Ollama</strong>. В этом гайде — как мы запускали Ollama на HiveOS: снятие майнингового разгона, запуск через <code>start.sh</code> в <code>screen</code>, хранение моделей на ферме, выбор длины контекста и подключение AI Agent Terminal по локальной сети.</p>
+        <p class="article-intro">Майнинг-ферма — это уже небольшой GPU-сервер: на HiveOS она работает круглосуточно, а видеокарты NVIDIA могут не только майнить, но и обслуживать локальные модели <strong>Ollama</strong>. Мы установили Ollama на нашу ферму с HiveOS (HiveOS 0.6-231, драйвер NVIDIA 550.142, 3× P106-100 6 ГБ) и записали каждый шаг и каждую неудачу: майнинговый разгон, из-за которого вылезает <code>Xid 13</code>, лок частоты памяти, который тоже нужно снять, отсутствие systemd, модель 27B, которая не влезает, и подключение агента по локальной сети.</p>
 
         <h2 id="why">Зачем Ollama на майнинг-ферме</h2>
         <ul>
@@ -118,37 +121,84 @@
           <li><strong>Разделение.</strong> Агент живёт в Docker на основной машине, а риг только отдаёт модель по HTTP: падение или перезагрузка агента не задевает ферму.</li>
         </ul>
 
-        <h2 id="prepare">1. Подготовьте HiveOS и снимите разгон</h2>
-        <p><strong>Самое важное правило:</strong> Ollama и майнинговый разгон несовместимы. На картах Pascal (P106-100, GTX 10xx) смещение частот приводит к <code>Xid 13 Graphics SM Warp Exception</code> и <code>CUDA illegal memory access</code> внутри <code>launch_mul_mat_q</code> — <code>llama.cpp</code> падает сразу при генерации. Снимите разгон перед запуском Ollama:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc">Копировать</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc</code></pre></div>
-        <p>Когда возвращаетесь к майнингу — верните разгон (значение с нашей фермы; подставьте своё):</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;250&quot;/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc">Копировать</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK="250"/' /hive-config/nvidia-oc.conf &amp;&amp; sudo /hive/sbin/nvidia-oc</code></pre></div>
-        <p>Проверьте, что видеокарты видны:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="nvidia-smi">Копировать</button><pre><code>nvidia-smi</code></pre></div>
+        <h2 id="need">Что нужно перед началом</h2>
+        <ul>
+          <li><strong>Ферма с HiveOS и видеокартами NVIDIA.</strong> Мы проверяли на HiveOS <code>0.6-231@261017</code>, драйвер NVIDIA <code>550.142</code>, 3× P106-100 (6 ГБ, Pascal). На любой другой NVIDIA-ферме с HiveOS всё так же; часть про разгон — особенность Pascal, на новых картах она просто не нужна.</li>
+          <li><strong>SSH-доступ к ферме</strong> (или веб-терминал HiveOS) — все команды ниже выполняются в её шелле.</li>
+          <li><strong>Свободное место под модели</strong> — 9B-модель занимает несколько гигабайт; проверьте <code>df -h /home/user</code>.</li>
+          <li><strong>Основная машина с Docker</strong> — с неё AI Agent Terminal подключится к ферме по локальной сети.</li>
+          <li><strong>Два помощника уже есть в HiveOS:</strong> <code>screen</code> (в нём запускаем Ollama) и <code>nvtool</code> (<code>/hive/sbin/nvtool</code>, управляет локом частоты памяти на Pascal).</li>
+        </ul>
+
+        <h2 id="prepare">1. Подготовьте HiveOS: снимите разгон и лок памяти</h2>
+        <p><strong>Самое важное правило:</strong> Ollama и майнинговый разгон несовместимы. На картах Pascal (P106-100, GTX 10xx) смещение частот приводит к <code>Xid 13 Graphics SM Warp Exception</code> и <code>CUDA illegal memory access</code> внутри <code>launch_mul_mat_q</code> — <code>llama.cpp</code> падает сразу при генерации. С включённым разгоном наш сервер падал даже на маленьком контексте 8192.</p>
+        <p>Перед запуском Ollama сделайте резервную копию конфига разгона HiveOS, обнулите смещение частот и <strong>снимите лок частоты памяти</strong>: на Pascal тот лок 810 МГц, что мы используем для майнинга, ставится через <code>nvtool</code> — если его оставить, CUDA тоже ломается:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)&#10;sudo /hive/bin/miner stop&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;nvidia-smi">Копировать</button><pre><code>sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)
+sudo /hive/bin/miner stop
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf
+nvidia-smi</code></pre></div>
+        <p>Ожидаемый результат: в конфиге стоит <code>CLOCK=""</code>, а <code>nvidia-smi</code> показывает все три карты. Когда возвращаетесь к майнингу — верните разгон (значение с нашей фермы; подставьте своё):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;200&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;sudo /hive/bin/miner start&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'">Копировать</button><pre><code>sudo sed -i 's/^CLOCK=.*/CLOCK="200"/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+sudo /hive/bin/miner start
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
+sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
+        <div class="callout"><strong>HiveOS сам перезаписывает конфиг разгона.</strong> Смена Power Limit в веб-интерфейсе HiveOS перезаписывает <code>/hive-config/nvidia-oc.conf</code> (значение лока памяти и смещение частот сбрасываются), а перезапуск майнера может заново применить смещение. После любых изменений в веб-панели — и после каждой перезагрузки фермы — проверяйте снова: <code>grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code> и <code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code> до запуска Ollama. Поэтому мы и держим бэкап, сделанный первой командой.</div>
+        <p><strong>nvtool нужен X11.</strong> В HiveOS <code>nvtool</code> работает через дисплей-сервер, поэтому без <code>DISPLAY</code> падает. В SSH-сессии запускайте его как <code>sudo DISPLAY=:0 /hive/sbin/nvtool …</code> (в локальной консоли HiveOS <code>DISPLAY=:0</code> обычно уже задан). По той же причине для лока памяти нет systemd-юнита: мы пробовали сделать сервис/таймер для <code>nvtool</code> — без дисплея он не работает, поэтому лок ставится вручную.</p>
+        <p>Ещё деталь про Pascal: <code>nvidia-smi -lmc</code> (locked memory clocks) на P106-100 <strong>не поддерживается</strong> — лок 810 МГц делается только через <code>nvtool</code>.</p>
 
         <h2 id="install">2. Установите Ollama и создайте start.sh</h2>
-        <p>В HiveOS нет systemd для пользовательских сервисов, поэтому Ollama запускается небольшим shell-скриптом внутри <code>screen</code>. Установите Linux-сборку Ollama на риг, затем создайте рабочую папку, папку моделей и скрипт запуска:</p>
+        <p>Ollama не входит в образ HiveOS, поэтому сначала поставьте Linux-сборку (официальный скрипт кладёт бинарь в <code>/usr/local/bin/ollama</code> и создаёт свои сервисные файлы):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://ollama.com/install.sh | sh&#10;ollama --version&#10;which ollama">Копировать</button><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+ollama --version
+which ollama</code></pre></div>
+        <p>В HiveOS нет systemd для пользовательских сервисов в привычном виде, поэтому Ollama запускается небольшим shell-скриптом внутри <code>screen</code>. Создайте рабочую папку, папку моделей, которая переживает перезагрузки, и скрипт запуска:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="mkdir -p /home/user/ollama /home/user/ollama-models">Копировать</button><pre><code>mkdir -p /home/user/ollama /home/user/ollama-models</code></pre></div>
-        <p>Создайте файл <code>/home/user/ollama/start.sh</code>:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="#!/usr/bin/env bash&#10;export OLLAMA_HOST=0.0.0.0:11434&#10;export OLLAMA_MODELS=/home/user/ollama-models&#10;export OLLAMA_KEEP_ALIVE=5m&#10;export OLLAMA_CONTEXT_LENGTH=65536&#10;exec ollama serve">Копировать</button><pre><code>#!/usr/bin/env bash
+        <p>Создайте файл <code>/home/user/ollama/start.sh</code> — это точный скрипт с нашей фермы, с настройками под мульти-GPU машину на Pascal:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="#!/bin/bash&#10;export OLLAMA_HOST=0.0.0.0:11434&#10;export OLLAMA_MODELS=/home/user/ollama-models&#10;export OLLAMA_KEEP_ALIVE=-1&#10;export OLLAMA_MAX_LOADED_MODELS=1&#10;export OLLAMA_NUM_PARALLEL=1&#10;export OLLAMA_FLASH_ATTENTION=1&#10;export OLLAMA_KV_CACHE_TYPE=q8_0&#10;export OLLAMA_SCHED_SPREAD=1&#10;export OLLAMA_CONTEXT_LENGTH=131072&#10;exec /usr/local/bin/ollama serve &gt;&gt; /home/user/ollama/serve.log 2&gt;&amp;1">Копировать</button><pre><code>#!/bin/bash
 export OLLAMA_HOST=0.0.0.0:11434
 export OLLAMA_MODELS=/home/user/ollama-models
-export OLLAMA_KEEP_ALIVE=5m
-export OLLAMA_CONTEXT_LENGTH=65536
-exec ollama serve</code></pre></div>
+export OLLAMA_KEEP_ALIVE=-1
+export OLLAMA_MAX_LOADED_MODELS=1
+export OLLAMA_NUM_PARALLEL=1
+export OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KV_CACHE_TYPE=q8_0
+export OLLAMA_SCHED_SPREAD=1
+export OLLAMA_CONTEXT_LENGTH=131072
+exec /usr/local/bin/ollama serve &gt;&gt; /home/user/ollama/serve.log 2&gt;&amp;1</code></pre></div>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="chmod +x /home/user/ollama/start.sh">Копировать</button><pre><code>chmod +x /home/user/ollama/start.sh</code></pre></div>
         <ul>
-          <li><code>OLLAMA_HOST=0.0.0.0:11434</code> — слушает все интерфейсы, чтобы другие машины в локальной сети могли достучаться до API. Не открывайте этот порт в интернет: у Ollama нет аутентификации.</li>
+          <li><code>OLLAMA_HOST=0.0.0.0:11434</code> — слушает все интерфейсы, чтобы агент с основной машины мог достучаться до API. Не открывайте этот порт в интернет: у Ollama нет аутентификации.</li>
           <li><code>OLLAMA_MODELS=/home/user/ollama-models</code> — хранит скачанные модели в постоянной папке на ферме.</li>
-          <li><code>OLLAMA_KEEP_ALIVE=5m</code> — держит модель в памяти 5 минут после последнего запроса, затем освобождает VRAM.</li>
-          <li><code>OLLAMA_CONTEXT_LENGTH=65536</code> — сбалансированный контекст; можно поднять до <code>131072</code>, если позволяет память карт и разгон снят.</li>
+          <li><code>OLLAMA_KEEP_ALIVE=-1</code> — держит модель загруженной между запросами, а не выгружает её через 5 минут — именно это нужно интерактивному агенту.</li>
+          <li><code>OLLAMA_MAX_LOADED_MODELS=1</code> и <code>OLLAMA_NUM_PARALLEL=1</code> — одна модель и один поток за раз: на картах по 6 ГБ это не даёт двум моделям драться за одну и ту же VRAM.</li>
+          <li><code>OLLAMA_FLASH_ATTENTION=1</code> и <code>OLLAMA_KV_CACHE_TYPE=q8_0</code> — flash attention и 8-битный KV-кэш; именно это делает большой контекст доступным на маленьких картах.</li>
+          <li><code>OLLAMA_SCHED_SPREAD=1</code> — раскладывает слои модели по всем GPU, а не забивает сначала одну карту.</li>
+          <li><code>OLLAMA_CONTEXT_LENGTH=131072</code> — проверенный и используемый нами контекст; для очень больших моделей уменьшите (32768 или 65536), см. следующий раздел.</li>
+          <li><code>exec … serve &gt;&gt; /home/user/ollama/serve.log</code> — пишет лог сервера в файл, чтобы видеть время prefill и ошибки CUDA.</li>
         </ul>
 
         <h2 id="models">3. Скачайте модели и выберите длину контекста</h2>
         <p>Выполняйте команды от того же пользователя, что запускает сервис (или явно задайте <code>OLLAMA_MODELS</code>), и скачайте нужные модели:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:9b&#10;ollama pull qwen3.5:4b">Копировать</button><pre><code>ollama pull qwen3.5:9b
-ollama pull qwen3.5:4b</code></pre></div>
-        <p><strong>Qwen 3.5 4B</strong> — лёгкая модель для быстрых задач и карт с небольшим запасом VRAM; <strong>Qwen 3.5 9B</strong> (или <code>qwen2.5:7b</code>) лучше для рассуждений и цепочек инструментов на многокарточной ферме. Со снятым разгоном мы проверили контекст <strong>131072</strong> токена: сервер поднялся с <code>n_ctx_slot=131072</code>, прошёл прогрев и отвечал без ошибок. С включённым разгоном он падал даже на 8192 — поэтому шаг 1 обязателен. Держите настройку контекста в агенте не выше значения на сервере.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:9b&#10;ollama pull qwen3.5:4b&#10;ollama pull qwen2.5:7b">Копировать</button><pre><code>ollama pull qwen3.5:9b
+ollama pull qwen3.5:4b
+ollama pull qwen2.5:7b</code></pre></div>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Модель</th><th>Зачем она нам</th><th>Заметки на нашей 3× P106-100</th></tr></thead>
+            <tbody>
+              <tr><td><code>qwen3.5:9b</code></td><td>Основная модель для рассуждений и цепочек инструментов агента</td><td>Влезает и работает с контекстом 131072 при снятом разгоне</td></tr>
+              <tr><td><code>qwen3.5:4b</code></td><td>Лёгкие быстрые ответы и эксперименты</td><td>Быстрая даже при небольшом запасе VRAM</td></tr>
+              <tr><td><code>qwen2.5:7b</code></td><td>Дешёвая служебная модель (заголовки чатов, теги, сервисные запросы)</td><td>Не thinking-модель — прекращает бесконечную фоновую генерацию</td></tr>
+              <tr><td>Класс 27B (например, <code>bonsai-2:27b</code>)</td><td>Только для экспериментов</td><td>Целиком не влезает: сплит 18% CPU / 82% GPU на 131072 — ставьте контекст 32768–65536 или пропустите</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Длина контекста.</strong> Со снятым разгоном и локом памяти мы проверили <strong>131072</strong> токена: сервер поднялся с <code>n_ctx_slot=131072</code>, прошёл прогрев и отвечал без ошибок. С включённым майнинговым разгоном он падал даже на 8192 — поэтому шаг 1 обязателен. Держите настройку контекста в агенте не выше значения на сервере, иначе промпты отклоняются с <code>prompt longer than context</code>.</p>
+        <p><strong>Большим моделям нужен меньший контекст.</strong> Модель на 27B с 131072 токенами делится между CPU и GPU и становится медленной; 9B с 131072 и 8-битным KV-кэшем — наша золотая середина.</p>
 
         <figure class="article-figure">
           <img src="/assets/ollama-hiveos-start.gif" alt="Запуск Ollama на HiveOS в сессии screen и проверка локального API на порту 11434" width="960" height="540" loading="lazy" decoding="async">
@@ -156,60 +206,144 @@ ollama pull qwen3.5:4b</code></pre></div>
         </figure>
 
         <h2 id="start">4. Запуск, проверка и остановка Ollama</h2>
-        <p>Запустите сервер в отсоединённой сессии <code>screen</code>:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -dmS ollama /home/user/ollama/start.sh">Копировать</button><pre><code>screen -dmS ollama /home/user/ollama/start.sh</code></pre></div>
-        <p>Проверьте, что API отвечает и модели видны:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s http://127.0.0.1:11434/api/tags">Копировать</button><pre><code>curl -s http://127.0.0.1:11434/api/tags</code></pre></div>
+        <p>Запустите сервер в отсоединённой сессии <code>screen</code> и проверьте, что он действительно поднялся:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -dmS ollama /home/user/ollama/start.sh&#10;sleep 10&#10;pgrep -af &quot;ollama serve&quot;&#10;ss -ltn | grep 11434&#10;curl -s http://127.0.0.1:11434/api/tags">Копировать</button><pre><code>screen -dmS ollama /home/user/ollama/start.sh
+sleep 10
+pgrep -af "ollama serve"
+ss -ltn | grep 11434
+curl -s http://127.0.0.1:11434/api/tags</code></pre></div>
         <p>Прогрейте модель (первая загрузка занимает время; подставьте своё имя модели):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s -m 300 http://127.0.0.1:11434/api/chat -d &#x27;{&quot;model&quot;:&quot;qwen3.5:9b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;hi&quot;}],&quot;stream&quot;:false}&#x27;">Копировать</button><pre><code>curl -s -m 300 http://127.0.0.1:11434/api/chat -d '{"model":"qwen3.5:9b","messages":[{"role":"user","content":"hi"}],"stream":false}'</code></pre></div>
-        <p>Остановите Ollama перед возвратом к майнингу:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit&#10;sudo pkill -9 -f &quot;ollama serve&quot;&#10;sudo pkill -9 -f &quot;llama-server&quot;">Копировать</button><pre><code>screen -S ollama -X quit
+        <p>Посмотрите, что загружено — с реальным контекстом и сплитом GPU/CPU — и лог, если что-то медленно или падает:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="/usr/local/bin/ollama ps&#10;tail -50 /home/user/ollama/serve.log&#10;grep -aiE &quot;error|panic|CUDA|out of memory|illegal&quot; /home/user/ollama/serve.log | tail&#10;nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv">Копировать</button><pre><code>/usr/local/bin/ollama ps
+tail -50 /home/user/ollama/serve.log
+grep -aiE "error|panic|CUDA|out of memory|illegal" /home/user/ollama/serve.log | tail
+nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv</code></pre></div>
+        <p>Можно также проверить, что окружение из <code>start.sh</code> реально применилось к запущенному процессу:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="PID=$(pgrep -f &quot;ollama serve&quot; | head -1)&#10;sudo tr &#x27;\0&#x27; &#x27;\n&#x27; &lt; /proc/$PID/environ | grep -E &quot;OLLAMA_(CONTEXT_LENGTH|NUM_PARALLEL|KV_CACHE_TYPE|FLASH_ATTENTION|SCHED_SPREAD|KEEP_ALIVE|MAX_LOADED)&quot;">Копировать</button><pre><code>PID=$(pgrep -f "ollama serve" | head -1)
+sudo tr '\0' '\n' &lt; /proc/$PID/environ | grep -E "OLLAMA_(CONTEXT_LENGTH|NUM_PARALLEL|KV_CACHE_TYPE|FLASH_ATTENTION|SCHED_SPREAD|KEEP_ALIVE|MAX_LOADED)"</code></pre></div>
+        <p>Чтобы выгрузить одну модель, не останавливая Ollama (полезно перед переключением на майнинг или для освобождения VRAM):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -s -X POST http://127.0.0.1:11434/api/generate -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;model&quot;:&quot;qwen3.5:9b&quot;,&quot;keep_alive&quot;:0}&#x27;">Копировать</button><pre><code>curl -s -X POST http://127.0.0.1:11434/api/generate -H "Content-Type: application/json" -d '{"model":"qwen3.5:9b","keep_alive":0}'</code></pre></div>
+        <p>Остановите Ollama перед возвратом к майнингу — учтите, что <code>llama-server</code> — отдельный процесс и может сам держать порт 11434:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit&#10;sudo pkill -9 -f &quot;ollama serve&quot;&#10;sudo pkill -9 -f &quot;llama-server&quot;&#10;sleep 2&#10;pgrep -af &quot;ollama serve&quot; || echo &quot;ollama stopped&quot;">Копировать</button><pre><code>screen -S ollama -X quit
 sudo pkill -9 -f "ollama serve"
-sudo pkill -9 -f "llama-server"</code></pre></div>
+sudo pkill -9 -f "llama-server"
+sleep 2
+pgrep -af "ollama serve" || echo "ollama stopped"</code></pre></div>
 
         <h2 id="connect">5. Подключение AI Agent Terminal к ферме</h2>
         <p>AI Agent Terminal работает в Docker на основной машине и общается с Ollama по HTTP. В агенте откройте <strong>Настройки → Провайдеры</strong>, выберите <strong>Ollama (local)</strong> и укажите:</p>
         <ul>
-          <li><strong>Base URL:</strong> <code>http://&lt;IP-ФЕРМЫ&gt;:11434/v1</code> — например, <code>http://192.168.0.100:11434/v1</code>. В отличие от Ollama на том же хосте, здесь нужен LAN-адрес фермы; <code>host.docker.internal</code> до другой машины не дойдёт.</li>
+          <li><strong>Base URL:</strong> <code>http://&lt;IP-ФЕРМЫ&gt;:11434/v1</code> — например, <code>http://192.168.0.105:11434/v1</code>. В отличие от Ollama на том же хосте, здесь нужен LAN-адрес фермы; <code>host.docker.internal</code> до другой машины не дойдёт.</li>
           <li><strong>API-ключ:</strong> любое непустое значение, например <code>ollama</code>.</li>
         </ul>
         <p>Нажмите <strong>Сохранить</strong>; в карточке провайдера нажмите <strong>Загрузить модели</strong> и <strong>Добавить</strong> рядом с нужной моделью. Затем откройте <strong>Настройки → Модели</strong> (или выбор модели в поле ввода) и нажмите <strong>Использовать</strong>. Отправьте короткое тестовое сообщение — первый запрос загрузит модель на ферме.</p>
-        <p>Подробнее о подключении и настройке моделей: <a href="/ru/ollama/">гайд по Ollama</a>.</p>
+        <p>Как вариант, пропишите ферму вторым локальным провайдером через <code>.env</code> — удобно, когда агент живёт на сервере, а адрес фермы должен оставаться в конфигурации:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="FARM_BASE_URL=http://192.168.0.105:11434/v1&#10;FARM_API_KEY=ollama&#10;FARM_MODELS=qwen3.5:9b,qwen3.5:4b">Копировать</button><pre><code>FARM_BASE_URL=http://192.168.0.105:11434/v1
+FARM_API_KEY=ollama
+FARM_MODELS=qwen3.5:9b,qwen3.5:4b</code></pre></div>
+        <p>После правки <code>.env</code> выполните <code>docker compose up -d</code>. Быстрая проверка доступности из контейнера агента (подставьте IP своей фермы):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker compose exec -T ai-agent curl -s http://192.168.0.105:11434/api/tags">Копировать</button><pre><code>docker compose exec -T ai-agent curl -s http://192.168.0.105:11434/api/tags</code></pre></div>
+        <p>Подробнее о подключении и настройке моделей: <a href="/ru/ollama/">гайд по Ollama в Docker</a>. Всё про локальные модели агента: <a href="/ru/#models">Модели</a>.</p>
 
-        <h2 id="mining">Переключение между майнингом и Ollama</h2>
-        <ol>
-          <li>Остановите майнер (или поставьте на паузу в HiveOS) и дождитесь освобождения видеокарт.</li>
-          <li>Снимите разгон (<code>CLOCK=""</code>) — см. шаг 1.</li>
-          <li>Запустите Ollama: <code>screen -dmS ollama /home/user/ollama/start.sh</code>.</li>
-          <li>Чтобы вернуться к майнингу: остановите Ollama тремя командами выше, верните разгон (<code>CLOCK="250"</code>) и запустите майнер.</li>
-        </ol>
-        <div class="callout"><strong>Разные профили для разной работы.</strong> Майнингу нужен фиксированный энергоэффективный разгон памяти, Ollama — стабильный compute и достаточно VRAM под модель. Держите два набора команд отдельно и переключайте разгон через <code>nvidia-oc</code> — это избавит от краша CUDA при старте.</div>
+        <h2 id="mining">6. Переключение между майнингом и Ollama</h2>
+        <p>Ферма либо майнит, либо отдаёт Ollama — никогда обе роли одновременно. Два набора команд, держать рядом:</p>
+        <p><strong>Майнинг → Ollama:</strong></p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo /hive/bin/miner stop&#10;sleep 3&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;screen -dmS ollama /home/user/ollama/start.sh">Копировать</button><pre><code>sudo /hive/bin/miner stop
+sleep 3
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf
+screen -dmS ollama /home/user/ollama/start.sh</code></pre></div>
+        <p><strong>Ollama → Майнинг:</strong></p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit 2&gt;/dev/null || true&#10;sudo pkill -9 -f &quot;ollama serve&quot; 2&gt;/dev/null || true&#10;sudo pkill -9 -f &quot;llama-server&quot; 2&gt;/dev/null || true&#10;sleep 2&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;200&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;sudo /hive/bin/miner start&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'">Копировать</button><pre><code>screen -S ollama -X quit 2&gt;/dev/null || true
+sudo pkill -9 -f "ollama serve" 2&gt;/dev/null || true
+sudo pkill -9 -f "llama-server" 2&gt;/dev/null || true
+sleep 2
+sudo sed -i 's/^CLOCK=.*/CLOCK="200"/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+sudo /hive/bin/miner start
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
+sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
+        <div class="callout"><strong>Разные профили для разной работы.</strong> Майнингу нужен фиксированный энергоэффективный разгон памяти плюс лок 810 МГц; Ollama — стабильный compute и столько VRAM, сколько нужно модели. Держите два блока команд отдельно и переключайте профиль через <code>nvidia-oc</code> и <code>nvtool</code> — это избавляет от краша CUDA при старте.</div>
 
-        <h2 id="fix">Частые ошибки и решения</h2>
+        <h2 id="problems">Проблемы, с которыми мы реально столкнулись (и что помогло)</h2>
+        <h3>1. <code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code></h3>
+        <p>Первый запуск Ollama упал внутри <code>launch_mul_mat_q</code> в <code>llama.cpp</code>: GPU остановилась с <code>Xid 13 Graphics SM Warp Exception</code>, затем CUDA сообщила <em>illegal memory access</em>. Причина — майнинговый разгон (<code>CLOCK</code>), всё ещё применённый к картам Pascal. Помогло <code>CLOCK=""</code> и повторное применение <code>/hive/sbin/nvidia-oc</code> — и контекст, который падал на 8192, заработал на 131072.</p>
+        <h3>2. Лок частоты памяти тоже нужно снимать</h3>
+        <p>Для майнинга мы лочим память на 810 МГц через <code>nvtool --setmem 810</code>. Этот лок тоже ломает CUDA: перед Ollama выполните <code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code>. На P106-100 <code>nvidia-smi -lmc</code> не существует, поэтому <code>nvtool</code> — единственный способ, и ему нужен <code>DISPLAY=:0</code>: без X11 он просто падает. Попытка автоматизировать это systemd-сервисом/таймером провалилась по той же причине, и они были удалены — ставьте лок вручную.</p>
+        <h3>3. HiveOS тихо сбрасывает конфиг разгона</h3>
+        <p>Смена Power Limit в веб-интерфейсе HiveOS перезаписывает <code>/hive-config/nvidia-oc.conf</code> — строка <code>CLOCK</code> возвращается, а значение лока памяти очищается. Перезапуск майнера тоже может заново применить смещение. Так что «вчера работало» ничего не значит: перед каждым запуском Ollama проверяйте <code>grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code>, при необходимости снова ставьте <code>CLOCK=""</code> и снимайте лок памяти. Держите копию <code>.bak-…</code> из шага 1, чтобы всегда вернуть свои майнинговые значения.</p>
+        <h3>4. В HiveOS нет systemd для пользовательских сервисов</h3>
+        <p>Мы пробовали сделать из Ollama и лока памяти systemd-юниты — «из коробки» на HiveOS это не работает (юнит для <code>nvtool</code> не получает дисплей, а загрузкой управляет сама HiveOS). Надёжный путь — тот, что в этом гайде: <code>start.sh</code>, запущенный в отсоединённой сессии <code>screen</code>, остановка через <code>screen -S ollama -X quit</code> и <code>pkill</code>.</p>
+        <h3>5. Модель 27B не влезает так, как 9B</h3>
+        <p>С <code>bonsai-2:27b</code> и контекстом 131072 Ollama поделила модель 18% CPU / 82% GPU, и генерация стала мучительно медленной. Для моделей класса 27B снижайте <code>OLLAMA_CONTEXT_LENGTH</code> до 32768–65536 или оставайтесь на <code>qwen3.5:9b</code> — с 8-битным KV-кэшем 9B на 131072 спокойно живёт на нашей 3× P106-100.</p>
+        <h3>6. Долгий prefill (60–70 секунд) до ответа</h3>
+        <p>Когда история чата была огромной, запрос с контекстом 131072 проводил 60–70 секунд в prefill, не выдав ни токена. Лечение: новый чат (короче история) и небольшой контекст диалога в агенте; смотрите <code>serve.log</code>, чтобы видеть время prefill и генерации.</p>
+        <h3>7. Бесконечная генерация после того, как модель уже ответила</h3>
+        <p>Фоновые запросы WebUI (заголовки чатов, теги, follow-up подсказки) продолжали бить в thinking-модель и генерировали бесконечно. Мы отключили в этом интерфейсе автоматические запросы заголовков/тегов/follow-up и перевели его task-модель на <code>qwen2.5:7b</code> (не thinking-модель).</p>
+        <h3>8. Порт 11434 занят после остановки Ollama</h3>
+        <p><code>screen -S ollama -X quit</code> не всегда забирает с собой дочерний процесс: <code>llama-server</code> выживал и держал порт. Убивайте оба: <code>sudo pkill -9 -f "ollama serve"</code> и <code>sudo pkill -9 -f "llama-server"</code>, затем подождите пару секунд.</p>
+
+        <h2 id="fix">Частые ошибки и решения (краткая таблица)</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Симптом</th><th>Причина</th><th>Решение</th></tr></thead>
             <tbody>
-              <tr><td><code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code> в <code>launch_mul_mat_q</code></td><td>Майнинговый разгон всё ещё включён</td><td>Поставьте <code>CLOCK=""</code> в <code>/hive-config/nvidia-oc.conf</code> и примените <code>sudo /hive/sbin/nvidia-oc</code>; перезапустите Ollama</td></tr>
-              <tr><td><code>llama-server</code> падает или CUDA out of memory</td><td>Слишком большой контекст или модель не помещается в свободную VRAM</td><td>Уменьшите <code>OLLAMA_CONTEXT_LENGTH</code> (например, 32768 или 65536), скачайте модель меньше или освободите VRAM</td></tr>
+              <tr><td><code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code> в <code>launch_mul_mat_q</code></td><td>Майнинговый разгон (<code>CLOCK</code>) всё ещё включён</td><td>Поставьте <code>CLOCK=""</code> в <code>/hive-config/nvidia-oc.conf</code> и примените <code>sudo /hive/sbin/nvidia-oc</code>; перезапустите Ollama</td></tr>
+              <tr><td>Тот же краш CUDA, хотя разгон уже снят</td><td>Всё ещё стоит лок частоты памяти 810 МГц через <code>nvtool</code></td><td><code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code>, затем перезапустите Ollama</td></tr>
+              <tr><td><code>nvtool: cannot open display</code> / nvtool ничего не делает</td><td><code>nvtool</code> нужен X11</td><td>Запускайте как <code>sudo DISPLAY=:0 /hive/sbin/nvtool …</code>; не оборачивайте в systemd-юнит</td></tr>
+              <tr><td><code>CLOCK</code> или лок памяти вернулись спустя время</td><td>HiveOS перезаписала <code>nvidia-oc.conf</code> (смена Power Limit в веб-панели) или перезапустился майнер</td><td>Снова проверьте <code>grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code>, обнулите <code>CLOCK</code> и примените <code>/hive/sbin/nvidia-oc</code> + <code>nvtool --setmem 0</code></td></tr>
+              <tr><td><code>llama-server</code> падает или CUDA out of memory</td><td>Слишком большой контекст или модель не помещается в свободную VRAM</td><td>Уменьшите <code>OLLAMA_CONTEXT_LENGTH</code> (32768 или 65536), скачайте модель меньше или освободите VRAM</td></tr>
+              <tr><td>Модель 27B очень медленная — 18% CPU / 82% GPU</td><td>Модель не помещается целиком в VRAM на контексте 131072</td><td>Контекст 32768–65536 или оставайтесь на моделях 9B</td></tr>
               <tr><td><code>curl</code> получает connection refused на 11434</td><td>Ollama не запущена или слушает только localhost</td><td>Проверьте <code>screen -ls</code>; убедитесь, что в <code>start.sh</code> задан <code>OLLAMA_HOST=0.0.0.0:11434</code></td></tr>
-              <tr><td>Агент не видит ферму</td><td>Неверный IP, фаервол или URL с <code>localhost</code></td><td>Укажите LAN-IP фермы в base URL и откройте TCP 11434 только для локальной сети</td></tr>
-              <tr><td>Модель отвечает, но обрывается</td><td>Контекст меньше промпта или слишком длинная история агента</td><td>Увеличьте <code>OLLAMA_CONTEXT_LENGTH</code> или уменьшите контекст диалога в агенте</td></tr>
+              <tr><td>Порт 11434 занят сразу после остановки Ollama</td><td><code>llama-server</code> ещё жив</td><td><code>sudo pkill -9 -f "ollama serve"</code> и <code>sudo pkill -9 -f "llama-server"</code></td></tr>
+              <tr><td>Агент не видит ферму</td><td>Неверный IP, фаервол или URL с <code>localhost</code>/<code>host.docker.internal</code></td><td>Укажите LAN-IP фермы в base URL и откройте TCP 11434 только для локальной сети; проверьте <code>curl http://&lt;IP&gt;:11434/api/tags</code></td></tr>
+              <tr><td><code>prompt longer than context</code> или модель отвечает, но обрывается</td><td>Промпт агента больше контекста сервера</td><td>Держите контекст в агенте ≤ <code>OLLAMA_CONTEXT_LENGTH</code> или уменьшите контекст диалога</td></tr>
             </tbody>
           </table>
         </div>
 
+        <h2 id="faq">Вопросы и ответы: Ollama на HiveOS</h2>
+        <details class="faq">
+          <summary>Работает ли Ollama на HiveOS?</summary>
+          <div class="faq-a">Да. HiveOS построена на Ubuntu, поэтому официальная Linux-сборка Ollama ставится штатным скриптом. Два отличия от обычного десктопного Linux: здесь нет пригодного systemd для пользовательских сервисов (Ollama мы запускаем из start.sh в сессии screen), а настройки майнингового разгона нужно снять до того, как сервер сможет использовать GPU.</div>
+        </details>
+        <details class="faq">
+          <summary>Почему Ollama / llama.cpp падает с Xid 13 или CUDA illegal memory access на майнинг-ферме?</summary>
+          <div class="faq-a">Потому что всё ещё применён майнинговый разгон. На картах Pascal (P106-100) смещение по шине памяти или лок частоты памяти 810 МГц заставляют llama.cpp падать внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Поставьте CLOCK="" в /hive-config/nvidia-oc.conf, примените /hive/sbin/nvidia-oc, снимите лок командой sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0 и перезапустите Ollama.</div>
+        </details>
+        <details class="faq">
+          <summary>Как запустить Ollama на HiveOS?</summary>
+          <div class="faq-a">Поставьте Linux-сборку, создайте /home/user/ollama/start.sh с OLLAMA_HOST=0.0.0.0:11434, OLLAMA_MODELS=/home/user/ollama-models и нужными настройками контекста, затем выполните: screen -dmS ollama /home/user/ollama/start.sh. Проверка: curl -s http://127.0.0.1:11434/api/tags и /usr/local/bin/ollama ps. Остановка: screen -S ollama -X quit плюс pkill -9 -f "ollama serve" и pkill -9 -f "llama-server".</div>
+        </details>
+        <details class="faq">
+          <summary>Могут ли Ollama и майнинг работать на одной ферме одновременно?</summary>
+          <div class="faq-a">Нет. Майнинг занимает GPU и требует разгона и лока памяти, которые ломают CUDA для llama.cpp. Переключайтесь между двумя профилями: перед запуском Ollama остановите майнер, снимите лок (nvtool --setmem 0) и обнулите CLOCK; чтобы вернуться к майнингу — остановите Ollama, верните CLOCK и лок 810 МГц и запустите майнер.</div>
+        </details>
+        <details class="faq">
+          <summary>Какой контекст можно использовать на 3× P106-100 с Qwen 3.5 9B?</summary>
+          <div class="faq-a">Со снятым разгоном и локом памяти мы запускали OLLAMA_CONTEXT_LENGTH=131072 с OLLAMA_FLASH_ATTENTION=1 и OLLAMA_KV_CACHE_TYPE=q8_0: сервер поднялся с n_ctx_slot=131072, прошёл прогрев и отвечал без ошибок. Для моделей класса 27B снизьте до 32768–65536, иначе модель уходит частично на CPU (18% CPU / 82% GPU) и становится медленной. Контекст в агенте держите не выше значения на сервере.</div>
+        </details>
+        <details class="faq">
+          <summary>Как подключить AI Agent Terminal к Ollama на ферме с HiveOS?</summary>
+          <div class="faq-a">В AI Agent Terminal откройте Настройки, затем Провайдеры, выберите Ollama (local) и укажите base URL http://IP-ФЕРМЫ:11434/v1 с любым API-ключом (например, ollama). Нажмите Загрузить модели, добавьте модель, затем Настройки, Модели, Использовать. host.docker.internal не сработает — ферма это другая машина, нужен её LAN-IP. Как вариант, пропишите FARM_BASE_URL, FARM_API_KEY и FARM_MODELS в .env.</div>
+        </details>
+
         <h2 id="security">Безопасность</h2>
         <ul>
-          <li>У Ollama нет встроенной аутентификации: привязывайте к <code>0.0.0.0</code> только в доверенной локальной сети или оставляйте <code>127.0.0.1</code> и используйте SSH-туннель.</li>
+          <li>У Ollama нет встроенной аутентификации: привязывайте к <code>0.0.0.0</code> только в доверенной локальной сети или оставляйте <code>127.0.0.1</code> и используйте SSH-туннель (<code>ssh -N -L 11434:127.0.0.1:11434 user@IP-ФЕРМЫ</code>).</li>
           <li>Никогда не пробрасывайте порт 11434 напрямую в интернет; для удалённого доступа используйте VPN или обратный прокси с авторизацией.</li>
           <li>AI Agent Terminal по-прежнему хранит чаты, ключи и файлы на вашей стороне — ферма получает только промпты и возвращает ответ модели.</li>
+          <li>SSH на ферму — по ключу, а не по паролю; веб-панель HiveOS держите только в локальной сети.</li>
         </ul>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
+          <li><a href="/ru/hiveos-nvtool/">HiveOS nvtool: лок памяти 810 МГц на P106-100</a> — nvtool --setmem, DISPLAY=:0, почему LMEM слетает после смены Power Limit, профили майнинг ↔ compute.</li>
+          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker: пошаговый гайд</a> — установка Ollama, подключение агента, настройка моделей для видеокарты 4 ГБ.</li>
           <li><a href="/ru/telegram/">Гайд по Telegram-боту: как запустить ИИ-агента в Telegram</a> — настройка через @BotFather, задачи голосом и фото, отчёты по расписанию.</li>
-          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker: гайд по подключению</a> — установка Ollama, подключение агента, настройка моделей для видеокарты 4 ГБ.</li>
           <li><a href="/ru/mcp/">Что такое MCP-сервер и как его подключить</a> — браузер, память, git и удалённые инструменты.</li>
           <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> — архитектура, инструменты и безопасность.</li>
         </ul>
@@ -255,7 +389,9 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
           <a href="#install">start.sh</a>
           <a href="#start">Запуск / стоп</a>
           <a href="#connect">Подключить агента</a>
+          <a href="#problems">Наши проблемы</a>
           <a href="#fix">Ошибки</a>
+          <a href="#faq">Вопросы и ответы</a>
         </div>
       </div>
     </div>
@@ -273,13 +409,13 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Ollama на HiveOS: локальные модели на майнинг-ферме",
-      "description": "Как запустить Ollama на майнинг-ферме с HiveOS: снять разгон, ломающий llama.cpp, запустить Ollama через start.sh в screen, хранить модели в /home/user/ollama-models, настроить OLLAMA_HOST и контекст, подключить AI Agent Terminal по LAN.",
+      "description": "Пошаговый гайд по установке и запуску Ollama на майнинг-ферме с HiveOS: снять разгон и лок памяти 810 МГц, которые ломают llama.cpp (Xid 13, CUDA illegal memory access), установить Ollama, start.sh в screen, контекст 131072 с Qwen 3.5 9B, переключение между майнингом и Ollama, подключение AI Agent Terminal по LAN — плюс все проблемы, с которыми мы столкнулись, и точные решения.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/hiveos/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/hiveos/",
-      "image": "https://aiagentterminal.space/assets/og-ru.png",
+      "image": "https://aiagentterminal.space/assets/og-hiveos.jpg",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
@@ -311,6 +447,59 @@ sudo pkill -9 -f "llama-server"</code></pre></div>
           "position": 2,
           "name": "Ollama на HiveOS",
           "item": "https://aiagentterminal.space/ru/hiveos/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Работает ли Ollama на HiveOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. HiveOS построена на Ubuntu, поэтому официальная Linux-сборка Ollama ставится штатным скриптом. Два отличия от десктопного Linux: здесь нет пригодного systemd для пользовательских сервисов (Ollama запускается из start.sh в сессии screen), а настройки майнингового разгона нужно снять до того, как сервер сможет использовать GPU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему Ollama или llama.cpp падает с Xid 13 или CUDA illegal memory access на майнинг-ферме?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Потому что всё ещё применён майнинговый разгон. На картах Pascal (P106-100) смещение по шине памяти или лок частоты памяти 810 МГц заставляют llama.cpp падать внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Поставьте CLOCK=\"\" в /hive-config/nvidia-oc.conf, примените /hive/sbin/nvidia-oc, снимите лок командой sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0 и перезапустите Ollama."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как запустить Ollama на HiveOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Поставьте Linux-сборку, создайте /home/user/ollama/start.sh с OLLAMA_HOST=0.0.0.0:11434, OLLAMA_MODELS=/home/user/ollama-models и нужными настройками контекста, затем выполните: screen -dmS ollama /home/user/ollama/start.sh. Проверка: curl -s http://127.0.0.1:11434/api/tags и /usr/local/bin/ollama ps. Остановка: screen -S ollama -X quit плюс pkill -9 -f \"ollama serve\" и pkill -9 -f \"llama-server\"."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Могут ли Ollama и майнинг работать на одной ферме одновременно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Майнинг занимает GPU и требует разгона и лока памяти, которые ломают CUDA для llama.cpp. Переключайтесь между двумя профилями: перед запуском Ollama остановите майнер, снимите лок (nvtool --setmem 0) и обнулите CLOCK; чтобы вернуться к майнингу — остановите Ollama, верните CLOCK и лок 810 МГц и запустите майнер."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какой контекст можно использовать на 3× P106-100 с Qwen 3.5 9B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Со снятым разгоном и локом памяти мы запускали OLLAMA_CONTEXT_LENGTH=131072 с OLLAMA_FLASH_ATTENTION=1 и OLLAMA_KV_CACHE_TYPE=q8_0: сервер поднялся с n_ctx_slot=131072, прошёл прогрев и отвечал без ошибок. Для моделей класса 27B снизьте до 32768–65536, иначе модель уходит частично на CPU (18% CPU / 82% GPU) и становится медленной. Контекст в агенте держите не выше значения на сервере."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как подключить AI Agent Terminal к Ollama на ферме с HiveOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В AI Agent Terminal откройте Настройки, затем Провайдеры, выберите Ollama (local) и укажите base URL http://IP-ФЕРМЫ:11434/v1 с любым API-ключом (например, ollama). Нажмите Загрузить модели, добавьте модель, затем Настройки, Модели, Использовать. host.docker.internal не сработает — ферма это другая машина, нужен её LAN-IP. Как вариант, пропишите FARM_BASE_URL, FARM_API_KEY и FARM_MODELS в .env."
+          }
         }
       ]
     }
