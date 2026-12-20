@@ -665,7 +665,3 @@ a[href="https://aiagentsdirectory.com"] > img[src*="featured-badge"]{filter:inve
 /* Final CTA section: card above the footer with a modest gap */
 .cta-final{padding-bottom:18px}
 main:has(.cta-final) + footer.site{margin-top:18px}
-@media (max-width:700px){
-  .cta-final{padding-bottom:14px}
-  main:has(.cta-final) + footer.site{margin-top:14px}
-}
