@@ -659,6 +659,6 @@ a[href="https://aiagentsdirectory.com"] > img[src*="featured-badge"]{filter:inve
 .cta-cover{margin:48px auto 0;max-width:320px}
 .cta-cover img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5);background:#050505}
 @media (max-width:700px){
-  .cta-cover{margin:32px auto 0;max-width:260px}
-  .cta-cover img{border-radius:8px}
+  .cta-cover{margin:32px auto 0;max-width:none;width:100%}
+  .cta-cover img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
 }
