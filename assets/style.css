@@ -662,10 +662,10 @@ a[href="https://aiagentsdirectory.com"] > img[src*="featured-badge"]{filter:inve
   .cta-cover{margin:32px auto 0;max-width:none;width:100%}
   .cta-cover img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
 }
-/* Final CTA section: tight gap to the footer (card sits right above it) */
-.cta-final{padding-bottom:32px}
-.cta-final + footer.site{margin-top:28px}
+/* Final CTA section: card sits right above the footer */
+.cta-final{padding-bottom:22px}
+main:has(.cta-final) + footer.site{margin-top:26px}
 @media (max-width:700px){
-  .cta-final{padding-bottom:24px}
-  .cta-final + footer.site{margin-top:22px}
+  .cta-final{padding-bottom:18px}
+  main:has(.cta-final) + footer.site{margin-top:20px}
 }
