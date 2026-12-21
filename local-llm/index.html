@@ -247,11 +247,10 @@ curl http://localhost:8080/v1/models</code></pre></div>
         <h2 id="agent">From a local LLM to an AI agent with 35 tools</h2>
         <p>A local LLM on its own answers questions in a chat. An agent with tools does the work: runs shell commands, reads and writes files, opens pages in a real browser, checks git, keeps long-term memory, replies in Telegram and runs scheduled tasks. <a href="/">AI Agent Terminal</a> is a self-hosted agent in one Docker container — 35 built-in tools, MCP servers, Playwright, a Telegram bot and cron — and it works with your <code>llama-server</code>.</p>
         <p>In <strong>Settings → Providers</strong> add an OpenAI-compatible provider (llama.cpp): base URL <code>http://host.docker.internal:8080/v1</code> (Docker Desktop) or <code>http://&lt;rig-ip&gt;:8080/v1</code> over the LAN, API key — any string, e.g. <code>local</code>. Then pick the model in the selector next to the input.</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
-cp .env.example .env
 docker compose up -d --build</code></pre></div>
-        <p>Nothing to edit in <code>.env</code>: <code>cp .env.example .env</code> only creates the file Docker Compose expects; the model key is added in the UI (<strong>Settings → Providers</strong>), and one key is enough for the chat and all 35 tools. Editing <code>.env</code> is optional, for advanced setups.</p>
+        <p>No config files to create: after the container starts, open <code>http://localhost:8020</code> and add <strong>one model key</strong> in <strong>Settings → Providers</strong> — the chat and all 35 tools work right away. A <code>.env</code> file is only needed for the CLI version (<code>python3 cli.py</code>, run from source without the web interface).</p>
         <p>Then open <code>http://localhost:8020</code>. A step-by-step walkthrough is in the <a href="/ollama/">Ollama + AI agent guide</a>; a mining rig as the model server is covered in <a href="/hiveos/">Ollama on HiveOS</a>.</p>
 
         <h2 id="problems">Common problems and fixes</h2>

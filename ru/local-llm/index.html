@@ -247,11 +247,10 @@ curl http://localhost:8080/v1/models</code></pre></div>
         <h2 id="agent">От локальной LLM к ИИ-агенту с 35 инструментами</h2>
         <p>Локальная LLM сама по себе отвечает на вопросы в чате. Агент с инструментами делает работу: выполняет команды в shell, читает и пишет файлы, открывает страницы в настоящем браузере, проверяет git, хранит долгосрочную память, отвечает в Telegram и запускает задачи по расписанию. <a href="/ru/">AI Agent Terminal</a> — это self-hosted агент в одном Docker-контейнере: 35 встроенных инструментов, MCP-серверы, Playwright, Telegram-бот и cron, — и он работает с вашим <code>llama-server</code>.</p>
         <p>В <strong>Настройки → Провайдеры</strong> добавьте OpenAI-совместимый провайдер (llama.cpp): base URL <code>http://host.docker.internal:8080/v1</code> (Docker Desktop) или <code>http://&lt;ip-фермы&gt;:8080/v1</code> по локальной сети, API-ключ — любая строка, например <code>local</code>. Затем выберите модель в селекторе рядом с полем ввода.</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
-cp .env.example .env
 docker compose up -d --build</code></pre></div>
-        <p>Редактировать <code>.env</code> не нужно: <code>cp .env.example .env</code> только создаёт файл, без которого не стартует Docker Compose; ключ модели добавляется в интерфейсе (<strong>Настройки → Провайдеры</strong>), и одного ключа достаточно для чата и всех 35 инструментов. Ручная правка <code>.env</code> необязательна — это для продвинутых сценариев.</p>
+        <p>Файлы конфигурации создавать не нужно: после запуска контейнера откройте <code>http://localhost:8020</code> и укажите <strong>один ключ модели</strong> в <strong>Настройках → Провайдеры</strong> — чат и все 35 инструментов сразу заработают. Файл <code>.env</code> нужен только для CLI-версии (<code>python3 cli.py</code> — запуск из исходников без веб-интерфейса).</p>
         <p>После этого откройте <code>http://localhost:8020</code>. Пошаговый разбор — в гайде <a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>; майнинг-ферма в роли сервера модели — в <a href="/ru/hiveos/">Ollama на HiveOS</a>.</p>
 
         <h2 id="problems">Частые проблемы и решения</h2>

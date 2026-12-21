@@ -224,11 +224,10 @@
 
         <h2 id="try">Try it yourself</h2>
         <p>The fastest way to see whether it fits is to run it. You need Docker; installation is four commands, and a local Ollama model works without any API key.</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
-cp .env.example .env
 docker compose up -d --build</code></pre></div>
-        <p>No need to edit <code>.env</code>: <code>cp .env.example .env</code> only creates the file Docker Compose expects. Add <strong>one model key</strong> in <strong>Settings → Providers</strong> in the UI — the chat and all 35 tools work right away. Editing <code>.env</code> by hand is optional, for advanced setups.</p>
+        <p>No config files to create: after the container starts, open <code>http://localhost:8020</code> and add <strong>one model key</strong> in <strong>Settings → Providers</strong> — the chat and all 35 tools work right away. A <code>.env</code> file is only needed for the CLI version (<code>python3 cli.py</code>, run from source without the web interface).</p>
         <div class="article-cta">
           <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="/#faq">Read the FAQ</a>

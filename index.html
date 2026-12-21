@@ -541,33 +541,22 @@
         <div class="step reveal">
           <div class="step-num">02</div>
           <div>
-            <h3>Create the environment file</h3>
+            <h3>Start the container</h3>
             <div class="cmd">
-              <code>cd ai-agent-terminal &amp;&amp; cp .env.example .env</code>
-              <button class="copy-btn" type="button" data-copy="cd ai-agent-terminal && cp .env.example .env">Copy</button>
+              <code>cd ai-agent-terminal &amp;&amp; docker compose up -d --build</code>
+              <button class="copy-btn" type="button" data-copy="cd ai-agent-terminal && docker compose up -d --build">Copy</button>
             </div>
-            <p style="margin-top:12px">Nothing to edit here: <code>cp .env.example .env</code> only creates the file Docker Compose expects. Keys and models are not configured in <code>.env</code> — open the UI, add <strong style="color:#fff">one model key</strong> in <strong style="color:#fff">Settings → Providers</strong>, and the chat and all 35 tools work. Editing <code>.env</code> by hand is optional — it is for advanced setups (for example, pre-filling providers on deployment).</p>
           </div>
         </div>
         <div class="step reveal">
           <div class="step-num">03</div>
-          <div>
-            <h3>Start the container</h3>
-            <div class="cmd">
-              <code>docker compose up -d --build</code>
-              <button class="copy-btn" type="button" data-copy="docker compose up -d --build">Copy</button>
-            </div>
-          </div>
-        </div>
-        <div class="step reveal">
-          <div class="step-num">04</div>
           <div>
             <h3>Open the UI and connect a model</h3>
             <div class="cmd">
               <code>http://localhost:8020</code>
               <button class="copy-btn" type="button" data-copy="http://localhost:8020">Copy</button>
             </div>
-            <p style="margin-top:12px">Settings → Providers → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter your own base URL and key → fetch models → click <strong style="color:#fff">Add</strong> → press <strong style="color:#fff">Use</strong>.</p>
+            <p style="margin-top:12px">Settings → Providers → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter your own base URL and key → fetch models → click <strong style="color:#fff">Add</strong> → press <strong style="color:#fff">Use</strong>. No config files to create — everything is set here in the UI, and one model key is enough for the chat and all 35 tools.</p>
           </div>
         </div>
         </div>
@@ -587,6 +576,7 @@
         <a class="btn btn-ghost" href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">OpenClaw skill <span class="arrow">↗</span></a>
       </div>
       <p class="install-note">Windows SmartScreen: if it shows «Unknown publisher», click <strong>More info → Run anyway</strong>. Still blocked? Right-click the downloaded EXE → Properties → tick <strong>Unblock</strong> → OK (or in PowerShell: <code>Unblock-File .\AI-Agent-Terminal-Setup.exe</code>).</p>
+      <p class="install-note"><strong>No config files for the web UI:</strong> after <code>git clone</code> there is nothing to edit — the model key is entered in <strong>Settings → Providers</strong>. A <code>.env</code> file (<code>cp .env.example .env</code>) is only needed for the CLI version (<code>python3 cli.py</code>, run from source without the web interface) and for advanced pre-seeding of providers.</p>
       <div class="update-box reveal" id="update">
         <div class="update-head">
           <div class="kicker">UPDATES</div>
@@ -782,7 +772,7 @@ docker compose up -d --build</code>
         </details>
         <details class="faq reveal">
           <summary>Do I have to assemble anything by hand?</summary>
-          <div class="faq-a">No. The image already contains Python 3.12, Node.js 22, Playwright with headless Chromium, ffmpeg, ImageMagick and all 35 tools. Installation is four commands: git clone, copy .env.example to .env, docker compose up -d --build, open http://localhost:8020. No tool schemas or MCP servers to wire up.</div>
+          <div class="faq-a">No. The image already contains Python 3.12, Node.js 22, Playwright with headless Chromium, ffmpeg, ImageMagick and all 35 tools. Installation is four commands: git clone, cd ai-agent-terminal, docker compose up -d --build, open http://localhost:8020. No config files to create, no tool schemas or MCP servers to wire up — add one model key in the UI.</div>
         </details>
       </div>
     </div>
@@ -1020,7 +1010,7 @@ docker compose up -d --build</code>
           "name": "Do I have to assemble anything by hand?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The image already contains Python 3.12, Node.js 22, Playwright with headless Chromium, ffmpeg, ImageMagick and all 35 tools. Installation is four commands: git clone, copy .env.example to .env, docker compose up -d --build, open http://localhost:8020. No tool schemas or MCP servers to wire up."
+            "text": "No. The image already contains Python 3.12, Node.js 22, Playwright with headless Chromium, ffmpeg, ImageMagick and all 35 tools. Installation is four commands: git clone, cd ai-agent-terminal, docker compose up -d --build, open http://localhost:8020. No config files to create, no tool schemas or MCP servers to wire up — add one model key in the UI."
           }
         }
       ]
