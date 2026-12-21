@@ -251,6 +251,7 @@ curl http://localhost:8080/v1/models</code></pre></div>
 cd ai-agent-terminal
 cp .env.example .env
 docker compose up -d --build</code></pre></div>
+        <p>Nothing to edit in <code>.env</code>: <code>cp .env.example .env</code> only creates the file Docker Compose expects; the model key is added in the UI (<strong>Settings → Providers</strong>), and one key is enough for the chat and all 35 tools. Editing <code>.env</code> is optional, for advanced setups.</p>
         <p>Then open <code>http://localhost:8020</code>. A step-by-step walkthrough is in the <a href="/ollama/">Ollama + AI agent guide</a>; a mining rig as the model server is covered in <a href="/hiveos/">Ollama on HiveOS</a>.</p>
 
         <h2 id="problems">Common problems and fixes</h2>

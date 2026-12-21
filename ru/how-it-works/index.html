@@ -228,6 +228,7 @@
 cd ai-agent-terminal
 cp .env.example .env
 docker compose up -d --build</code></pre></div>
+        <p>Редактировать <code>.env</code> не нужно: <code>cp .env.example .env</code> только создаёт файл, без которого не стартует Docker Compose. Укажите <strong>один ключ модели</strong> в <strong>Настройках → Провайдеры</strong> в интерфейсе — и чат, и все 35 инструментов сразу заработают. Ручная правка <code>.env</code> — необязательна, это для продвинутых сценариев.</p>
         <div class="article-cta">
           <a class="btn btn-primary" href="/ru/#install">Установить за 4 команды <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="/ru/#faq">Читать FAQ</a>

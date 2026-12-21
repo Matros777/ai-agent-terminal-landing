@@ -228,6 +228,7 @@
 cd ai-agent-terminal
 cp .env.example .env
 docker compose up -d --build</code></pre></div>
+        <p>No need to edit <code>.env</code>: <code>cp .env.example .env</code> only creates the file Docker Compose expects. Add <strong>one model key</strong> in <strong>Settings → Providers</strong> in the UI — the chat and all 35 tools work right away. Editing <code>.env</code> by hand is optional, for advanced setups.</p>
         <div class="article-cta">
           <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="/#faq">Read the FAQ</a>
