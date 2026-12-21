@@ -111,7 +111,7 @@
 
       <article class="article">
 
-        <p class="article-intro">Майнинг-ферма — это уже небольшой GPU-сервер: на HiveOS она работает круглосуточно, а видеокарты NVIDIA могут не только майнить, но и обслуживать локальные модели <strong>Ollama</strong>. Мы установили Ollama на нашу ферму с HiveOS (HiveOS 0.6-231, драйвер NVIDIA 550.142, 3× P106-100 6 ГБ) и записали каждый шаг и каждую неудачу: майнинговый разгон, из-за которого вылезает <code>Xid 13</code>, лок частоты памяти, который тоже нужно снять, отсутствие systemd, модель 27B, которая не влезает, и подключение агента по локальной сети.</p>
+        <p class="article-intro">Майнинг-ферма — это уже небольшой GPU-сервер: на HiveOS она работает круглосуточно, а видеокарты NVIDIA могут не только майнить, но и обслуживать локальные модели <strong>Ollama</strong>. Мы установили Ollama на нашу ферму с HiveOS (HiveOS 0.6-231, драйвер NVIDIA 550.142, 3× P106-100 6 ГБ) и записали каждый шаг и каждую неудачу: майнинговый разгон, из-за которого вылезает <code>Xid 13</code>, лок памяти 810 МГц (если он применяется), отсутствие systemd, модель 27B, которая не влезает, и подключение агента по локальной сети.</p>
 
         <h2 id="why">Зачем Ollama на майнинг-ферме</h2>
         <ul>
@@ -130,9 +130,9 @@
           <li><strong>Два помощника уже есть в HiveOS:</strong> <code>screen</code> (в нём запускаем Ollama) и <code>nvtool</code> (<code>/hive/sbin/nvtool</code>, управляет локом частоты памяти на Pascal).</li>
         </ul>
 
-        <h2 id="prepare">1. Подготовьте HiveOS: снимите разгон и лок памяти</h2>
+        <h2 id="prepare">1. Подготовьте HiveOS: снимите майнинговый разгон (и лок памяти 810 МГц, если он применяется)</h2>
         <p><strong>Самое важное правило:</strong> Ollama и майнинговый разгон несовместимы. На картах Pascal (P106-100, GTX 10xx) смещение частот приводит к <code>Xid 13 Graphics SM Warp Exception</code> и <code>CUDA illegal memory access</code> внутри <code>launch_mul_mat_q</code> — <code>llama.cpp</code> падает сразу при генерации. С включённым разгоном наш сервер падал даже на маленьком контексте 8192.</p>
-        <p>Перед запуском Ollama нужно убрать <strong>оба</strong> майнинговых ускорения, если они применяются на ферме: смещение частот (<code>CLOCK</code>) и <strong>лок частоты памяти</strong>. Лок 810 МГц (на Pascal — <code>nvtool --setmem 810</code>) относится к опциональным настройкам: его используют для монет без нагрузки на память, где он повышает хешрейт; в типовой конфигурации майнинга его нет. Если лок у вас не применяется, этот шаг можно пропустить. Если применяется — перед Ollama снимите его командой <code>nvtool --setmem 0</code>: при включённом локе <code>llama.cpp</code> падает с теми же <code>Xid 13</code> / <code>CUDA illegal memory access</code> (причина — сам лок, а не <code>nvtool</code>). Команды ниже выполняют шаги по порядку: бэкап конфига → обнулить смещение частот → применить → снять лок памяти:</p>
+        <p>Перед запуском Ollama обнулите смещение частот (<code>CLOCK</code>). Если на ферме дополнительно применяется лок памяти 810 МГц (<code>nvtool --setmem 810</code> — опция для монет без нагрузки на память), снимите его: <code>nvtool --setmem 0</code>. С оставленным локом <code>llama.cpp</code> падает с теми же <code>Xid 13</code> / <code>CUDA illegal memory access</code> (причина — лок, а не <code>nvtool</code>). Команды ниже выполняют шаги по порядку: бэкап конфига → обнулить смещение частот → применить → снять лок памяти:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)&#10;sudo /hive/bin/miner stop&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;nvidia-smi">Копировать</button><pre><code>sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)
 sudo /hive/bin/miner stop
 sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
@@ -266,7 +266,7 @@ sudo /hive/sbin/nvidia-oc
 sudo /hive/bin/miner start
 sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
 sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
-        <div class="callout"><strong>Разные профили для разной работы.</strong> Майнингу нужен фиксированный энергоэффективный разгон памяти плюс лок 810 МГц; Ollama — стабильный compute и столько VRAM, сколько нужно модели. Держите два блока команд отдельно и переключайте профиль через <code>nvidia-oc</code> и <code>nvtool</code> — это избавляет от краша CUDA при старте.</div>
+        <div class="callout"><strong>Разные профили для разной работы.</strong> Майнингу нужен свой профиль разгона (<code>CLOCK</code>); на монетах без нагрузки на память дополнительно применяется лок 810 МГц. Ollama — стабильный compute и столько VRAM, сколько нужно модели. Держите два блока команд отдельно и переключайте профиль через <code>nvidia-oc</code> и <code>nvtool</code> — это избавляет от краша CUDA при старте.</div>
 
         <h2 id="problems">Проблемы, с которыми мы реально столкнулись (и что помогло)</h2>
         <h3>1. <code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code></h3>
@@ -320,7 +320,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
         </details>
         <details class="faq">
           <summary>Могут ли Ollama и майнинг работать на одной ферме одновременно?</summary>
-          <div class="faq-a">Нет. Майнинг занимает GPU и требует разгона и лока памяти, которые ломают CUDA для llama.cpp. Переключайтесь между двумя профилями: перед запуском Ollama остановите майнер, снимите лок (nvtool --setmem 0) и обнулите CLOCK; чтобы вернуться к майнингу — остановите Ollama, верните CLOCK и лок 810 МГц и запустите майнер.</div>
+          <div class="faq-a">Нет. Майнинг занимает GPU: чтобы запустить llama.cpp, майнинговый разгон нужно снять, а если применяется лок памяти 810 МГц — снять и его. Переключайтесь между двумя профилями: перед запуском Ollama остановите майнер, обнулите CLOCK и, если лок включён, выполните nvtool --setmem 0; чтобы вернуться к майнингу — остановите Ollama, верните CLOCK (и лок 810 МГц, если вы его используете) и запустите майнер.</div>
         </details>
         <details class="faq">
           <summary>Какой контекст можно использовать на 3× P106-100 с Qwen 3.5 9B?</summary>
@@ -484,7 +484,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
           "name": "Могут ли Ollama и майнинг работать на одной ферме одновременно?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Нет. Майнинг занимает GPU и требует разгона и лока памяти, которые ломают CUDA для llama.cpp. Переключайтесь между двумя профилями: перед запуском Ollama остановите майнер, снимите лок (nvtool --setmem 0) и обнулите CLOCK; чтобы вернуться к майнингу — остановите Ollama, верните CLOCK и лок 810 МГц и запустите майнер."
+            "text": "Нет. Майнинг занимает GPU: чтобы запустить llama.cpp, майнинговый разгон нужно снять, а если применяется лок памяти 810 МГц — снять и его. Переключайтесь между двумя профилями: перед запуском Ollama остановите майнер, обнулите CLOCK и, если лок включён, выполните nvtool --setmem 0; чтобы вернуться к майнингу — остановите Ollama, верните CLOCK (и лок 810 МГц, если вы его используете) и запустите майнер."
           }
         },
         {

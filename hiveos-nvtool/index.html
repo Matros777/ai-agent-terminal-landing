@@ -106,7 +106,7 @@
 
       <article class="article">
 
-        <p class="article-intro">Our HiveOS rig runs 3× P106-100 (6 GB, Pascal) on driver 550.142. For mining we lock the memory clock at 810 MHz; for GPU compute (local LLMs) both the overclock and that lock have to be removed, otherwise CUDA workloads crash with <code>Xid 13 Graphics SM Warp Exception</code> and <code>CUDA illegal memory access</code>. This page collects everything we learned about <code>nvtool</code> and the overclock config on HiveOS. If you are installing Ollama specifically, the <a href="/hiveos/">full Ollama on HiveOS guide</a> covers the whole setup.</p>
+        <p class="article-intro">Our HiveOS rig runs 3× P106-100 (6 GB, Pascal) on driver 550.142. On our rig an 810 MHz memory-clock lock is applied — an option for coins that do not rely on memory. For GPU compute (local LLMs) the mining overclock has to be removed, and if the lock is enabled, the lock too; otherwise CUDA workloads crash with <code>Xid 13 Graphics SM Warp Exception</code> and <code>CUDA illegal memory access</code>. This page collects everything we learned about <code>nvtool</code> and the overclock config on HiveOS. If you are installing Ollama specifically, the <a href="/hiveos/">full Ollama on HiveOS guide</a> covers the whole setup.</p>
 
         <h2 id="why">Why nvtool on a Pascal rig</h2>
         <ul>
@@ -155,7 +155,7 @@ grep 'Average hashrate' /var/log/miner/srbminer/srbminer.log | tail -5</code></p
         <p>If <code>LMEM</code> is empty in the config, put <code>LMEM="810"</code> back as well — HiveOS may re-apply the config on its own and it is safer when the file already has the right value. Then apply the lock manually and confirm <code>MEM CLOCKS LOCKED 810</code> on every card and the ~144 MH/s hashrate.</p>
 
         <h2 id="profiles">Switching between mining and GPU compute</h2>
-        <div class="callout"><strong>The golden rule:</strong> the mining overclock and the 810 MHz memory lock must be off before any CUDA workload. Otherwise <code>llama.cpp</code> dies with <code>Xid 13</code> / <code>CUDA illegal memory access</code>.</div>
+        <div class="callout"><strong>The golden rule:</strong> the mining overclock must be off before any CUDA workload, and the 810 MHz memory lock too if it is enabled. Otherwise <code>llama.cpp</code> dies with <code>Xid 13</code> / <code>CUDA illegal memory access</code>.</div>
         <p><strong>To the compute profile</strong> (for the Ollama installation, <code>start.sh</code> and the LAN connection see the <a href="/hiveos/">full Ollama on HiveOS guide</a>):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="sudo /hive/bin/miner stop&#10;sleep 3&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;screen -dmS ollama /home/user/ollama/start.sh">Copy</button><pre><code>sudo /hive/bin/miner stop
 sleep 3
@@ -174,7 +174,7 @@ sudo /hive/sbin/nvidia-oc
 sudo /hive/bin/miner start
 sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
 sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
-        <p>Keep both blocks next to the terminal — the whole point is that the overclock and the memory lock never stay on when a CUDA workload starts.</p>
+        <p>Keep these blocks at hand: the mining overclock and the memory lock must never stay on when a CUDA workload starts.</p>
 
         <h2 id="faq">HiveOS nvtool FAQ</h2>
         <details class="faq">
@@ -195,7 +195,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
         </details>
         <details class="faq">
           <summary>Do I have to remove the memory lock before running local AI models?</summary>
-          <div class="faq-a">Yes. The mining overclock and the 810 MHz memory lock make llama.cpp crash inside launch_mul_mat_q with Xid 13 Graphics SM Warp Exception and CUDA illegal memory access. Stop the miner, release the lock (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0) and clear CLOCK in /hive-config/nvidia-oc.conf; to mine again, stop the model server and restore CLOCK and the 810 MHz lock.</div>
+          <div class="faq-a">Yes. With the mining overclock applied (and, if enabled, the 810 MHz memory lock) llama.cpp crashes inside launch_mul_mat_q with Xid 13 Graphics SM Warp Exception and CUDA illegal memory access. Stop the miner, clear CLOCK in /hive-config/nvidia-oc.conf and, if the lock is enabled, release it (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0); to mine again, stop the model server and restore CLOCK (and the 810 MHz lock if you use it).</div>
         </details>
 
         <h2 id="next">What to read next</h2>
@@ -352,7 +352,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
           "name": "Do I have to remove the memory lock before running local AI models?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The mining overclock and the 810 MHz memory lock make llama.cpp crash inside launch_mul_mat_q with Xid 13 Graphics SM Warp Exception and CUDA illegal memory access. Stop the miner, release the lock (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0) and clear CLOCK in /hive-config/nvidia-oc.conf; to mine again, stop the model server and restore CLOCK and the 810 MHz lock."
+            "text": "Yes. With the mining overclock applied (and, if enabled, the 810 MHz memory lock) llama.cpp crashes inside launch_mul_mat_q with Xid 13 Graphics SM Warp Exception and CUDA illegal memory access. Stop the miner, clear CLOCK in /hive-config/nvidia-oc.conf and, if the lock is enabled, release it (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0); to mine again, stop the model server and restore CLOCK (and the 810 MHz lock if you use it)."
           }
         }
       ]

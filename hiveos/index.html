@@ -111,7 +111,7 @@
 
       <article class="article">
 
-        <p class="article-intro">A mining rig is already a small GPU server — and on HiveOS it runs 24/7 with NVIDIA cards that can serve local <strong>Ollama</strong> models just as well as they mine. We installed Ollama on our own HiveOS rig (HiveOS 0.6-231, NVIDIA driver 550.142, 3× P106-100 6 GB) and wrote down every step and every failure: the mining overclock that pops <code>Xid 13</code>, the memory-clock lock that has to be released too, the missing systemd, the 27B model that does not fit, and the agent connection over the LAN.</p>
+        <p class="article-intro">A mining rig is already a small GPU server — and on HiveOS it runs 24/7 with NVIDIA cards that can serve local <strong>Ollama</strong> models just as well as they mine. We installed Ollama on our own HiveOS rig (HiveOS 0.6-231, NVIDIA driver 550.142, 3× P106-100 6 GB) and wrote down every step and every failure: the mining overclock that pops <code>Xid 13</code>, the 810 MHz memory lock (if applied), the missing systemd, the 27B model that does not fit, and the agent connection over the LAN.</p>
 
         <h2 id="why">Why run Ollama on a mining rig</h2>
         <ul>
@@ -130,9 +130,9 @@
           <li><strong>Two helpers that are already on HiveOS:</strong> <code>screen</code> (we start Ollama in it) and <code>nvtool</code> (<code>/hive/sbin/nvtool</code>, controls the memory clock lock on Pascal cards).</li>
         </ul>
 
-        <h2 id="prepare">1. Prepare HiveOS: remove the overclock and the memory lock</h2>
+        <h2 id="prepare">1. Prepare HiveOS: remove the mining overclock (and the memory lock, if applied)</h2>
         <p><strong>The most important rule:</strong> Ollama and a mining overclock do not mix. On Pascal cards (P106-100, GTX 10xx) a memory/clock offset produces <code>Xid 13 Graphics SM Warp Exception</code> and <code>CUDA illegal memory access</code> inside <code>launch_mul_mat_q</code> — <code>llama.cpp</code> crashes as soon as it tries to generate. With the overclock enabled our server crashed even at a tiny 8192 context.</p>
-        <p>Before starting Ollama, remove <strong>both</strong> mining boosts if they are applied on the rig: the clock offset (<code>CLOCK</code>) and the <strong>memory-clock lock</strong>. The 810 MHz lock (on Pascal — <code>nvtool --setmem 810</code>) is an optional setting: it is used for coins that do not rely on memory, where it raises the hashrate; a typical mining configuration does not include it. If the lock is not applied on your rig, this step can be skipped. If it is, release it before Ollama with <code>nvtool --setmem 0</code>: with the lock enabled, <code>llama.cpp</code> fails with the same <code>Xid 13</code> / <code>CUDA illegal memory access</code> (the cause is the lock itself, not <code>nvtool</code>). The commands below run the steps in order: back up the config → clear the clock offset → apply → release the memory lock:</p>
+        <p>Before starting Ollama, clear the clock offset (<code>CLOCK</code>). If the rig also applies an 810 MHz memory lock (<code>nvtool --setmem 810</code> — an option for coins that do not rely on memory), release it with <code>nvtool --setmem 0</code>. With the lock left on, <code>llama.cpp</code> fails with the same <code>Xid 13</code> / <code>CUDA illegal memory access</code> (the cause is the lock, not <code>nvtool</code>). The commands below run the steps in order: back up the config → clear the clock offset → apply → release the memory lock:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)&#10;sudo /hive/bin/miner stop&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;nvidia-smi">Copy</button><pre><code>sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)
 sudo /hive/bin/miner stop
 sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
@@ -266,7 +266,7 @@ sudo /hive/sbin/nvidia-oc
 sudo /hive/bin/miner start
 sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
 sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
-        <div class="callout"><strong>Different profiles for different work.</strong> Mining wants a fixed low-power memory overclock plus the 810 MHz lock; Ollama wants stable compute and as much VRAM as the model needs. Keeping the two command blocks separate and switching the profile with <code>nvidia-oc</code> and <code>nvtool</code> avoids the CUDA crash at startup.</div>
+        <div class="callout"><strong>Different profiles for different work.</strong> Mining uses its own overclock profile (<code>CLOCK</code>); for coins that do not rely on memory an 810 MHz memory lock is applied as well. Ollama wants stable compute and as much VRAM as the model needs. Keeping the two command blocks separate and switching the profile with <code>nvidia-oc</code> and <code>nvtool</code> avoids the CUDA crash at startup.</div>
 
         <h2 id="problems">Problems we actually hit (and what fixed them)</h2>
         <h3>1. <code>Xid 13 Graphics SM Warp Exception</code> / <code>CUDA illegal memory access</code></h3>
@@ -320,7 +320,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
         </details>
         <details class="faq">
           <summary>Can Ollama and mining run at the same time on one rig?</summary>
-          <div class="faq-a">No. Mining uses the GPUs and needs the overclock and memory-clock lock that break CUDA for llama.cpp. Switch between two profiles: stop the miner, release the lock (nvtool --setmem 0) and clear CLOCK before starting Ollama; stop Ollama, restore CLOCK and the 810 MHz lock and start the miner to mine again.</div>
+          <div class="faq-a">No. Mining uses the GPUs: to run llama.cpp, the mining overclock has to be off, and the 810 MHz memory lock too if it is applied. Switch between two profiles: stop the miner, clear CLOCK and, if the lock is enabled, release it with nvtool --setmem 0 before starting Ollama; stop Ollama, restore CLOCK (and the 810 MHz lock if you use it) and start the miner to mine again.</div>
         </details>
         <details class="faq">
           <summary>What context length can I use on 3x P106-100 with Qwen 3.5 9B?</summary>
@@ -484,7 +484,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
           "name": "Can Ollama and mining run at the same time on one rig?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Mining uses the GPUs and needs the overclock and memory-clock lock that break CUDA for llama.cpp. Switch between two profiles: stop the miner, release the lock (nvtool --setmem 0) and clear CLOCK before starting Ollama; stop Ollama, restore CLOCK and the 810 MHz lock and start the miner to mine again."
+            "text": "No. Mining uses the GPUs: to run llama.cpp, the mining overclock has to be off, and the 810 MHz memory lock too if it is applied. Switch between two profiles: stop the miner, clear CLOCK and, if the lock is enabled, release it with nvtool --setmem 0 before starting Ollama; stop Ollama, restore CLOCK (and the 810 MHz lock if you use it) and start the miner to mine again."
           }
         },
         {

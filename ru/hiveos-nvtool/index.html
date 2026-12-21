@@ -106,7 +106,7 @@
 
       <article class="article">
 
-        <p class="article-intro">Наша ферма с HiveOS — это 3× P106-100 (6 ГБ, Pascal) на драйвере 550.142. Для майнинга мы лочим частоту памяти на 810 МГц; для GPU compute (локальные LLM) и разгон, и этот лок приходится снимать, иначе CUDA-нагрузки падают с <code>Xid 13 Graphics SM Warp Exception</code> и <code>CUDA illegal memory access</code>. Здесь собрано всё, что мы узнали про <code>nvtool</code> и конфиг разгона в HiveOS. Если вам нужна именно установка Ollama — она в <a href="/ru/hiveos/">полном гайде по Ollama на HiveOS</a>.</p>
+        <p class="article-intro">Наша ферма с HiveOS — это 3× P106-100 (6 ГБ, Pascal) на драйвере 550.142. На нашей ферме применяется лок частоты памяти на 810 МГц — опция для монет без нагрузки на память. Для GPU compute (локальные LLM) приходится снимать майнинговый разгон, а если лок включён — снимать и его, иначе CUDA-нагрузки падают с <code>Xid 13 Graphics SM Warp Exception</code> и <code>CUDA illegal memory access</code>. Здесь собрано всё, что мы узнали про <code>nvtool</code> и конфиг разгона в HiveOS. Если вам нужна именно установка Ollama — она в <a href="/ru/hiveos/">полном гайде по Ollama на HiveOS</a>.</p>
 
         <h2 id="why">Зачем nvtool на Pascal</h2>
         <ul>
@@ -155,7 +155,7 @@ grep 'Average hashrate' /var/log/miner/srbminer/srbminer.log | tail -5</code></p
         <p>Если <code>LMEM</code> в конфиге пустой — пропишите <code>LMEM="810"</code> обратно: HiveOS может применить конфиг сама, и лучше, чтобы в файле уже стояло правильное значение. Затем примените лок вручную и убедитесь в <code>MEM CLOCKS LOCKED 810</code> на каждой карте и хешрейте ~144 MH/s.</p>
 
         <h2 id="profiles">Переключение между майнингом и GPU compute</h2>
-        <div class="callout"><strong>Золотое правило:</strong> майнинговый разгон и лок памяти 810 МГц должны быть сняты до любой CUDA-нагрузки. Иначе <code>llama.cpp</code> падает с <code>Xid 13</code> / <code>CUDA illegal memory access</code>.</div>
+        <div class="callout"><strong>Золотое правило:</strong> майнинговый разгон должен быть снят до любой CUDA-нагрузки; лок памяти 810 МГц, если он включён, — тоже. Иначе <code>llama.cpp</code> падает с <code>Xid 13</code> / <code>CUDA illegal memory access</code>.</div>
         <p><strong>В вычислительный профиль</strong> (установка Ollama, <code>start.sh</code> и подключение по LAN — в <a href="/ru/hiveos/">полном гайде по Ollama на HiveOS</a>):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="sudo /hive/bin/miner stop&#10;sleep 3&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;screen -dmS ollama /home/user/ollama/start.sh">Копировать</button><pre><code>sudo /hive/bin/miner stop
 sleep 3
@@ -174,7 +174,7 @@ sudo /hive/sbin/nvidia-oc
 sudo /hive/bin/miner start
 sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
 sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
-        <p>Держите оба блока рядом с терминалом — весь смысл в том, что разгон и лок памяти никогда не остаются включёнными при старте CUDA-нагрузки.</p>
+        <p>Держите эти блоки под рукой: майнинговый разгон и лок памяти никогда не должны оставаться включёнными при старте CUDA-нагрузки.</p>
 
         <h2 id="faq">Вопросы и ответы по nvtool</h2>
         <details class="faq">
@@ -195,7 +195,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
         </details>
         <details class="faq">
           <summary>Нужно ли снимать лок памяти перед запуском локальных ИИ-моделей?</summary>
-          <div class="faq-a">Да. Майнинговый разгон и лок памяти 810 МГц заставляют llama.cpp падать внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Остановите майнер, снимите лок (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0) и обнулите CLOCK в /hive-config/nvidia-oc.conf; чтобы вернуться к майнингу — остановите сервер модели и верните CLOCK и лок 810 МГц.</div>
+          <div class="faq-a">Да. Из-за майнингового разгона (а если включён лок памяти 810 МГц — и из-за него) llama.cpp падает внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Остановите майнер, обнулите CLOCK в /hive-config/nvidia-oc.conf и, если лок включён, снимите его (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0); чтобы вернуться к майнингу — остановите сервер модели и верните CLOCK (и лок 810 МГц, если вы его используете).</div>
         </details>
 
         <h2 id="next">Что почитать дальше</h2>
@@ -352,7 +352,7 @@ sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</co
           "name": "Нужно ли снимать лок памяти перед запуском локальных ИИ-моделей?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Майнинговый разгон и лок памяти 810 МГц заставляют llama.cpp падать внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Остановите майнер, снимите лок (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0) и обнулите CLOCK в /hive-config/nvidia-oc.conf; чтобы вернуться к майнингу — остановите сервер модели и верните CLOCK и лок 810 МГц."
+            "text": "Да. Из-за майнингового разгона (а если включён лок памяти 810 МГц — и из-за него) llama.cpp падает внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Остановите майнер, обнулите CLOCK в /hive-config/nvidia-oc.conf и, если лок включён, снимите его (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0); чтобы вернуться к майнингу — остановите сервер модели и верните CLOCK (и лок 810 МГц, если вы его используете)."
           }
         }
       ]
