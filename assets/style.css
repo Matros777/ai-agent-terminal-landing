@@ -529,6 +529,11 @@
 .article pre code{background:none;border:0;padding:0;color:#d6dae0;font-size:12.8px;line-height:1.6}
 .article a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(44,229,246,.35);text-underline-offset:2px}
 .article a:hover{color:#fff}
+.article a.btn{text-decoration:none}
+.article a.btn-primary{color:#050506}
+.article a.btn-primary:hover{color:#050506}
+.article a.btn-ghost{color:#e8e9ec}
+.article a.btn-ghost:hover{color:#fff}
 .callout{border:1px solid rgba(34,211,238,.25);background:rgba(34,211,238,.06);border-radius:12px;padding:13px 16px;margin:0 0 18px;color:#c4d6dd;font-size:.95rem}
 .callout strong{color:#fff}
 .article-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:0 0 18px;background:#08080b}
