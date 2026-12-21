@@ -128,21 +128,21 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/api/"/>
   </url>
   <url>
-    <loc>https://aiagentterminal.space/hiveos-nvtool/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://aiagentterminal.space/local-llm/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos-nvtool/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos-nvtool/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos-nvtool/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/local-llm/"/>
   </url>
   <url>
-    <loc>https://aiagentterminal.space/ru/hiveos-nvtool/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://aiagentterminal.space/ru/local-llm/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos-nvtool/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos-nvtool/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos-nvtool/"/>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/local-llm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/local-llm/"/>
   </url>
 </urlset>
