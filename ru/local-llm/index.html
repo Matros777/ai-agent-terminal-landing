@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Локальная LLM на своём ПК: запуск за 4 команды (2026)</title>
-  <meta name="description" content="Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить через Ollama за 4 команды, какие настройки ускоряют модель и как превратить её в ИИ-агента с 35 инструментами.">
-  <meta name="keywords" content="локальная llm, локальная llm на пк, запуск локальной llm, локальная llm модель, как запустить llm локально, ollama локальная llm, локальная llm vram, сколько видеопамяти для llm, локальная llm без видеокарты, лучшие локальные llm 2026, локальная llm агент, локальная нейросеть на пк">
+  <meta name="description" content="Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3) и как дать ей 35 инструментов.">
+  <meta name="keywords" content="локальная llm, локальная llm на пк, запуск локальной llm, llama.cpp, llama-server, gguf, как запустить llm локально, локальная llm vram, лучшие локальные llm 2026, qwen 3.5, gemma, nemotron, ministral 3, локальная llm без видеокарты, локальная llm агент">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -20,7 +20,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/local-llm/">
   <meta property="og:title" content="Локальная LLM на своём ПК: запуск за 4 команды (2026)">
-  <meta property="og:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить через Ollama за 4 команды и как превратить её в ИИ-агента с 35 инструментами.">
+  <meta property="og:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 35 инструментов.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta property="og:image:width" content="960">
   <meta property="og:image:height" content="540">
@@ -30,7 +30,7 @@
   <meta property="article:modified_time" content="2026-12-21T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Локальная LLM на своём ПК: запуск за 4 команды (2026)">
-  <meta name="twitter:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить через Ollama за 4 команды и как превратить её в ИИ-агента с 35 инструментами.">
+  <meta name="twitter:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 35 инструментов.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta name="twitter:image:alt" content="Шесть GPU вокруг светящейся надписи LLM на тёмном фоне">
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -75,13 +75,13 @@
   <section class="article-hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Хлебные крошки">
-        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><a href="/ru/ollama/">Ollama + ИИ-агент</a><span aria-hidden="true">/</span><span>Локальная LLM</span>
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Локальная LLM</span>
       </nav>
       <div class="kicker">ЛОКАЛЬНАЯ LLM · НА СВОЁМ ПК</div>
       <h1>Локальная LLM на своём ПК: <span class="grad-text">запуск за 4 команды, затем — ИИ-агент с 35 инструментами</span></h1>
-      <p class="lead"><strong>Локальная LLM</strong> — это языковая модель (Qwen, DeepSeek, Llama, Gemma), которая работает на вашей машине: без API-ключа, подписки и отправки данных наружу. Здесь — что это такое, сколько нужно VRAM, как запустить через Ollama за четыре команды, какие настройки реально меняют скорость — и как подключить модель к AI Agent Terminal, чтобы у неё было 35 инструментов, а не только чат.</p>
+      <p class="lead"><strong>Локальная LLM</strong> — это языковая модель (Qwen, Gemma, Nemotron, Ministral, Llama), которая работает на вашей машине: без API-ключа, подписки и отправки данных наружу. Здесь — что это такое, сколько нужно VRAM, как запустить любую GGUF-модель через <code>llama.cpp</code> (<code>llama-server</code>) за четыре команды, какие модели влезают сегодня — и как подключить модель к AI Agent Terminal, чтобы у неё было 35 инструментов, а не только чат.</p>
       <div class="article-meta">
-        <span>Обновлено 21.12.2026</span><span aria-hidden="true">·</span><span>~9 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>
+        <span>Обновлено 21.12.2026</span><span aria-hidden="true">·</span><span>~10 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>
       </div>
       <figure class="article-cover">
         <img src="/assets/local-llm-hero.gif" alt="Техническая иллюстрация: шесть GPU вокруг светящейся надписи LLM на тёмном фоне" width="960" height="540">
@@ -97,7 +97,7 @@
         <a href="#what">Что такое локальная LLM</a>
         <a href="#hardware">Сколько нужно VRAM</a>
         <a href="#quickstart">Запуск за 4 команды</a>
-        <a href="#tools">Ollama vs LM Studio</a>
+        <a href="#tools">llama.cpp, LM Studio, Ollama</a>
         <a href="#models">Какие модели</a>
         <a href="#settings">Настройки и скорость</a>
         <a href="#agent">LLM → ИИ-агент</a>
@@ -108,15 +108,15 @@
 
       <article class="article">
 
-        <p class="article-intro"><strong>Коротко:</strong> установите Ollama одной командой, скачайте модель под свою видеокарту (<code>qwen3.5:4b</code> для 4 ГБ, <code>qwen2.5:7b</code> или <code>qwen3.5:9b</code> для 8 ГБ и больше) и запустите её — API уже доступен на <code>http://localhost:11434/v1</code>. Локальная LLM — это языковая модель, которая работает на вашей машине: без API-ключа, облака и оплаты за каждый токен. Дальше: что это такое, сколько нужно VRAM, четыре команды, настройки, меняющие скорость, и как превратить модель в ИИ-агента с 35 инструментами.</p>
+        <p class="article-intro"><strong>Коротко:</strong> скачайте готовый GGUF-файл модели (Qwen 3.5, лёгкие Gemma, Nemotron, Ministral 3), соберите <code>llama.cpp</code> и запустите <code>llama-server</code> — OpenAI-совместимый API поднимется на <code>http://localhost:8080/v1</code>. Локальная LLM — это языковая модель, которая работает на вашей машине: без API-ключа, облака и оплаты за каждый токен. Дальше: что это такое, сколько нужно VRAM, четыре команды, выбор моделей, настройки, меняющие скорость, и как превратить модель в ИИ-агента с 35 инструментами. (Если хочется готового «всё-в-одном» с реестром моделей — ему посвящён отдельный гайд <a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>.)</p>
 
         <h2 id="what">Что такое локальная LLM</h2>
-        <p><strong>Локальная LLM</strong> (большая языковая модель) — это текстовая модель (Qwen, DeepSeek, Llama, Gemma), веса которой скачаны на ваш компьютер и выполняются на вашей же видеокарте или процессоре. Рантайм загружает модель в память и отдаёт её как OpenAI-совместимый API: <code>http://localhost:11434/v1</code> в случае Ollama. Никаких аккаунтов, подписок и запросов, уходящих с машины.</p>
+        <p><strong>Локальная LLM</strong> (большая языковая модель) — это текстовая модель (Qwen, Gemma, Nemotron, Ministral, Llama, DeepSeek), веса которой лежат на вашем компьютере и выполняются на вашей же видеокарте или процессоре. Сервер загружает модель в память и отдаёт её как OpenAI-совместимый API: у <code>llama-server</code> это <code>http://localhost:8080/v1</code>, у Ollama — порт 11434. Никаких аккаунтов, подписок и запросов, уходящих с машины.</p>
         <ul>
           <li><strong>Работает офлайн.</strong> После скачивания модели интернет не нужен вообще.</li>
           <li><strong>Данные остаются локально.</strong> Запросы, файлы и ответы не покидают ваше железо — главная причина ставить модель себе для личных заметок, кода и данных клиентов.</li>
           <li><strong>Без лимитов.</strong> Никаких rate limit, дневных лимитов сообщений и цены за миллион токенов; единственный лимит — ваши VRAM и RAM.</li>
-          <li><strong>Открытые модели.</strong> Веса Qwen, DeepSeek, Gemma и Llama публикуются под открытыми лицензиями (Apache 2.0, MIT и другими), а рантаймы — Ollama, LM Studio, llama.cpp — бесплатны.</li>
+          <li><strong>Открытые модели.</strong> Веса Qwen, Gemma, Nemotron, Mistral и Llama публикуются под открытыми лицензиями (Apache 2.0, MIT и другими), а <code>llama.cpp</code> и LM Studio — бесплатны.</li>
         </ul>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -126,100 +126,106 @@
               <tr><td>Цена</td><td>Бесплатные программы и модели; платите за электричество</td><td>Подписка или оплата за токены</td></tr>
               <tr><td>Офлайн</td><td>Работает без интернета</td><td>Нужен интернет</td></tr>
               <tr><td>Лимиты</td><td>Со стороны провайдера — нет; только VRAM и RAM</td><td>Rate limit, квоты, тарифы</td></tr>
-              <tr><td>Качество</td><td>Открытые модели 4–27B: хорошо для команд, правок файлов, выжимок, агентов</td><td>Передовые облачные модели сильнее на самых сложных задачах</td></tr>
+              <tr><td>Качество</td><td>Открытые модели 2–27B: хорошо для команд, правок файлов, выжимок, агентов</td><td>Передовые облачные модели сильнее на самых сложных задачах</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2 id="hardware">Сколько VRAM нужно локальной LLM</h2>
-        <p>Правило: <strong>размер модели + кэш контекста &lt; VRAM</strong>. Модель в 4-битном квантовании (Q4) занимает в памяти примерно столько же, сколько весит её файл, а окно контекста добавляет сверху: длинный контекст на 131072 токена может стоить дороже самой модели, если не квантовать кэш. Модель, которая не влезает в VRAM, частично выгружается в системную RAM — она всё равно отвечает, но в разы медленнее.</p>
+        <p>Правило: <strong>размер модели + кэш контекста &lt; VRAM</strong>. Модель в 4-битном квантовании (Q4) занимает в памяти примерно столько же, сколько весит её GGUF-файл, а окно контекста добавляет сверху: длинный контекст на 131072 токена может стоить дороже самой модели, если не квантовать кэш. Модель, которая не влезает в VRAM, частично уходит в системную RAM — она всё равно отвечает, но в разы медленнее.</p>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Железо</th><th>Что запустится</th><th>Заметки</th></tr></thead>
             <tbody>
-              <tr><td>4 ГБ VRAM</td><td><code>qwen3.5:4b</code>, <code>qwen3.5:2b</code>, <code>llama3.2:3b</code> (Q4)</td><td>Проверено на RTX 3050 Laptop 4 ГБ: <code>qwen3.5:4b</code> — наш выбор для 4 ГБ</td></tr>
+              <tr><td>4 ГБ VRAM</td><td>Класс 4B: Qwen 3.5 4B, лёгкие Gemma (E4B / 4B), Nemotron Nano, Ministral 3, Llama 3.2 3B (Q4)</td><td>Проверено на RTX 3050 Laptop 4 ГБ: Qwen 3.5 4B — наш выбор для 4 ГБ</td></tr>
               <tr><td>6 ГБ VRAM</td><td>4B целиком; 7–9B с частичной выгрузкой</td><td>Контекст держите умеренным; для 9B на полной скорости лучше 8+ ГБ VRAM</td></tr>
-              <tr><td>8+ ГБ VRAM</td><td><code>qwen2.5:7b</code>, <code>qwen3.5:9b</code> (Q4)</td><td>Рекомендуемый уровень для моделей 7–9B</td></tr>
-              <tr><td>16+ ГБ VRAM</td><td>14–27B (Q4), vision-модели</td><td>Длинные контексты и тяжёлые задачи</td></tr>
+              <tr><td>8+ ГБ VRAM</td><td>Qwen 3.5 9B, Ministral 3 8B (Q4)</td><td>Рекомендуемый уровень для моделей 7–9B</td></tr>
+              <tr><td>16+ ГБ VRAM</td><td>14–27B (Q4): Qwen 3.8 27B, Gemma 4 26B A4B, Devstral Small 2 24B, gpt-oss 20B</td><td>Длинные контексты и тяжёлые задачи</td></tr>
               <tr><td>Только CPU, 16 ГБ RAM</td><td>7–8B (Q4)</td><td>Видеокарта не нужна; несколько токенов в секунду, для коротких задач нормально</td></tr>
               <tr><td>Только CPU, 8 ГБ RAM</td><td>1–4B (Q4)</td><td>Медленно, но работает</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout"><strong>Контекст не бесплатный.</strong> KV-кэш длинного контекста может быть больше самой модели. Две настройки Ollama помогают его уместить: <code>OLLAMA_KV_CACHE_TYPE=q8_0</code> (примерно вдвое уменьшает память кэша) и <code>OLLAMA_FLASH_ATTENTION=1</code>. На нашей ферме 3× P106-100 6 ГБ (18 ГБ суммарно) именно это позволило запустить <code>qwen3.5:9b</code> с контекстом 131072 токена.</div>
-        <p><strong>Проверено на нашем железе:</strong> 3× P106-100 6 ГБ на HiveOS (драйвер 550.142) — <code>qwen3.5:9b</code> с контекстом 131072 токена; RTX 3050 Laptop 4 ГБ — <code>qwen3.5:4b</code>; мини-ПК без видеокарты с 16 ГБ RAM — модели 7–8B. Модель 27B в ферму на 18 ГБ не влезла. Если ваша «видеокарта» — майнинговая карта на ферме, прочитайте заметку про HiveOS ниже, прежде чем запускать Ollama.</p>
+        <div class="callout"><strong>Контекст не бесплатный.</strong> KV-кэш длинного контекста может быть больше самой модели. В <code>llama.cpp</code> его уменьшают флаги <code>--cache-type-k q8_0 --cache-type-v q8_0</code> (примерно вдвое меньше памяти кэша) и flash attention <code>-fa on</code>. На нашей ферме 3× P106-100 6 ГБ (18 ГБ суммарно) модель 9B работала с контекстом 131072 токена именно с квантованным KV-кэшем и flash attention.</div>
+        <p><strong>Проверено на нашем железе:</strong> 3× P106-100 6 ГБ на HiveOS (драйвер 550.142) — Qwen 3.5 9B с контекстом 131072 токена (запускали через Ollama — под ней тот же движок llama.cpp); RTX 3050 Laptop 4 ГБ — Qwen 3.5 4B; мини-ПК без видеокарты с 16 ГБ RAM — модели 7–8B. Модель 27B в ферму на 18 ГБ не влезла. Если ваша «видеокарта» — майнинговая карта на ферме, прочитайте заметку про HiveOS ниже, прежде чем запускать модель.</p>
 
-        <h2 id="quickstart">Как запустить локальную LLM за 4 команды (Ollama)</h2>
-        <p>Ollama — самый короткий путь: одна команда установки, одна загрузка, один запуск — и OpenAI-совместимый API на порту 11434.</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://ollama.com/install.sh | sh&#10;ollama pull qwen3.5:4b&#10;ollama run qwen3.5:4b&#10;curl http://localhost:11434/v1/models">Копировать</button><pre><code>curl -fsSL https://ollama.com/install.sh | sh
-ollama pull qwen3.5:4b
-ollama run qwen3.5:4b
-curl http://localhost:11434/v1/models</code></pre></div>
-        <p>На Windows и macOS скачайте установщик с <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> и выполните те же строки <code>ollama pull</code> и <code>ollama run</code>. API совместим с OpenAI: base URL <code>http://localhost:11434/v1</code>, а в качестве API-ключа подойдёт любая строка — например, <code>ollama</code>. Именно этого ожидают AI Agent Terminal и любой другой OpenAI-совместимый клиент.</p>
-        <p><strong>На майнинг-ферме с HiveOS</strong> скрипт установки работает так же. Отличий два: для пользовательских сервисов там нет systemd (Ollama запускается из сессии <code>screen</code>), а майнинговый разгон должен быть снят — карта Pascal со смещением частот или с оставленным опциональным локом памяти 810 МГц роняет <code>llama.cpp</code> с <code>Xid 13</code> / <code>CUDA illegal memory access</code>. Полная инструкция — в гайде <a href="/ru/hiveos/">Ollama на HiveOS</a>.</p>
+        <h2 id="quickstart">Как запустить локальную LLM за 4 команды (llama.cpp)</h2>
+        <p><code>llama.cpp</code> — движок, который запускает GGUF-модели напрямую, без реестров и импорта. Его сервер <code>llama-server</code> сразу даёт OpenAI-совместимый API на порту 8080. Четыре шага:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/ggml-org/llama.cpp &amp;&amp; cd llama.cpp &amp;&amp; cmake -B build -DGGML_CUDA=ON &amp;&amp; cmake --build build -j&#10;hf download &lt;repo&gt; &lt;model&gt;.gguf --local-dir ~/models&#10;./build/bin/llama-server -m ~/models/&lt;model&gt;.gguf -c 8192 -ngl 99 -fa on --jinja&#10;curl http://localhost:8080/v1/models">Копировать</button><pre><code>git clone https://github.com/ggml-org/llama.cpp &amp;&amp; cd llama.cpp &amp;&amp; cmake -B build -DGGML_CUDA=ON &amp;&amp; cmake --build build -j
+hf download &lt;repo&gt; &lt;model&gt;.gguf --local-dir ~/models
+./build/bin/llama-server -m ~/models/&lt;model&gt;.gguf -c 8192 -ngl 99 -fa on --jinja
+curl http://localhost:8080/v1/models</code></pre></div>
+        <ol>
+          <li><strong>Установка.</strong> Строка сборки выше — для Linux с NVIDIA. Можно проще: готовые бинарники в <a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">GitHub Releases</a> (Windows, macOS, Linux) или <code>brew install llama.cpp</code> — тогда шаг сборки не нужен, а <code>llama-server</code> уже в PATH.</li>
+          <li><strong>Загрузка модели.</strong> Нужен файл <code>*.gguf</code> — обычно 1 файл, в имени есть квантование (например, <code>Q4_K_M</code>). Возьмите его со вкладки Files на странице модели на Hugging Face; <code>hf download</code> — тот же способ из терминала (подставьте репозиторий и имя файла; <code>pip install -U "huggingface_hub[cli]"</code>). В браузере просто скачайте файл и положите в <code>~/models</code>.</li>
+          <li><strong>Запуск.</strong> <code>llama-server -m путь.gguf -c 8192 -ngl 99 -fa on --jinja</code>: <code>-ngl 99</code> — все слои на GPU, <code>-c 8192</code> — контекст, <code>--jinja</code> — chat-шаблон (нужен для вызова инструментов). Сервер скажет, на каком порту API — по умолчанию 8080.</li>
+          <li><strong>Проверка.</strong> <code>curl http://localhost:8080/v1/models</code> вернёт список загруженных моделей. Base URL для клиентов — <code>http://localhost:8080/v1</code>, API-ключ любая строка (например, <code>local</code>).</li>
+        </ol>
+        <p><strong>Уже скачали модель?</strong> Ставить её никуда не нужно: <code>llama-server</code> читает GGUF-файл напрямую. Просто укажите путь во флаге <code>-m</code> — папка и имя файла могут быть любыми:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="llama-server -m ~/Downloads/qwen3.5-4b-q4_k_m.gguf -c 8192 -ngl 99 -fa on --jinja">Копировать</button><pre><code>llama-server -m ~/Downloads/qwen3.5-4b-q4_k_m.gguf -c 8192 -ngl 99 -fa on --jinja</code></pre></div>
+        <div class="callout"><strong>Только GGUF.</strong> <code>llama.cpp</code> понимает формат <code>.gguf</code>. Если скачался <code>.safetensors</code> (формат весов с Hugging Face) — его сначала конвертируют (<code>convert_hf_to_gguf.py</code> из репозитория llama.cpp), либо просто берут готовый GGUF из репозитория <code>*-GGUF</code>. На Windows двоичный файл — <code>build&#92;bin&#92;Release&#92;llama-server.exe</code>.</div>
+        <p><strong>На майнинг-ферме с HiveOS</strong> <code>llama.cpp</code> собирается так же (CUDA-тулчейн там есть). Перед запуском снимите майнинговый разгон: карта Pascal со смещением частот или с оставленным опциональным локом памяти 810 МГц роняет <code>llama.cpp</code> с <code>Xid 13</code> / <code>CUDA illegal memory access</code>. Полная инструкция — в гайде <a href="/ru/hiveos/">Ollama на HiveOS</a>.</p>
 
-        <h2 id="tools">Ollama vs LM Studio vs llama.cpp</h2>
+        <h2 id="tools">llama.cpp vs LM Studio vs Ollama</h2>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Инструмент</th><th>Интерфейс</th><th>Для чего лучше</th><th>Заметки</th></tr></thead>
             <tbody>
-              <tr><td><strong>Ollama</strong></td><td>CLI + OpenAI-совместимый API</td><td>серверы, Docker, агенты, скрипты</td><td>Установка одной командой, работает сервисом, настройки через переменные окружения, порт 11434</td></tr>
+              <tr><td><strong>llama.cpp / llama-server</strong></td><td>CLI + OpenAI-совместимый API</td><td>запуск любого GGUF «как есть», серверы, агенты, скрипты</td><td>Полный контроль флагами: <code>-ngl</code>, <code>-c</code>, <code>-fa</code>, KV-кэш; порт 8080, без реестра и импорта моделей</td></tr>
               <tr><td><strong>LM Studio</strong></td><td>Десктопный GUI (Windows, macOS, Linux)</td><td>первый запуск, чат, перебор моделей</td><td>Графическая оболочка поверх llama.cpp, ползунок GPU-offload, есть headless-режим</td></tr>
-              <tr><td><strong>llama.cpp</strong></td><td>CLI / библиотека</td><td>максимальный контроль, GGUF, эмбеддинги</td><td>Движок, на котором работают оба инструмента выше</td></tr>
+              <tr><td><strong>Ollama</strong></td><td>CLI + API на порту 11434</td><td>готовые модели в одну команду</td><td>Свой реестр моделей и автопараметры — отдельный гайд: <a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a></td></tr>
             </tbody>
           </table>
         </div>
-        <p>Для self-hosted агента или Docker-стека практичный выбор — Ollama: она работает сервисом и говорит на протоколе OpenAI. LM Studio — правильный вариант, если хочется окна с поиском моделей и ползунком GPU-offload. Оба можно поставить на одну машину.</p>
+        <p>Если нужен максимум контроля над моделью и контекстом — <code>llama-server</code>: один файл GGUF, одна команда запуска, понятные флаги. LM Studio — правильный вариант, если хочется окна с поиском моделей и ползунком GPU-offload. Ollama — если важнее «одна команда и не думать».</p>
 
         <h2 id="models">Какие локальные LLM запускать</h2>
+        <p>Выбор сегодня гораздо шире, чем «одна модель на всё»: лёгкие Nemotron, Gemma, Ministral 3 и Qwen закрывают 4–8 ГБ VRAM, а 24–27B — тяжёлые задачи на 16–24 ГБ. Все размеры — для квантования <code>Q4_K_M</code>; точный размер файла смотрите на странице GGUF-репозитория.</p>
         <div class="article-table-wrap">
           <table class="article-table">
-            <thead><tr><th>Модель</th><th>Куда влезает</th><th>Скачивание (Q4)</th><th>Для чего</th></tr></thead>
+            <thead><tr><th>Модель (GGUF, Q4_K_M)</th><th>Параметры</th><th>≈ файл</th><th>Влезает</th><th>Для чего</th></tr></thead>
             <tbody>
-              <tr><td><code>qwen3.5:4b</code></td><td>4 ГБ VRAM</td><td>~2,7–4,0 ГБ</td><td>Быстрые ответы, вызов инструментов, лёгкие агенты — наш выбор для 4 ГБ</td></tr>
-              <tr><td><code>qwen3.5:2b</code>, <code>llama3.2:3b</code></td><td>4 ГБ VRAM</td><td>~1,5–2 ГБ</td><td>Маленькие и быстрые; простые задачи</td></tr>
-              <tr><td><code>qwen2.5:7b</code></td><td>8+ ГБ VRAM или 16 ГБ RAM</td><td>~4,5 ГБ</td><td>Общий чат, код</td></tr>
-              <tr><td><code>qwen3.5:9b</code></td><td>8+ ГБ VRAM или 16 ГБ RAM</td><td>~6,6 ГБ</td><td>Лучшая универсальная в классе 9B, работа с инструментами</td></tr>
-              <tr><td>Модели 14–27B</td><td>16+ ГБ VRAM</td><td>~9–18 ГБ</td><td>Тяжёлые задачи, длинные контексты</td></tr>
+              <tr><td>Qwen 3.5</td><td>2B / 4B</td><td>~1,5–3 ГБ</td><td>4 ГБ VRAM</td><td>Быстрые ответы, вызов инструментов, лёгкие агенты — наш выбор для 4 ГБ</td></tr>
+              <tr><td>Gemma (лёгкие: E2B / E4B / 4B)</td><td>2–4B</td><td>~1,5–3 ГБ</td><td>4 ГБ VRAM</td><td>Компактный чат, перевод, мультиязычность</td></tr>
+              <tr><td>Nemotron Nano / Bolt (лёгкие)</td><td>4B / 8B</td><td>~2,5–5 ГБ</td><td>4–6 ГБ VRAM</td><td>Модели NVIDIA, заточенные под агентов и инструменты</td></tr>
+              <tr><td>Ministral 3 / Mistral 3 (лёгкие)</td><td>3B / 8B</td><td>~2–5 ГБ</td><td>4–6 ГБ VRAM</td><td>Код, вызов инструментов, европейские языки</td></tr>
+              <tr><td>Llama 3.2</td><td>3B</td><td>~2 ГБ</td><td>4 ГБ VRAM</td><td>Минимальные требования, простой чат</td></tr>
+              <tr><td>Qwen 3.5</td><td>9B</td><td>~6,6 ГБ</td><td>8+ ГБ VRAM или 16 ГБ RAM</td><td>Лучшая универсальная в классе 9B, работа с инструментами</td></tr>
+              <tr><td>gpt-oss</td><td>20B (MoE)</td><td>~13 ГБ</td><td>16 ГБ VRAM / RAM</td><td>Рассуждения и код</td></tr>
+              <tr><td>Qwen 3.8 / Gemma 4 / Devstral Small 2</td><td>24–27B</td><td>~15–18 ГБ</td><td>16–24 ГБ VRAM</td><td>Тяжёлые задачи, длинные контексты</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Имя модели — это и есть команда: <code>ollama pull qwen3.5:4b</code>. Начните с самой маленькой модели, которая влезает в вашу карту, проверьте, что она загрузилась на GPU (см. <code>ollama ps</code> ниже), и поднимайтесь выше только когда есть запас VRAM.</p>
+        <p>Начните с самой маленькой модели, которая влезает в вашу карту, проверьте, что она пошла на GPU (см. лог <code>llama-server</code> ниже), и поднимайтесь выше только когда есть запас VRAM.</p>
 
         <h2 id="settings">Настройки, которые меняют скорость</h2>
-        <p>Ollama читает настройки из переменных окружения. На слабой или многокарточной машине важнее всего эти:</p>
+        <p>У <code>llama-server</code> всё управляется флагами командной строки:</p>
         <div class="article-table-wrap">
           <table class="article-table">
-            <thead><tr><th>Переменная</th><th>Что делает</th><th>Наше значение</th></tr></thead>
+            <thead><tr><th>Флаг</th><th>Что делает</th><th>Наше значение</th></tr></thead>
             <tbody>
-              <tr><td><code>OLLAMA_HOST</code></td><td>Адрес и порт, на которых слушает API</td><td><code>0.0.0.0:11434</code> (доступ по LAN)</td></tr>
-              <tr><td><code>OLLAMA_MODELS</code></td><td>Где лежат файлы моделей</td><td><code>/home/user/ollama-models</code></td></tr>
-              <tr><td><code>OLLAMA_KEEP_ALIVE</code></td><td>Сколько модель держится в памяти; <code>-1</code> — всегда</td><td><code>-1</code> (без перезагрузки на каждый запрос)</td></tr>
-              <tr><td><code>OLLAMA_MAX_LOADED_MODELS</code></td><td>Сколько моделей делят VRAM</td><td><code>1</code></td></tr>
-              <tr><td><code>OLLAMA_NUM_PARALLEL</code></td><td>Параллельные запросы к модели</td><td><code>1</code> (по одному на слабой GPU)</td></tr>
-              <tr><td><code>OLLAMA_FLASH_ATTENTION</code></td><td>Flash attention</td><td><code>1</code></td></tr>
-              <tr><td><code>OLLAMA_KV_CACHE_TYPE</code></td><td>Квантование кэша контекста</td><td><code>q8_0</code> (примерно вдвое меньше памяти)</td></tr>
-              <tr><td><code>OLLAMA_CONTEXT_LENGTH</code></td><td>Окно контекста</td><td><code>131072</code> на ферме; на 4 ГБ держите меньше</td></tr>
-              <tr><td><code>OLLAMA_SCHED_SPREAD</code></td><td>Раскидать слои по нескольким GPU</td><td><code>1</code> на многокарточной ферме</td></tr>
+              <tr><td><code>-m путь.gguf</code></td><td>Путь к модели</td><td><code>~/models/qwen3.5-4b-q4_k_m.gguf</code></td></tr>
+              <tr><td><code>-ngl N</code></td><td>Сколько слоёв выгрузить на GPU; <code>99</code> = все</td><td><code>99</code></td></tr>
+              <tr><td><code>-c N</code></td><td>Размер контекста</td><td><code>8192</code> на 4 ГБ; <code>131072</code> на ферме (с KV q8_0)</td></tr>
+              <tr><td><code>-fa on</code></td><td>Flash attention</td><td><code>on</code></td></tr>
+              <tr><td><code>--jinja</code></td><td>Jinja chat-шаблон — нужен для tool calling</td><td>включён</td></tr>
+              <tr><td><code>--cache-type-k q8_0 --cache-type-v q8_0</code></td><td>Квантование KV-кэша</td><td>примерно вдвое меньше памяти контекста</td></tr>
+              <tr><td><code>-t N</code></td><td>Потоки CPU (если часть слоёв на CPU)</td><td>по числу ядер</td></tr>
+              <tr><td><code>--host 0.0.0.0</code></td><td>Слушать не только localhost</td><td>для доступа по LAN</td></tr>
+              <tr><td><code>--port 8080</code></td><td>Порт API</td><td><code>8080</code></td></tr>
             </tbody>
           </table>
         </div>
-        <p><code>start.sh</code> со всеми ними:</p>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="export OLLAMA_HOST=0.0.0.0:11434&#10;export OLLAMA_MODELS=/home/user/ollama-models&#10;export OLLAMA_KEEP_ALIVE=-1&#10;export OLLAMA_MAX_LOADED_MODELS=1&#10;export OLLAMA_NUM_PARALLEL=1&#10;export OLLAMA_FLASH_ATTENTION=1&#10;export OLLAMA_KV_CACHE_TYPE=q8_0&#10;export OLLAMA_SCHED_SPREAD=1&#10;export OLLAMA_CONTEXT_LENGTH=131072&#10;ollama serve">Копировать</button><pre><code>export OLLAMA_HOST=0.0.0.0:11434
-export OLLAMA_MODELS=/home/user/ollama-models
-export OLLAMA_KEEP_ALIVE=-1
-export OLLAMA_MAX_LOADED_MODELS=1
-export OLLAMA_NUM_PARALLEL=1
-export OLLAMA_FLASH_ATTENTION=1
-export OLLAMA_KV_CACHE_TYPE=q8_0
-export OLLAMA_SCHED_SPREAD=1
-export OLLAMA_CONTEXT_LENGTH=131072
-ollama serve</code></pre></div>
-        <p>Проверьте, что реально загрузилось: <code>ollama ps</code> — колонка PROCESSOR показывает <code>100% GPU</code>, если модель влезла. <code>100% CPU</code> или смешанное значение означают, что модель ушла в системную RAM и будет тормозить. Квантование: <code>Q4_K_M</code> — баланс по умолчанию; <code>Q8_0</code> ближе к оригиналу при примерно вдвое большем размере; <code>Q2</code>/<code>Q3</code> заметно хуже — берите их, только когда больше ничего не влезает.</p>
+        <p>Полный пример запуска на слабой карте и на многокарточной ферме:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="llama-server -m ~/models/qwen3.5-4b-q4_k_m.gguf \&#10;  -c 8192 -ngl 99 -fa on --jinja \&#10;  --cache-type-k q8_0 --cache-type-v q8_0 \&#10;  --host 0.0.0.0 --port 8080">Копировать</button><pre><code>llama-server -m ~/models/qwen3.5-4b-q4_k_m.gguf \
+  -c 8192 -ngl 99 -fa on --jinja \
+  --cache-type-k q8_0 --cache-type-v q8_0 \
+  --host 0.0.0.0 --port 8080</code></pre></div>
+        <p>Как проверить, что модель реально на GPU: в логе <code>llama-server</code> при старте видно, сколько слоёв выгружено (offloaded layers) и сколько занимает KV-кэш. Если слоёв на GPU 0 или мало — уменьшайте модель/квантование и контекст. Квантование: <code>Q4_K_M</code> — баланс по умолчанию; <code>Q8_0</code> ближе к оригиналу при примерно вдвое большем размере; <code>Q2</code>/<code>Q3</code> заметно хуже — берите их, только когда больше ничего не влезает.</p>
 
         <h2 id="agent">От локальной LLM к ИИ-агенту с 35 инструментами</h2>
-        <p>Локальная LLM сама по себе отвечает на вопросы в чате. Агент с инструментами делает работу: выполняет команды в shell, читает и пишет файлы, открывает страницы в настоящем браузере, проверяет git, хранит долгосрочную память, отвечает в Telegram и запускает задачи по расписанию. <a href="/ru/">AI Agent Terminal</a> — это self-hosted агент в одном Docker-контейнере: 35 встроенных инструментов, MCP-серверы, Playwright, Telegram-бот и cron, — и он работает с локальной моделью.</p>
-        <p>Подключите Ollama в <strong>Настройки → Провайдеры → Ollama</strong>: base URL <code>http://host.docker.internal:11434/v1</code> (Docker Desktop) или <code>http://&lt;ip-фермы&gt;:11434/v1</code> по локальной сети, API-ключ <code>ollama</code>. Затем выберите модель в селекторе рядом с полем ввода.</p>
+        <p>Локальная LLM сама по себе отвечает на вопросы в чате. Агент с инструментами делает работу: выполняет команды в shell, читает и пишет файлы, открывает страницы в настоящем браузере, проверяет git, хранит долгосрочную память, отвечает в Telegram и запускает задачи по расписанию. <a href="/ru/">AI Agent Terminal</a> — это self-hosted агент в одном Docker-контейнере: 35 встроенных инструментов, MCP-серверы, Playwright, Telegram-бот и cron, — и он работает с вашим <code>llama-server</code>.</p>
+        <p>В <strong>Настройки → Провайдеры</strong> добавьте OpenAI-совместимый провайдер (llama.cpp): base URL <code>http://host.docker.internal:8080/v1</code> (Docker Desktop) или <code>http://&lt;ip-фермы&gt;:8080/v1</code> по локальной сети, API-ключ — любая строка, например <code>local</code>. Затем выберите модель в селекторе рядом с полем ввода.</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 cp .env.example .env
@@ -231,12 +237,13 @@ docker compose up -d --build</code></pre></div>
           <table class="article-table">
             <thead><tr><th>Проблема</th><th>Причина</th><th>Решение</th></tr></thead>
             <tbody>
-              <tr><td>Ответы медленные; <code>ollama ps</code> показывает CPU</td><td>Модель не влезает в VRAM</td><td>Модель поменьше или Q4 вместо Q8; уменьшить <code>OLLAMA_CONTEXT_LENGTH</code>; закрыть другие программы на GPU</td></tr>
-              <tr><td>Out of memory / модель не загружается</td><td>Модель + контекст больше VRAM или RAM</td><td>Q4 вместо Q8, меньше контекст, <code>OLLAMA_KV_CACHE_TYPE=q8_0</code></td></tr>
-              <tr><td><code>Xid 13</code> / <code>CUDA illegal memory access</code> на ферме с Pascal</td><td>Остался майнинговый разгон или лок памяти 810 МГц</td><td>Обнулить <code>CLOCK</code> и снять лок до запуска Ollama — подробности в <a href="/ru/hiveos/">Ollama на HiveOS</a></td></tr>
-              <tr><td>API недоступен с другой машины или из Docker</td><td>Ollama слушает только 127.0.0.1</td><td>Задать <code>OLLAMA_HOST=0.0.0.0:11434</code> и перезапустить Ollama</td></tr>
-              <tr><td>LM Studio запускает модель на CPU</td><td>GPU offload на нуле</td><td>Поставить GPU Offload на максимум в LM Studio</td></tr>
-              <tr><td>Ответы неправильные или «сломанные»</td><td>Слишком грубое квантование (Q2/Q3) или модель без chat-шаблона</td><td>Использовать <code>Q4_K_M</code> или <code>Q8_0</code> и модель с instruct-шаблоном</td></tr>
+              <tr><td>Ответы медленные, в логе llama-server мало слоёв на GPU</td><td>Модель не влезла в VRAM: не все слои на GPU или слишком большой контекст</td><td><code>-ngl 99</code>, модель или квантование поменьше, <code>-c</code> меньше, <code>--cache-type-k q8_0 --cache-type-v q8_0</code></td></tr>
+              <tr><td>Out of memory / модель не загружается</td><td>Модель + контекст больше VRAM или RAM</td><td>Q4 вместо Q8, меньше <code>-c</code>, меньше модель</td></tr>
+              <tr><td><code>Xid 13</code> / <code>CUDA illegal memory access</code> на ферме с Pascal</td><td>Остался майнинговый разгон или лок памяти 810 МГц</td><td>Обнулить <code>CLOCK</code> и снять лок до запуска — подробности в <a href="/ru/hiveos/">Ollama на HiveOS</a></td></tr>
+              <tr><td>API недоступен с другой машины или из Docker</td><td><code>llama-server</code> слушает только 127.0.0.1</td><td>Добавить <code>--host 0.0.0.0</code> и перезапустить</td></tr>
+              <tr><td>«no CUDA devices found» или всё считает CPU</td><td>Сборка без CUDA или драйвер не виден</td><td>Собрать с <code>-DGGML_CUDA=ON</code>, проверить <code>nvidia-smi</code></td></tr>
+              <tr><td>Ответы «сломанные» или модель не вызывает инструменты</td><td>Квантование Q2/Q3 или нет chat-шаблона</td><td><code>Q4_K_M</code>/<code>Q8_0</code> и <code>--jinja</code>; GGUF с instruct-шаблоном</td></tr>
+              <tr><td>Скачался <code>.safetensors</code>, а <code>llama-server</code> его не ест</td><td>Это не GGUF</td><td>Взять готовый GGUF из репозитория <code>*-GGUF</code> или конвертировать <code>convert_hf_to_gguf.py</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -244,15 +251,15 @@ docker compose up -d --build</code></pre></div>
         <h2 id="faq">Вопросы и ответы о локальной LLM</h2>
         <details class="faq">
           <summary>Можно ли запустить локальную LLM без видеокарты?</summary>
-          <div class="faq-a">Да. Модели 1–4B работают на современном CPU, а 7–8B — на 16 ГБ RAM. Ждите несколько токенов в секунду: для коротких задач этого достаточно, для долгих чатов — нет. Ollama работает так же, просто на процессоре.</div>
+          <div class="faq-a">Да. Модели 1–4B работают на современном CPU, а 7–8B — на 16 ГБ RAM; в llama.cpp потоковую обработку задаёт флаг -t по числу ядер. Ждите несколько токенов в секунду: для коротких задач этого достаточно, для долгих чатов — нет.</div>
         </details>
         <details class="faq">
           <summary>Сколько VRAM нужно локальной LLM?</summary>
-          <div class="faq-a">Около 4 ГБ VRAM для модели класса 4B в Q4 (qwen3.5:4b), 8+ ГБ для 7–9B (qwen2.5:7b, qwen3.5:9b) и 16+ ГБ для 14–27B. Окно контекста занимает дополнительную память — используйте OLLAMA_KV_CACHE_TYPE=q8_0 и OLLAMA_FLASH_ATTENTION=1, чтобы уместить длинный контекст.</div>
+          <div class="faq-a">Около 4 ГБ VRAM для модели класса 4B в Q4 (Qwen 3.5 4B, лёгкие Gemma, Nemotron Nano, Ministral 3), 8+ ГБ для 7–9B (Qwen 3.5 9B, Ministral 3 8B) и 16+ ГБ для 14–27B. Окно контекста занимает дополнительную память — уменьшайте -c и используйте --cache-type-k q8_0 --cache-type-v q8_0 и -fa on.</div>
         </details>
         <details class="faq">
           <summary>Локальная LLM бесплатна?</summary>
-          <div class="faq-a">Да. Рантаймы — Ollama, LM Studio, llama.cpp — бесплатны, а большинство моделей публикуются под открытыми лицензиями (Apache 2.0, MIT и другими). Платите только за электричество и железо, которое у вас уже есть.</div>
+          <div class="faq-a">Да. llama.cpp и LM Studio бесплатны, а большинство моделей публикуются под открытыми лицензиями (Apache 2.0, MIT и другими). Платите только за электричество и железо, которое у вас уже есть.</div>
         </details>
         <details class="faq">
           <summary>Локальная LLM или ChatGPT — в чём разница?</summary>
@@ -260,25 +267,29 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Какая локальная LLM лучше для видеокарты 4 ГБ?</summary>
-          <div class="faq-a">qwen3.5:4b в Q4_K_M: быстрые ответы и вызов инструментов на 4 ГБ VRAM (мы проверяли на RTX 3050 Laptop 4 ГБ). llama3.2:3b — более лёгкий вариант, если нужно ещё быстрее.</div>
+          <div class="faq-a">Qwen 3.5 4B в Q4_K_M: быстрые ответы и вызов инструментов на 4 ГБ VRAM (мы проверяли на RTX 3050 Laptop 4 ГБ). Если хочется полегче или другого характера — лёгкие Gemma (E4B / 4B), Nemotron Nano, Ministral 3 и Llama 3.2 3B.</div>
+        </details>
+        <details class="faq">
+          <summary>Как запустить уже скачанную модель?</summary>
+          <div class="faq-a">GGUF-файл ставить никуда не нужно — укажите путь к нему в -m: llama-server -m /путь/модель.gguf -c 8192 -ngl 99 -fa on --jinja. Никакого импорта или регистрации нет. Файл .safetensors сначала конвертируют в GGUF или берут готовый GGUF из репозитория *-GGUF.</div>
+        </details>
+        <details class="faq">
+          <summary>Чем llama.cpp отличается от Ollama?</summary>
+          <div class="faq-a">Ollama — надстройка с собственным реестром моделей и автопараметрами (порт 11434, одна команда на модель). llama.cpp — сам движок и llama-server: запускает любой GGUF напрямую и даёт полный контроль флагами (-ngl, -c, -fa, KV-кэш, порт 8080). Гайд по Ollama у нас отдельный.</div>
         </details>
         <details class="faq">
           <summary>Можно ли запустить локальную LLM на майнинг-ферме с HiveOS?</summary>
-          <div class="faq-a">Да. Установите Ollama официальным скриптом и запустите из сессии screen. Перед запуском снимите майнинговый разгон (CLOCK) и, если он применяется, лок памяти 810 МГц — иначе llama.cpp падает с Xid 13 / CUDA illegal memory access. Полные шаги — в гайде Ollama на HiveOS.</div>
-        </details>
-        <details class="faq">
-          <summary>Ollama или LM Studio — что выбрать?</summary>
-          <div class="faq-a">LM Studio — десктопный GUI, чтобы пробовать модели и общаться, с ползунком GPU-offload. Ollama — CLI и OpenAI-совместимый API на порту 11434: лучше для агентов, Docker и скриптов. Оба можно поставить на одну машину.</div>
+          <div class="faq-a">Да. llama.cpp собирается на HiveOS с CUDA как обычный Linux-проект. Перед запуском снимите майнинговый разгон (CLOCK) и, если он применяется, лок памяти 810 МГц — иначе llama.cpp падает с Xid 13 / CUDA illegal memory access. Полные шаги — в гайде Ollama на HiveOS.</div>
         </details>
         <details class="faq">
           <summary>Может ли локальная LLM использовать инструменты?</summary>
-          <div class="faq-a">Да. AI Agent Terminal подключается к Ollama и даёт модели 35 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020.</div>
+          <div class="faq-a">Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 35 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020.</div>
         </details>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
-          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker: пошаговый гайд</a> — подключение модели, выбор модели для видеокарты 4 ГБ, настройка провайдеров.</li>
-          <li><a href="/ru/hiveos/">Ollama на HiveOS: локальные модели на майнинг-ферме</a> — установка Ollama на ферму, start.sh, контекст 131072 и все проблемы, с которыми мы столкнулись.</li>
+          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker: пошаговый гайд</a> — готовый «всё-в-одном» с реестром моделей, подключение агента и настройка моделей для видеокарты 4 ГБ.</li>
+          <li><a href="/ru/hiveos/">Ollama на HiveOS: локальные модели на майнинг-ферме</a> — установка на ферму, start.sh, контекст 131072 и все проблемы, с которыми мы столкнулись.</li>
           <li><a href="/ru/mcp/">Что такое MCP-сервер и как его подключить</a> — браузер, память, git и удалённые инструменты для агента.</li>
           <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> — архитектура, инструменты и модель безопасности.</li>
         </ul>
@@ -345,7 +356,7 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Локальная LLM на своём ПК: запуск за 4 команды (2026)",
-      "description": "Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить через Ollama за 4 команды, какие настройки меняют скорость, частые проблемы и решения и как превратить модель в ИИ-агента с 35 инструментами.",
+      "description": "Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3), настройки скорости, частые проблемы и как превратить модель в ИИ-агента с 35 инструментами.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/local-llm/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/local-llm/",
@@ -381,12 +392,6 @@ docker compose up -d --build</code></pre></div>
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Ollama + ИИ-агент",
-          "item": "https://aiagentterminal.space/ru/ollama/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": "Локальная LLM",
           "item": "https://aiagentterminal.space/ru/local-llm/"
         }
@@ -400,7 +405,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Можно ли запустить локальную LLM без видеокарты?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Модели 1–4B работают на современном CPU, а 7–8B — на 16 ГБ RAM. Ждите несколько токенов в секунду: для коротких задач этого достаточно, для долгих чатов — нет. Ollama работает так же, просто на процессоре."
+            "text": "Да. Модели 1–4B работают на современном CPU, а 7–8B — на 16 ГБ RAM; в llama.cpp потоковую обработку задаёт флаг -t по числу ядер. Ждите несколько токенов в секунду: для коротких задач этого достаточно, для долгих чатов — нет."
           }
         },
         {
@@ -408,7 +413,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Сколько VRAM нужно локальной LLM?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Около 4 ГБ VRAM для модели класса 4B в Q4 (qwen3.5:4b), 8+ ГБ для 7–9B (qwen2.5:7b, qwen3.5:9b) и 16+ ГБ для 14–27B. Окно контекста занимает дополнительную память — используйте OLLAMA_KV_CACHE_TYPE=q8_0 и OLLAMA_FLASH_ATTENTION=1, чтобы уместить длинный контекст."
+            "text": "Около 4 ГБ VRAM для модели класса 4B в Q4 (Qwen 3.5 4B, лёгкие Gemma, Nemotron Nano, Ministral 3), 8+ ГБ для 7–9B (Qwen 3.5 9B, Ministral 3 8B) и 16+ ГБ для 14–27B. Окно контекста занимает дополнительную память — уменьшайте -c и используйте --cache-type-k q8_0 --cache-type-v q8_0 и -fa on."
           }
         },
         {
@@ -416,7 +421,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Локальная LLM бесплатна?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Рантаймы — Ollama, LM Studio, llama.cpp — бесплатны, а большинство моделей публикуются под открытыми лицензиями (Apache 2.0, MIT и другими). Платите только за электричество и железо, которое у вас уже есть."
+            "text": "Да. llama.cpp и LM Studio бесплатны, а большинство моделей публикуются под открытыми лицензиями (Apache 2.0, MIT и другими). Платите только за электричество и железо, которое у вас уже есть."
           }
         },
         {
@@ -432,7 +437,23 @@ docker compose up -d --build</code></pre></div>
           "name": "Какая локальная LLM лучше для видеокарты 4 ГБ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "qwen3.5:4b в Q4_K_M: быстрые ответы и вызов инструментов на 4 ГБ VRAM (мы проверяли на RTX 3050 Laptop 4 ГБ). llama3.2:3b — более лёгкий вариант, если нужно ещё быстрее."
+            "text": "Qwen 3.5 4B в Q4_K_M: быстрые ответы и вызов инструментов на 4 ГБ VRAM (мы проверяли на RTX 3050 Laptop 4 ГБ). Если хочется полегче или другого характера — лёгкие Gemma (E4B / 4B), Nemotron Nano, Ministral 3 и Llama 3.2 3B."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как запустить уже скачанную модель?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GGUF-файл ставить никуда не нужно — укажите путь к нему в -m: llama-server -m /путь/модель.gguf -c 8192 -ngl 99 -fa on --jinja. Никакого импорта или регистрации нет. Файл .safetensors сначала конвертируют в GGUF или берут готовый GGUF из репозитория *-GGUF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем llama.cpp отличается от Ollama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama — надстройка с собственным реестром моделей и автопараметрами (порт 11434, одна команда на модель). llama.cpp — сам движок и llama-server: запускает любой GGUF напрямую и даёт полный контроль флагами (-ngl, -c, -fa, KV-кэш, порт 8080). Гайд по Ollama у нас отдельный."
           }
         },
         {
@@ -440,15 +461,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Можно ли запустить локальную LLM на майнинг-ферме с HiveOS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Установите Ollama официальным скриптом и запустите из сессии screen. Перед запуском снимите майнинговый разгон (CLOCK) и, если он применяется, лок памяти 810 МГц — иначе llama.cpp падает с Xid 13 / CUDA illegal memory access. Полные шаги — в гайде Ollama на HiveOS."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ollama или LM Studio — что выбрать?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "LM Studio — десктопный GUI, чтобы пробовать модели и общаться, с ползунком GPU-offload. Ollama — CLI и OpenAI-совместимый API на порту 11434: лучше для агентов, Docker и скриптов. Оба можно поставить на одну машину."
+            "text": "Да. llama.cpp собирается на HiveOS с CUDA как обычный Linux-проект. Перед запуском снимите майнинговый разгон (CLOCK) и, если он применяется, лок памяти 810 МГц — иначе llama.cpp падает с Xid 13 / CUDA illegal memory access. Полные шаги — в гайде Ollama на HiveOS."
           }
         },
         {
@@ -456,7 +469,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Может ли локальная LLM использовать инструменты?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. AI Agent Terminal подключается к Ollama и даёт модели 35 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020."
+            "text": "Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 35 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020."
           }
         }
       ]
