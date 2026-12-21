@@ -67,3 +67,47 @@
       });
     });
   })();
+
+
+  // Click-to-zoom screenshots (gallery, article figures, covers)
+  (function () {
+    var imgs = document.querySelectorAll('.gallery img, .article-figure img, .article-cover img, .hero-shot img');
+    if (!imgs.length) return;
+    var ov = document.createElement('div');
+    ov.className = 'zoom-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<button class="zoom-x" type="button" aria-label="Close">\u00d7</button><img alt="">';
+    document.body.appendChild(ov);
+    var zi = ov.querySelector('img');
+    var opener = null;
+    function closeZoom() {
+      ov.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      zi.removeAttribute('src');
+      if (opener && opener.focus) { try { opener.focus(); } catch (e) {} }
+      opener = null;
+    }
+    function openZoom(img) {
+      opener = img;
+      zi.src = img.currentSrc || img.src;
+      zi.alt = img.alt || '';
+      ov.classList.add('on');
+      document.documentElement.style.overflow = 'hidden';
+    }
+    imgs.forEach(function (img) {
+      img.classList.add('zoomable');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.addEventListener('click', function (e) { e.preventDefault(); openZoom(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(img); }
+      });
+    });
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target === zi || (e.target && e.target.classList && e.target.classList.contains('zoom-x'))) closeZoom();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && ov.classList.contains('on')) closeZoom();
+    });
+  })();
