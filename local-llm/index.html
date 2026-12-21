@@ -83,6 +83,9 @@
       <div class="article-meta">
         <span>Updated 21 Dec 2026</span><span aria-hidden="true">·</span><span>~10 min read</span><span aria-hidden="true">·</span><a href="/ollama/">Ollama + local AI agent in Docker</a>
       </div>
+      <div class="article-meta">
+        <span><strong>What's new · 21 Dec 2026:</strong> guide switched to llama.cpp; added Nemotron, Ministral 3 and light Gemma models; 9 FAQ entries</span>
+      </div>
       <figure class="article-cover">
         <img src="/assets/local-llm-hero.gif" alt="Technical illustration: six GPUs around the glowing LLM mark on a dark background" width="960" height="540">
         <figcaption>Six GPUs around the LLM mark: a local LLM runs on the hardware you already have.</figcaption>
@@ -99,6 +102,7 @@
         <a href="#quickstart">Run it in 4 commands</a>
         <a href="#tools">llama.cpp, LM Studio, Ollama</a>
         <a href="#models">Which models</a>
+        <a href="#cost">What it costs</a>
         <a href="#settings">Settings and speed</a>
         <a href="#agent">LLM → AI agent</a>
         <a href="#problems">Problems and fixes</a>
@@ -198,6 +202,22 @@ curl http://localhost:8080/v1/models</code></pre></div>
         </div>
         <p>Start with the smallest model that fits your card, check that it actually runs on the GPU (see the <code>llama-server</code> log below), and step up only when you have VRAM to spare.</p>
 
+        <h2 id="cost">What a local LLM costs</h2>
+        <p>The model and <code>llama.cpp</code> are free — the only bill is electricity. The maths is simple: your GPU's power draw and your electricity tariff.</p>
+        <div class="callout"><strong>Formula:</strong> kWh/year = watts × hours/day × 365 / 1000. <strong>Example:</strong> 200 W × 2 hours a day = 146 kWh/year; at $0.05/kWh that is about $7 per year.</div>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Cost item</th><th>Local LLM</th><th>Cloud subscription</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription</td><td>$0</td><td>$20/month = $240/year</td></tr>
+              <tr><td>Electricity</td><td>≈146 kWh/year (≈$7 at $0.05/kWh)</td><td>$0</td></tr>
+              <tr><td>Hardware</td><td>the GPU you already own; a one-off purchase if you buy one</td><td>$0</td></tr>
+              <tr><td>Request limits</td><td>none</td><td>as long as you pay</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The electricity figure is an estimate: tariffs vary by region, and consumption depends on the card and on how many hours it is actually loaded (the example assumes 200 W for 2 hours a day). If the GPU is already in your machine, a local LLM adds no per-request bill at all; a cloud chat subscription at $20/month costs $240 a year. Prices and tariffs depend on your region and the date.</p>
+
         <h2 id="settings">Settings that change speed</h2>
         <p>In <code>llama-server</code> everything is a command-line flag:</p>
         <div class="article-table-wrap">
@@ -293,7 +313,10 @@ docker compose up -d --build</code></pre></div>
           <li><a href="/mcp/">What is an MCP server and how to connect one</a> — browser, memory, git and remote tools for the agent.</li>
           <li><a href="/how-it-works/">How AI Agent Terminal works</a> — architecture, tools and security model.</li>
         </ul>
-        <p style="margin:22px 0 0"><a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub — github.com/Matros777/ai-agent-terminal <span class="arrow">↗</span></a></p>
+        <p style="margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-primary" href="/#install">Install AI Agent Terminal <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub — github.com/Matros777/ai-agent-terminal <span class="arrow">↗</span></a>
+        </p>
         <div class="article-back">
           <a class="back-home" href="/"><span class="arr" aria-hidden="true">←</span> Back to home</a>
         </div>
@@ -336,6 +359,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#hardware">VRAM</a>
           <a href="#quickstart">4 commands</a>
           <a href="#models">Models</a>
+          <a href="#cost">Cost</a>
           <a href="#settings">Settings</a>
           <a href="#agent">AI agent</a>
           <a href="#faq">FAQ</a>

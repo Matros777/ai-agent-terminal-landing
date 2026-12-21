@@ -83,6 +83,9 @@
       <div class="article-meta">
         <span>Обновлено 21.12.2026</span><span aria-hidden="true">·</span><span>~10 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>
       </div>
+      <div class="article-meta">
+        <span><strong>Что нового · 21.12.2026:</strong> гайд переведён на llama.cpp; добавлены Nemotron, Ministral 3 и лёгкие Gemma; 9 вопросов FAQ</span>
+      </div>
       <figure class="article-cover">
         <img src="/assets/local-llm-hero.gif" alt="Техническая иллюстрация: шесть GPU вокруг светящейся надписи LLM на тёмном фоне" width="960" height="540">
         <figcaption>Шесть GPU вокруг надписи LLM: локальная LLM работает на том железе, что уже есть.</figcaption>
@@ -99,6 +102,7 @@
         <a href="#quickstart">Запуск за 4 команды</a>
         <a href="#tools">llama.cpp, LM Studio, Ollama</a>
         <a href="#models">Какие модели</a>
+        <a href="#cost">Сколько стоит</a>
         <a href="#settings">Настройки и скорость</a>
         <a href="#agent">LLM → ИИ-агент</a>
         <a href="#problems">Проблемы и решения</a>
@@ -198,6 +202,22 @@ curl http://localhost:8080/v1/models</code></pre></div>
         </div>
         <p>Начните с самой маленькой модели, которая влезает в вашу карту, проверьте, что она пошла на GPU (см. лог <code>llama-server</code> ниже), и поднимайтесь выше только когда есть запас VRAM.</p>
 
+        <h2 id="cost">Сколько стоит локальная LLM</h2>
+        <p>Сама модель и <code>llama.cpp</code> бесплатны — платить нужно только за электричество. Экономика считается просто: по потреблению видеокарты и вашему тарифу.</p>
+        <div class="callout"><strong>Формула:</strong> кВт·ч/год = Вт × часы/день × 365 / 1000. <strong>Пример:</strong> 200 Вт × 2 часа в день = 146 кВт·ч/год; при тарифе 5 ₽/кВт·ч это ≈ 730 ₽ в год.</div>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Статья расходов</th><th>Локальная LLM</th><th>Облачная подписка</th></tr></thead>
+            <tbody>
+              <tr><td>Подписка</td><td>0 ₽</td><td>$20/мес = $240/год</td></tr>
+              <tr><td>Электричество</td><td>≈ 146 кВт·ч/год (≈ 730 ₽ при 5 ₽/кВт·ч)</td><td>0</td></tr>
+              <tr><td>Железо</td><td>то, что уже есть; если покупать — разово</td><td>0</td></tr>
+              <tr><td>Лимиты запросов</td><td>нет</td><td>есть, пока платишь</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Расчёт по электричеству — ориентир: тариф зависит от региона, потребление — от карты и от того, сколько часов она реально нагружена (в примере — 200 Вт и 2 часа в день). Если карта уже стоит в компьютере, локальная LLM не добавляет ни одного платежа за запросы; облачный чат по подписке $20/месяц стоит $240 в год. Цены и тарифы зависят от региона и даты.</p>
+
         <h2 id="settings">Настройки, которые меняют скорость</h2>
         <p>У <code>llama-server</code> всё управляется флагами командной строки:</p>
         <div class="article-table-wrap">
@@ -293,7 +313,10 @@ docker compose up -d --build</code></pre></div>
           <li><a href="/ru/mcp/">Что такое MCP-сервер и как его подключить</a> — браузер, память, git и удалённые инструменты для агента.</li>
           <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> — архитектура, инструменты и модель безопасности.</li>
         </ul>
-        <p style="margin:22px 0 0"><a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Проект на GitHub — github.com/Matros777/ai-agent-terminal <span class="arrow">↗</span></a></p>
+        <p style="margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-primary" href="/ru/#install">Установить AI Agent Terminal <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Проект на GitHub — github.com/Matros777/ai-agent-terminal <span class="arrow">↗</span></a>
+        </p>
         <div class="article-back">
           <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">←</span> На главную</a>
         </div>
@@ -336,6 +359,7 @@ docker compose up -d --build</code></pre></div>
           <a href="#hardware">VRAM</a>
           <a href="#quickstart">4 команды</a>
           <a href="#models">Модели</a>
+          <a href="#cost">Цена</a>
           <a href="#settings">Настройки</a>
           <a href="#agent">ИИ-агент</a>
           <a href="#faq">Вопросы и ответы</a>
