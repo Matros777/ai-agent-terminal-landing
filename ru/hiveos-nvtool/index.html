@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HiveOS nvtool: лок памяти 810 МГц на P106-100</title>
+  <meta name="description" content="HiveOS nvtool --setmem 810 на ферме с P106-100: как залочить память на 810 МГц, зачем DISPLAY=:0, почему LMEM слетает после смены Power Limit и как проверить лок и хешрейт.">
+  <meta name="keywords" content="hiveos nvtool, nvtool setmem 810, nvtool --clocksinfo, hiveos лок памяти, p106-100 лок памяти, hiveos nvidia-oc LMEM, nvidia oc failed x server is not running, nvtool display, hiveos разгон p106-100">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aiagentterminal.space/ru/hiveos-nvtool/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos-nvtool/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos-nvtool/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos-nvtool/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/hiveos-nvtool/">
+  <meta property="og:title" content="HiveOS nvtool: лок памяти 810 МГц на P106-100">
+  <meta property="og:description" content="Лок памяти P106-100 на 810 МГц через nvtool в HiveOS: команды, DISPLAY=:0, почему LMEM слетает после смены Power Limit, и как проверить лок.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/hiveos-nvtool.gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:alt" content="HiveOS nvtool — лок памяти 810 МГц на ферме с P106-100">
+  <meta property="article:published_time" content="2026-12-20T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-20T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HiveOS nvtool: лок памяти 810 МГц на P106-100">
+  <meta name="twitter:description" content="Лок памяти P106-100 на 810 МГц через nvtool в HiveOS: команды, DISPLAY=:0, почему LMEM слетает после смены Power Limit, и как проверить лок.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/hiveos-nvtool.gif">
+  <meta name="twitter:image:alt" content="HiveOS nvtool — лок памяти 810 МГц на ферме с P106-100">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/hiveos-nvtool/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><a href="/ru/hiveos/">Ollama на HiveOS</a><span aria-hidden="true">/</span><span>nvtool и лок памяти</span>
+      </nav>
+      <div class="kicker">HIVEOS · NVTOOL И РАЗГОН</div>
+      <h1>HiveOS nvtool: <span class="grad-text">лок памяти 810 МГц на P106-100</span></h1>
+      <p class="lead">На картах Pascal вроде P106-100 нет <code>nvidia-smi -lmc</code>, поэтому частота памяти лочится фирменным <code>nvtool</code> из HiveOS. Здесь — точные команды, зачем <code>nvtool</code> нужен <code>DISPLAY=:0</code>, почему лок исчезает после смены Power Limit, как проверить лок и хешрейт — и как не дать майнинговому и вычислительному профилям сломать друг друга.</p>
+      <div class="article-meta">
+        <span>Обновлено 20.12.2026</span><span aria-hidden="true">·</span><span>~7 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/hiveos/">Ollama на HiveOS: полный гайд</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/hiveos-nvtool.gif" alt="Техническая иллюстрация: шесть GPU вокруг лого Ollama — ферма P106-100 с локом памяти 810 МГц" width="960" height="540">
+        <figcaption>Шесть GPU вокруг лого Ollama: ферма P106-100, на которой мы лочим частоту памяти на 810 МГц для майнинга.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="Содержание">
+        <div class="toc-title">Содержание</div>
+        <a href="#why">Зачем nvtool</a>
+        <a href="#lock">Лок памяти 810 МГц</a>
+        <a href="#display">DISPLAY и systemd</a>
+        <a href="#config">nvidia-oc.conf</a>
+        <a href="#reset">Когда лок слетает</a>
+        <a href="#profiles">Майнинг ↔ compute</a>
+        <a href="#faq">Вопросы и ответы</a>
+        <a href="#next">Что дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">Наша ферма с HiveOS — это 3× P106-100 (6 ГБ, Pascal) на драйвере 550.142. На нашей ферме применяется лок частоты памяти на 810 МГц — опция для монет без нагрузки на память. Для GPU compute (локальные LLM) приходится снимать майнинговый разгон, а если лок включён — снимать и его, иначе CUDA-нагрузки падают с <code>Xid 13 Graphics SM Warp Exception</code> и <code>CUDA illegal memory access</code>. Здесь собрано всё, что мы узнали про <code>nvtool</code> и конфиг разгона в HiveOS. Если вам нужна именно установка Ollama — она в <a href="/ru/hiveos/">полном гайде по Ollama на HiveOS</a>.</p>
+
+        <h2 id="why">Зачем nvtool на Pascal</h2>
+        <ul>
+          <li><strong>Нет <code>nvidia-smi -lmc</code>.</strong> P106-100 (Pascal) не поддерживает лок частоты памяти через <code>nvidia-smi</code>. Работает только <code>nvtool</code> из HiveOS — он лежит в <code>/hive/sbin/nvtool</code>.</li>
+          <li><strong>Что это даёт майнингу.</strong> Лок памяти на 810 МГц на всех трёх картах поднял хешрейт фермы примерно с 132 MH/s до 144 MH/s — около 48 MH/s на P106-100 на нашем пуле и алгоритме.</li>
+          <li><strong>Что это делает с compute.</strong> Тот же лок роняет CUDA внутри <code>llama.cpp</code> (<code>Xid 13</code>, <code>CUDA illegal memory access</code> в <code>launch_mul_mat_q</code>). Поэтому лок — только в майнинговом профиле.</li>
+        </ul>
+
+        <h2 id="lock">Лок памяти на 810 МГц</h2>
+        <p>Примените лок и проверьте, что все три карты его видят:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo nvtool --setmem 810&#10;sudo nvtool --clocksinfo | grep -i 'mem clocks locked'">Копировать</button><pre><code>sudo nvtool --setmem 810
+sudo nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
+        <p>Ожидаемый вывод: <code>MEM CLOCKS LOCKED: 810 MHz</code> для каждого из трёх устройств. Через пару минут проверьте хешрейт:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="grep 'Average hashrate' /var/log/miner/srbminer/srbminer.log | tail -5">Копировать</button><pre><code>grep 'Average hashrate' /var/log/miner/srbminer/srbminer.log | tail -5</code></pre></div>
+        <p>Снять лок (обязательно перед CUDA-нагрузками вроде Ollama):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0">Копировать</button><pre><code>sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0</code></pre></div>
+
+        <h2 id="display">nvtool нужен DISPLAY — и systemd-юнита для него нет</h2>
+        <p><code>nvtool</code> общается с дисплей-сервером, поэтому без X11 <code>DISPLAY</code> падает — по той же причине HiveOS пишет <code>NVIDIA OC failed. X server is not running</code>, когда скрипт разгона запускается вне графической сессии. В SSH-сессии запускайте как <code>sudo DISPLAY=:0 /hive/sbin/nvtool …</code>; в локальной консоли HiveOS <code>DISPLAY=:0</code> обычно уже задан. Сам скрипт разгона <code>/hive/sbin/nvidia-oc</code> тоже экспортирует <code>DISPLAY=":0"</code> именно поэтому.</p>
+        <p>Мы пробовали автоматизировать лок через systemd-сервис и таймер (<code>nvtool-memlock.service</code> / <code>.timer</code>). Не работает: юнит не получает дисплей, и лок не применяется. Оба файла удалены из <code>/etc/systemd/system/</code> — не воссоздавать; применяйте лок вручную.</p>
+
+        <h2 id="config">Конфиг разгона HiveOS: nvidia-oc.conf</h2>
+        <p>HiveOS хранит настройки NVIDIA в <code>/hive-config/nvidia-oc.conf</code> и применяет их через <code>/hive/sbin/nvidia-oc</code> (он работает с <code>LOWMEM=-3000</code>, <code>PILLMEM=-1000</code>, <code>export DISPLAY=":0"</code>). Наши рабочие значения на ферме с P106-100 выглядят так:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="CLOCK=&quot;250&quot;&#10;LMEM=&quot;810&quot;&#10;PLIMIT=&quot;65&quot;&#10;POWERMIZER=2">Копировать</button><pre><code>CLOCK="250"
+LMEM="810"
+PLIMIT="65"
+POWERMIZER=2</code></pre></div>
+        <p>Перед сессией GPU compute смещение частот убирается, а лок памяти снимается:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf">Копировать</button><pre><code>sudo cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)
+sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf</code></pre></div>
+        <p>При возврате майнингового профиля подставьте своё смещение вместо <code>250</code> — важно, чтобы значение в конфиге и применённое вами совпадали.</p>
+
+        <h2 id="reset">Когда лок слетает (и почему «вчера работало» ничего не значит)</h2>
+        <ol>
+          <li><strong>Смена Power Limit в веб-интерфейсе HiveOS</strong> перезаписывает <code>/hive-config/nvidia-oc.conf</code>: <code>CLOCK</code> возвращается, а <code>LMEM</code> становится пустым.</li>
+          <li><strong>Перезапуск майнера</strong> может сбросить лок памяти, даже если в конфиге он прописан.</li>
+        </ol>
+        <p>Поэтому после каждой смены Power Limit и каждого перезапуска майнера делайте полный цикл вручную:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="grep -E &quot;^CLOCK|^LMEM|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'&#10;grep 'Average hashrate' /var/log/miner/srbminer/srbminer.log | tail -5">Копировать</button><pre><code>grep -E "^CLOCK|^LMEM|^PLIMIT" /hive-config/nvidia-oc.conf
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
+sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'
+grep 'Average hashrate' /var/log/miner/srbminer/srbminer.log | tail -5</code></pre></div>
+        <p>Если <code>LMEM</code> в конфиге пустой — пропишите <code>LMEM="810"</code> обратно: HiveOS может применить конфиг сама, и лучше, чтобы в файле уже стояло правильное значение. Затем примените лок вручную и убедитесь в <code>MEM CLOCKS LOCKED 810</code> на каждой карте и хешрейте ~144 MH/s.</p>
+
+        <h2 id="profiles">Переключение между майнингом и GPU compute</h2>
+        <div class="callout"><strong>Золотое правило:</strong> майнинговый разгон должен быть снят до любой CUDA-нагрузки; лок памяти 810 МГц, если он включён, — тоже. Иначе <code>llama.cpp</code> падает с <code>Xid 13</code> / <code>CUDA illegal memory access</code>.</div>
+        <p><strong>В вычислительный профиль</strong> (установка Ollama, <code>start.sh</code> и подключение по LAN — в <a href="/ru/hiveos/">полном гайде по Ollama на HiveOS</a>):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="sudo /hive/bin/miner stop&#10;sleep 3&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;grep -E &quot;^CLOCK|^PLIMIT&quot; /hive-config/nvidia-oc.conf&#10;screen -dmS ollama /home/user/ollama/start.sh">Копировать</button><pre><code>sudo /hive/bin/miner stop
+sleep 3
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+sudo sed -i 's/^CLOCK=.*/CLOCK=""/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+grep -E "^CLOCK|^PLIMIT" /hive-config/nvidia-oc.conf
+screen -dmS ollama /home/user/ollama/start.sh</code></pre></div>
+        <p><strong>Обратно в майнинг:</strong></p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="screen -S ollama -X quit 2&gt;/dev/null || true&#10;sudo pkill -9 -f &quot;ollama serve&quot; 2&gt;/dev/null || true&#10;sudo pkill -9 -f &quot;llama-server&quot; 2&gt;/dev/null || true&#10;sleep 2&#10;sudo sed -i 's/^CLOCK=.*/CLOCK=&quot;250&quot;/' /hive-config/nvidia-oc.conf&#10;sudo /hive/sbin/nvidia-oc&#10;sudo /hive/bin/miner start&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810&#10;sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'">Копировать</button><pre><code>screen -S ollama -X quit 2&gt;/dev/null || true
+sudo pkill -9 -f "ollama serve" 2&gt;/dev/null || true
+sudo pkill -9 -f "llama-server" 2&gt;/dev/null || true
+sleep 2
+sudo sed -i 's/^CLOCK=.*/CLOCK="250"/' /hive-config/nvidia-oc.conf
+sudo /hive/sbin/nvidia-oc
+sudo /hive/bin/miner start
+sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810
+sudo DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i 'mem clocks locked'</code></pre></div>
+        <p>Держите эти блоки под рукой: майнинговый разгон и лок памяти никогда не должны оставаться включёнными при старте CUDA-нагрузки.</p>
+
+        <h2 id="faq">Вопросы и ответы по nvtool</h2>
+        <details class="faq">
+          <summary>Как залочить память на 810 МГц на P106-100 в HiveOS?</summary>
+          <div class="faq-a">Выполните sudo nvtool --setmem 810, затем проверьте sudo nvtool --clocksinfo: все три устройства должны показать MEM CLOCKS LOCKED: 810 MHz. В SSH-сессии используйте sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810 — nvtool нужен X11-дисплей. nvidia-smi -lmc на P106-100 не работает.</div>
+        </details>
+        <details class="faq">
+          <summary>Почему HiveOS пишет «NVIDIA OC failed. X server is not running» или nvtool не открывает дисплей?</summary>
+          <div class="faq-a">nvtool и скрипт разгона HiveOS общаются с X-сервером, поэтому без DISPLAY они падают. Экспортируйте DISPLAY=:0 в шелле (сам скрипт /hive/sbin/nvidia-oc экспортирует DISPLAY=:0) и убедитесь, что X на ферме запущен. systemd-сервис или таймер для лока памяти не работает по той же причине — он был удалён, ставьте лок вручную.</div>
+        </details>
+        <details class="faq">
+          <summary>Почему LMEM пропал из nvidia-oc.conf после смены Power Limit?</summary>
+          <div class="faq-a">HiveOS перезаписывает /hive-config/nvidia-oc.conf при смене Power Limit в веб-интерфейсе (CLOCK возвращается, LMEM очищается), а перезапуск майнера тоже может сбросить лок памяти. После каждой смены Power Limit или перезапуска майнера пропишите LMEM=810 обратно, если он пуст, примените sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810 вручную, проверьте MEM CLOCKS LOCKED 810 на всех картах и хешрейт.</div>
+        </details>
+        <details class="faq">
+          <summary>Насколько лок памяти помогает майнингу?</summary>
+          <div class="faq-a">На нашей ферме 3× P106-100 лок памяти на 810 МГц поднял хешрейт примерно с 132 MH/s до 144 MH/s — около 48 MH/s на карту.</div>
+        </details>
+        <details class="faq">
+          <summary>Нужно ли снимать лок памяти перед запуском локальных ИИ-моделей?</summary>
+          <div class="faq-a">Да. Из-за майнингового разгона (а если включён лок памяти 810 МГц — и из-за него) llama.cpp падает внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Остановите майнер, обнулите CLOCK в /hive-config/nvidia-oc.conf и, если лок включён, снимите его (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0); чтобы вернуться к майнингу — остановите сервер модели и верните CLOCK (и лок 810 МГц, если вы его используете).</div>
+        </details>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/hiveos/">Ollama на HiveOS: полный гайд по установке</a> — start.sh, screen, контекст 131072, подключение по LAN и все проблемы, с которыми мы столкнулись.</li>
+          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker: пошаговый гайд</a> — подключение агента и настройка моделей для видеокарты 4 ГБ.</li>
+          <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> — архитектура, инструменты и безопасность.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/hiveos/"><span class="arr" aria-hidden="true">←</span> Назад: Ollama на HiveOS</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/ollama/">Гайд по Ollama</a>
+          <a href="/ru/hiveos/">Ollama на HiveOS</a>
+          <a href="/ru/hiveos-nvtool/">HiveOS nvtool: лок памяти</a>
+          <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/telegram/">Гайд по Telegram-боту</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На странице</div>
+          <a href="#lock">Лок 810 МГц</a>
+          <a href="#display">DISPLAY</a>
+          <a href="#config">nvidia-oc.conf</a>
+          <a href="#reset">Сброс лока</a>
+          <a href="#profiles">Профили</a>
+          <a href="#faq">Вопросы и ответы</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "HiveOS nvtool: лок памяти 810 МГц на P106-100",
+      "description": "Как залочить память P106-100 на 810 МГц через nvtool в HiveOS: команды и проверка --clocksinfo, зачем nvtool нужен DISPLAY=:0 и почему не работает systemd-юнит, почему LMEM слетает после смены Power Limit или перезапуска майнера, и как переключаться между майнинговым и вычислительным профилями без Xid 13 и CUDA illegal memory access.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/hiveos-nvtool/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/hiveos-nvtool/",
+      "image": "https://aiagentterminal.space/assets/hiveos-nvtool.gif",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/ru/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Docker (Linux, macOS, Windows)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://aiagentterminal.space/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ollama на HiveOS",
+          "item": "https://aiagentterminal.space/ru/hiveos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HiveOS nvtool: лок памяти",
+          "item": "https://aiagentterminal.space/ru/hiveos-nvtool/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как залочить память на 810 МГц на P106-100 в HiveOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Выполните sudo nvtool --setmem 810, затем проверьте sudo nvtool --clocksinfo: все три устройства должны показать MEM CLOCKS LOCKED: 810 MHz. В SSH-сессии используйте sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810 — nvtool нужен X11-дисплей. nvidia-smi -lmc на P106-100 не работает."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему HiveOS пишет NVIDIA OC failed. X server is not running или nvtool не открывает дисплей?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "nvtool и скрипт разгона HiveOS общаются с X-сервером, поэтому без DISPLAY они падают. Экспортируйте DISPLAY=:0 в шелле (сам скрипт /hive/sbin/nvidia-oc экспортирует DISPLAY=:0) и убедитесь, что X на ферме запущен. systemd-сервис или таймер для лока памяти не работает по той же причине — он был удалён, ставьте лок вручную."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему LMEM пропал из nvidia-oc.conf после смены Power Limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HiveOS перезаписывает /hive-config/nvidia-oc.conf при смене Power Limit в веб-интерфейсе (CLOCK возвращается, LMEM очищается), а перезапуск майнера тоже может сбросить лок памяти. После каждой смены Power Limit или перезапуска майнера пропишите LMEM=810 обратно, если он пуст, примените sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 810 вручную, проверьте MEM CLOCKS LOCKED 810 на всех картах и хешрейт."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Насколько лок памяти помогает майнингу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На нашей ферме 3× P106-100 лок памяти на 810 МГц поднял хешрейт примерно с 132 MH/s до 144 MH/s — около 48 MH/s на карту."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли снимать лок памяти перед запуском локальных ИИ-моделей?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Из-за майнингового разгона (а если включён лок памяти 810 МГц — и из-за него) llama.cpp падает внутри launch_mul_mat_q с Xid 13 Graphics SM Warp Exception и CUDA illegal memory access. Остановите майнер, обнулите CLOCK в /hive-config/nvidia-oc.conf и, если лок включён, снимите его (sudo DISPLAY=:0 /hive/sbin/nvtool --setmem 0); чтобы вернуться к майнингу — остановите сервер модели и верните CLOCK (и лок 810 МГц, если вы его используете)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261221a"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>
