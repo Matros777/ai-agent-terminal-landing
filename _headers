@@ -1,10 +1,9 @@
 /*
   X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://aiagentsdirectory.com https://mc.yandex.ru https://mc.yandex.com https://yandex.ru; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://mc.yandex.ru https://static.cloudflareinsights.com; object-src 'none'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://cloudflareinsights.com; frame-src 'self' https://mc.yandex.ru; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://aiagentsdirectory.com https://mc.yandex.ru https://mc.yandex.com https://yandex.ru; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://mc.yandex.ru https://static.cloudflareinsights.com; object-src 'none'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://cloudflareinsights.com; frame-src 'self' https://mc.yandex.ru; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://yandex.ru https://*.yandex.ru https://metrika.yandex.ru
 
 /assets/*.webp
   Cache-Control: public, max-age=31536000, immutable
