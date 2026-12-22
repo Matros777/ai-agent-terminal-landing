@@ -1,54 +1,98 @@
 {
   "name": "AI Agent Terminal Tools",
-  "total": 35,
+  "total": 36,
   "categories": [
     {
       "id": "shell_files",
       "name": "Shell & files",
-      "count": 7,
-      "tools": ["shell", "read_file", "write_file", "edit_file", "list_dir", "search_text", "glob"]
+      "count": 8,
+      "tools": [
+        "shell",
+        "read_file",
+        "write_file",
+        "edit_file",
+        "list_dir",
+        "search_text",
+        "glob",
+        "file_info"
+      ]
     },
     {
       "id": "web_search",
       "name": "Web & search",
       "count": 6,
-      "tools": ["web_fetch", "http_get", "exa_search", "news_search", "crypto_news", "semantic_core"]
+      "tools": [
+        "web_fetch",
+        "http_get",
+        "exa_search",
+        "news_search",
+        "crypto_news",
+        "semantic_core"
+      ]
     },
     {
       "id": "crypto",
       "name": "Crypto · BTC Observer",
       "count": 5,
-      "tools": ["btc_price", "btc_report", "btc_klines", "btc_etf", "btc_forecast"]
+      "tools": [
+        "btc_price",
+        "btc_report",
+        "btc_klines",
+        "btc_etf",
+        "btc_forecast"
+      ]
     },
     {
       "id": "media",
       "name": "Media & art",
       "count": 2,
-      "tools": ["generate_image", "art_search"]
+      "tools": [
+        "generate_image",
+        "art_search"
+      ]
     },
     {
       "id": "memory",
       "name": "Memory & history",
       "count": 4,
-      "tools": ["remember", "recall", "forget", "chat_history"]
+      "tools": [
+        "remember",
+        "recall",
+        "forget",
+        "chat_history"
+      ]
     },
     {
       "id": "git_tunnel",
       "name": "Git & tunnel",
       "count": 4,
-      "tools": ["git_status", "git_diff", "git_commit", "ssh_tunnel"]
+      "tools": [
+        "git_status",
+        "git_diff",
+        "git_commit",
+        "ssh_tunnel"
+      ]
     },
     {
       "id": "utilities",
       "name": "Utilities",
       "count": 2,
-      "tools": ["datetime", "calculate"]
+      "tools": [
+        "datetime",
+        "calculate"
+      ]
     },
     {
       "id": "mcp_skills_cron",
       "name": "MCP, skills, cron",
       "count": 5,
-      "tools": ["propose_mcp", "remove_mcp", "skills_list", "skill_view", "cronjob_manage"]
+      "tools": [
+        "propose_mcp",
+        "remove_mcp",
+        "skills_list",
+        "skill_view",
+        "cronjob_manage"
+      ]
     }
   ]
 }

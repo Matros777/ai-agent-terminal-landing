@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Локальная LLM на своём ПК: запуск за 4 команды (2026)</title>
-  <meta name="description" content="Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3) и как дать ей 35 инструментов.">
+  <meta name="description" content="Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3) и как дать ей 36 инструментов.">
   <meta name="keywords" content="локальная llm, локальная llm на пк, запуск локальной llm, llama.cpp, llama-server, gguf, как запустить llm локально, локальная llm vram, лучшие локальные llm 2026, qwen 3.5, gemma, nemotron, ministral 3, локальная llm без видеокарты, локальная llm агент">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -20,7 +20,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/local-llm/">
   <meta property="og:title" content="Локальная LLM на своём ПК: запуск за 4 команды (2026)">
-  <meta property="og:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 35 инструментов.">
+  <meta property="og:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 36 инструментов.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta property="og:image:width" content="960">
   <meta property="og:image:height" content="540">
@@ -30,7 +30,7 @@
   <meta property="article:modified_time" content="2026-12-21T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Локальная LLM на своём ПК: запуск за 4 команды (2026)">
-  <meta name="twitter:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 35 инструментов.">
+  <meta name="twitter:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 36 инструментов.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta name="twitter:image:alt" content="Шесть GPU вокруг светящейся надписи LLM на тёмном фоне">
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -79,7 +79,7 @@
       </nav>
       <div class="kicker">ЛОКАЛЬНАЯ LLM · НА СВОЁМ ПК</div>
       <h1>Локальная LLM на своём ПК: <span class="grad-text">запуск за 4 команды</span></h1>
-      <p class="lead"><strong>Локальная LLM</strong> — это языковая модель (Qwen, Gemma, Nemotron, Ministral, Llama), которая работает на вашей машине: без API-ключа, подписки и отправки данных наружу. Здесь — что это такое, сколько нужно VRAM, как запустить любую GGUF-модель через <code>llama.cpp</code> (<code>llama-server</code>) за четыре команды, какие модели влезают сегодня — и как подключить модель к AI Agent Terminal, чтобы у неё было 35 инструментов, а не только чат.</p>
+      <p class="lead"><strong>Локальная LLM</strong> — это языковая модель (Qwen, Gemma, Nemotron, Ministral, Llama), которая работает на вашей машине: без API-ключа, подписки и отправки данных наружу. Здесь — что это такое, сколько нужно VRAM, как запустить любую GGUF-модель через <code>llama.cpp</code> (<code>llama-server</code>) за четыре команды, какие модели влезают сегодня — и как подключить модель к AI Agent Terminal, чтобы у неё было 36 инструментов, а не только чат.</p>
       <div class="article-meta">
         <span>Обновлено 21.12.2026</span><span aria-hidden="true">·</span><span>~10 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>
       </div>
@@ -112,7 +112,7 @@
 
       <article class="article">
 
-        <p class="article-intro"><strong>Коротко:</strong> скачайте готовый GGUF-файл модели (Qwen 3.5, лёгкие Gemma, Nemotron, Ministral 3), соберите <code>llama.cpp</code> и запустите <code>llama-server</code> — OpenAI-совместимый API поднимется на <code>http://localhost:8080/v1</code>. Локальная LLM — это языковая модель, которая работает на вашей машине: без API-ключа, облака и оплаты за каждый токен. Дальше: что это такое, сколько нужно VRAM, четыре команды, выбор моделей, настройки, меняющие скорость, и как превратить модель в ИИ-агента с 35 инструментами. (Если хочется готового «всё-в-одном» с реестром моделей — ему посвящён отдельный гайд <a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>.)</p>
+        <p class="article-intro"><strong>Коротко:</strong> скачайте готовый GGUF-файл модели (Qwen 3.5, лёгкие Gemma, Nemotron, Ministral 3), соберите <code>llama.cpp</code> и запустите <code>llama-server</code> — OpenAI-совместимый API поднимется на <code>http://localhost:8080/v1</code>. Локальная LLM — это языковая модель, которая работает на вашей машине: без API-ключа, облака и оплаты за каждый токен. Дальше: что это такое, сколько нужно VRAM, четыре команды, выбор моделей, настройки, меняющие скорость, и как превратить модель в ИИ-агента с 36 инструментами. (Если хочется готового «всё-в-одном» с реестром моделей — ему посвящён отдельный гайд <a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>.)</p>
 
         <h2 id="what">Что такое локальная LLM</h2>
         <p><strong>Локальная LLM</strong> (большая языковая модель) — это текстовая модель (Qwen, Gemma, Nemotron, Ministral, Llama, DeepSeek), веса которой лежат на вашем компьютере и выполняются на вашей же видеокарте или процессоре. Сервер загружает модель в память и отдаёт её как OpenAI-совместимый API: у <code>llama-server</code> это <code>http://localhost:8080/v1</code>, у Ollama — порт 11434. Никаких аккаунтов, подписок и запросов, уходящих с машины.</p>
@@ -244,13 +244,13 @@ curl http://localhost:8080/v1/models</code></pre></div>
   --host 0.0.0.0 --port 8080</code></pre></div>
         <p>Как проверить, что модель реально на GPU: в логе <code>llama-server</code> при старте видно, сколько слоёв выгружено (offloaded layers) и сколько занимает KV-кэш. Если слоёв на GPU 0 или мало — уменьшайте модель/квантование и контекст. Квантование: <code>Q4_K_M</code> — баланс по умолчанию; <code>Q8_0</code> ближе к оригиналу при примерно вдвое большем размере; <code>Q2</code>/<code>Q3</code> заметно хуже — берите их, только когда больше ничего не влезает.</p>
 
-        <h2 id="agent">От локальной LLM к ИИ-агенту с 35 инструментами</h2>
-        <p>Локальная LLM сама по себе отвечает на вопросы в чате. Агент с инструментами делает работу: выполняет команды в shell, читает и пишет файлы, открывает страницы в настоящем браузере, проверяет git, хранит долгосрочную память, отвечает в Telegram и запускает задачи по расписанию. <a href="/ru/">AI Agent Terminal</a> — это self-hosted агент в одном Docker-контейнере: 35 встроенных инструментов, MCP-серверы, Playwright, Telegram-бот и cron, — и он работает с вашим <code>llama-server</code>.</p>
+        <h2 id="agent">От локальной LLM к ИИ-агенту с 36 инструментами</h2>
+        <p>Локальная LLM сама по себе отвечает на вопросы в чате. Агент с инструментами делает работу: выполняет команды в shell, читает и пишет файлы, открывает страницы в настоящем браузере, проверяет git, хранит долгосрочную память, отвечает в Telegram и запускает задачи по расписанию. <a href="/ru/">AI Agent Terminal</a> — это self-hosted агент в одном Docker-контейнере: 36 встроенных инструментов, MCP-серверы, Playwright, Telegram-бот и cron, — и он работает с вашим <code>llama-server</code>.</p>
         <p>В <strong>Настройки → Провайдеры</strong> добавьте OpenAI-совместимый провайдер (llama.cpp): base URL <code>http://host.docker.internal:8080/v1</code> (Docker Desktop) или <code>http://&lt;ip-фермы&gt;:8080/v1</code> по локальной сети, API-ключ — любая строка, например <code>local</code>. Затем выберите модель в селекторе рядом с полем ввода.</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 docker compose up -d --build</code></pre></div>
-        <p>Файлы конфигурации создавать не нужно: после запуска контейнера откройте <code>http://localhost:8020</code> и укажите <strong>один ключ модели</strong> в <strong>Настройках → Провайдеры</strong> — чат и все 35 инструментов сразу заработают. Файл <code>.env</code> нужен только для CLI-версии (<code>python3 cli.py</code> — запуск из исходников без веб-интерфейса).</p>
+        <p>Файлы конфигурации создавать не нужно: после запуска контейнера откройте <code>http://localhost:8020</code> и укажите <strong>один ключ модели</strong> в <strong>Настройках → Провайдеры</strong> — чат и все 36 инструментов сразу заработают. Файл <code>.env</code> нужен только для CLI-версии (<code>python3 cli.py</code> — запуск из исходников без веб-интерфейса).</p>
         <p>После этого откройте <code>http://localhost:8020</code>. Пошаговый разбор — в гайде <a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>; майнинг-ферма в роли сервера модели — в <a href="/ru/hiveos/">Ollama на HiveOS</a>.</p>
 
         <h2 id="problems">Частые проблемы и решения</h2>
@@ -304,7 +304,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Может ли локальная LLM использовать инструменты?</summary>
-          <div class="faq-a">Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 35 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020.</div>
+          <div class="faq-a">Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 36 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020.</div>
         </details>
 
         <h2 id="next">Что почитать дальше</h2>
@@ -335,7 +335,7 @@ docker compose up -d --build</code></pre></div>
           <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
           <span class="word">AI AGENT <span>TERMINAL</span></span>
         </div>
-        <p>Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -381,7 +381,7 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Локальная LLM на своём ПК: запуск за 4 команды (2026)",
-      "description": "Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3), настройки скорости, частые проблемы и как превратить модель в ИИ-агента с 35 инструментами.",
+      "description": "Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3), настройки скорости, частые проблемы и как превратить модель в ИИ-агента с 36 инструментами.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/local-llm/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/local-llm/",
@@ -494,7 +494,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Может ли локальная LLM использовать инструменты?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 35 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020."
+            "text": "Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 36 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020."
           }
         }
       ]

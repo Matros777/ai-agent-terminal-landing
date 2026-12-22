@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "AI Agent Terminal",
   "slug": "ai-agent-terminal",
-  "version": "0.1.27",
-  "description": "Self-hosted AI agent in one Docker container: 35 built-in tools, MCP servers, Playwright browser, Telegram bot, cron tasks and skills. Local-first. Runs on Ollama and any OpenAI-compatible provider. No telemetry.",
-  "description_ru": "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и skills. Работает с Ollama и любым OpenAI-совместимым провайдером. Без телеметрии.",
+  "version": "0.1.28",
+  "description": "Self-hosted AI agent in one Docker container: 36 built-in tools, MCP servers, Playwright browser, Telegram bot, cron tasks and skills. Local-first. Runs on Ollama and any OpenAI-compatible provider. No telemetry.",
+  "description_ru": "Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот, cron и skills. Работает с Ollama и любым OpenAI-совместимым провайдером. Без телеметрии.",
   "license": "AGPL-3.0",
   "homepage": "https://aiagentterminal.space",
   "repository": "https://github.com/Matros777/ai-agent-terminal",
@@ -22,13 +22,13 @@
     "one_liner": "git clone https://github.com/Matros777/ai-agent-terminal.git && cd ai-agent-terminal && cp .env.example .env && docker compose up -d --build"
   },
   "features": [
-    "35 built-in tools out of the box",
+    "36 built-in tools out of the box",
     "MCP servers (stdio + streamable HTTP) with presets",
     "Playwright MCP preinstalled (headless Chromium)",
     "Telegram bot (text, photos, voice) + cron reports",
     "Skills system (markdown recipes)",
     "Local models: Ollama, LM Studio, vLLM, llama.cpp — 7–8B models run on 16 GB RAM without a GPU",
-    "Latest release v0.1.27: one-click verified self-update (SSH-signed SHA256SUMS checked offline, no GitHub API), compact collapsible tool-call bar, matte black UI (#000000 / #141414), smarter recovery after a failed tool call, Windows one-click installer, games hub",
+    "Latest release v0.1.28: file tools upgrade (36 built-in tools) - read_file line ranges and encoding auto-detect (UTF-8/BOM/cp1251), write_file append + unified diff preview, edit_file batch edits (atomic), new file_info tool; plus one-click verified self-update (offline SSH-signed SHA256SUMS check), compact collapsible tool-call bar, matte black UI, smarter recovery after a failed tool call",
     "Any OpenAI-compatible provider",
     "Workspace isolation + sandbox user by default",
     "PWA + English / Russian interface",
@@ -36,7 +36,7 @@
     "Telegram bot guide and public API page (EN/RU)"
   ],
   "tools": {
-    "total": 35,
+    "total": 36,
     "categories": {
       "shell_files": [
         "shell",
@@ -45,7 +45,8 @@
         "edit_file",
         "list_dir",
         "search_text",
-        "glob"
+        "glob",
+        "file_info"
       ],
       "web_search": [
         "web_fetch",
@@ -133,7 +134,7 @@
       "gpu": "disabled",
       "os": "Linux Mint 21.1",
       "install_seconds": 833.6,
-      "note": "all 35 tools, file tools and shell work with one free ASI1 key; no local models"
+      "note": "all 36 tools, file tools and shell work with one free ASI1 key; no local models"
     },
     {
       "machine": "Laptop with NVIDIA RTX 3050 4 GB",
@@ -174,8 +175,8 @@
       "slug": "telegram",
       "en": "https://aiagentterminal.space/telegram/",
       "ru": "https://aiagentterminal.space/ru/telegram/",
-      "title_en": "Telegram AI agent: your self-hosted bot with 35 tools",
-      "title_ru": "ИИ-агент в Telegram: свой бот с 35 инструментами"
+      "title_en": "Telegram AI agent: your self-hosted bot with 36 tools",
+      "title_ru": "ИИ-агент в Telegram: свой бот с 36 инструментами"
     }
   ],
   "pages": [
