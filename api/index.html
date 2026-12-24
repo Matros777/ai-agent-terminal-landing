@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Agent Terminal Public API: JSON, OpenAPI 3.1 and llms.txt</title>
-  <meta name="description" content="Public discovery API of AI Agent Terminal: JSON project info, 36 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
+  <meta name="description" content="Public discovery API of AI Agent Terminal: JSON project info, 37 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
   <meta name="keywords" content="ai agent terminal api, public api ai agent, ai agent tools json, openapi ai agent, llms.txt, discovery api, machine readable ai agent, ai agent terminal openapi, ai agent terminal json">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/api/">
   <meta property="og:title" content="AI Agent Terminal Public API: JSON, OpenAPI 3.1 and llms.txt">
-  <meta property="og:description" content="Public discovery API of AI Agent Terminal: JSON project info, 36 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
+  <meta property="og:description" content="Public discovery API of AI Agent Terminal: JSON project info, 37 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Agent Terminal Public API: JSON, OpenAPI 3.1 and llms.txt">
-  <meta name="twitter:description" content="Public discovery API of AI Agent Terminal: JSON project info, 36 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
+  <meta name="twitter:description" content="Public discovery API of AI Agent Terminal: JSON project info, 37 tools list, OpenAPI 3.1, llms.txt, sitemap and robots — read-only, no key, CORS open.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
   <meta name="twitter:image:alt" content="AI Agent Terminal — public API and machine-readable data">
 
@@ -83,7 +83,7 @@
       </nav>
       <div class="kicker">PUBLIC API</div>
       <h1>Public API and machine-readable data <span class="grad-text">for crawlers and AI agents</span></h1>
-      <p class="lead">aiagentterminal.space exposes a small, static, read-only discovery API: project info, the list of 36 built-in tools, an OpenAPI 3.1 description, llms.txt, sitemap and robots. No key, no account, CORS open — and nothing to install to read it.</p>
+      <p class="lead">aiagentterminal.space exposes a small, static, read-only discovery API: project info, the list of 37 built-in tools, an OpenAPI 3.1 description, llms.txt, sitemap and robots. No key, no account, CORS open — and nothing to install to read it.</p>
       <div class="article-meta">
         <span>Updated 19 Dec 2026</span><span aria-hidden="true">·</span><span>~4 min read</span><span aria-hidden="true">·</span><a href="#endpoints">Endpoints</a>
       </div>
@@ -115,7 +115,7 @@
         <p>The discovery API answers three questions in a machine-readable way:</p>
         <ul>
           <li><strong>What is AI Agent Terminal?</strong> — <code>/api/info</code> returns features, install commands, providers, security flags, hardware tests, guides and links.</li>
-          <li><strong>What can the agent do?</strong> — <code>/api/tools</code> lists all 36 built-in tools grouped by category.</li>
+          <li><strong>What can the agent do?</strong> — <code>/api/tools</code> lists all 37 built-in tools grouped by category.</li>
           <li><strong>How is this site described?</strong> — <code>/openapi.json</code>, <code>/llms.txt</code>, <code>/sitemap.xml</code>, <code>/robots.txt</code> and <code>/.well-known/ai-plugin.json</code>.</li>
         </ul>
         <div class="callout">This is <strong>not</strong> a hosted AI service and <strong>not</strong> the local agent's own HTTP interface. The agent runs on your machine after installation at <code>http://localhost:8020</code> and is protected by a login session — it is never exposed on <code>aiagentterminal.space</code>.</div>
@@ -127,8 +127,8 @@
           <table class="article-table">
             <thead><tr><th>URL</th><th>Format</th><th>What it returns</th></tr></thead>
             <tbody>
-              <tr><td><code>/api/info</code> <span style="color:var(--dim)">(→ <code>/api/info.json</code>)</span></td><td>JSON</td><td>Project information: version, descriptions in EN and RU, license, repository, install commands, features, 36 tools by category, providers, security flags, hardware tests, guides and pages</td></tr>
-              <tr><td><code>/api/tools</code> <span style="color:var(--dim)">(→ <code>/api/tools.json</code>)</span></td><td>JSON</td><td>All 36 built-in tools in 8 categories with counts</td></tr>
+              <tr><td><code>/api/info</code> <span style="color:var(--dim)">(→ <code>/api/info.json</code>)</span></td><td>JSON</td><td>Project information: version, descriptions in EN and RU, license, repository, install commands, features, 37 tools by category, providers, security flags, hardware tests, guides and pages</td></tr>
+              <tr><td><code>/api/tools</code> <span style="color:var(--dim)">(→ <code>/api/tools.json</code>)</span></td><td>JSON</td><td>All 37 built-in tools in 9 categories with counts</td></tr>
               <tr><td><code>/openapi.json</code></td><td>OpenAPI 3.1</td><td>Machine-readable description of this public API</td></tr>
               <tr><td><code>/llms.txt</code></td><td>text/plain</td><td>Short project summary, key facts, endpoints and page list for LLMs and AI crawlers</td></tr>
               <tr><td><code>/sitemap.xml</code></td><td>XML</td><td>Every indexable page with <code>hreflang</code> alternates (en, ru, x-default) and lastmod dates</td></tr>
@@ -152,8 +152,8 @@
               <tr><td><code>description</code>, <code>description_ru</code></td><td>One-paragraph description in English and Russian</td></tr>
               <tr><td><code>license</code>, <code>homepage</code>, <code>repository</code></td><td>AGPL-3.0, site URL and GitHub repository</td></tr>
               <tr><td><code>install</code></td><td>Docker install method, the four commands, UI URL after install and a one-liner</td></tr>
-              <tr><td><code>features</code></td><td>Feature list: 36 tools, MCP, Playwright, Telegram bot, local models, security, i18n and more</td></tr>
-              <tr><td><code>tools</code></td><td>Total count (36) and tools grouped by category</td></tr>
+              <tr><td><code>features</code></td><td>Feature list: 37 tools, MCP, Playwright, Telegram bot, local models, security, i18n and more</td></tr>
+              <tr><td><code>tools</code></td><td>Total count (37) and tools grouped by category</td></tr>
               <tr><td><code>providers</code></td><td>Supported providers: Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1, any OpenAI-compatible</td></tr>
               <tr><td><code>security</code></td><td>Flags: workspace-only, shell isolation on, full access off by default</td></tr>
               <tr><td><code>hardware_tests</code></td><td>Real test machines: Intel N97 mini-PC, old laptop with 2.2 GB RAM, RTX 3050 4 GB laptop</td></tr>
@@ -163,14 +163,14 @@
           </table>
         </div>
 
-        <h2 id="tools">Tools list JSON — <code>/api/tools</code>: 36 built-in tools</h2>
-        <p>The response lists all <strong>36 built-in tools</strong> in 8 categories:</p>
-                <h3>36 tools in 8 categories</h3>
+        <h2 id="tools">Tools list JSON — <code>/api/tools</code>: 37 built-in tools</h2>
+        <p>The response lists all <strong>37 built-in tools</strong> in 9 categories:</p>
+                <h3>37 tools in 9 categories</h3>
 <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Category</th><th>Count</th><th>Tools</th></tr></thead>
             <tbody>
-              <tr><td><code>shell_files</code></td><td>7</td><td><code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code></td></tr>
+              <tr><td><code>shell_files</code></td><td>8</td><td><code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>, <code>file_info</code></td></tr>
               <tr><td><code>web_search</code></td><td>6</td><td><code>web_fetch</code>, <code>http_get</code>, <code>exa_search</code>, <code>news_search</code>, <code>crypto_news</code>, <code>semantic_core</code></td></tr>
               <tr><td><code>crypto</code></td><td>5</td><td><code>btc_price</code>, <code>btc_report</code>, <code>btc_klines</code>, <code>btc_etf</code>, <code>btc_forecast</code></td></tr>
               <tr><td><code>media</code></td><td>2</td><td><code>generate_image</code>, <code>art_search</code></td></tr>
@@ -178,6 +178,7 @@
               <tr><td><code>git_tunnel</code></td><td>4</td><td><code>git_status</code>, <code>git_diff</code>, <code>git_commit</code>, <code>ssh_tunnel</code></td></tr>
               <tr><td><code>utilities</code></td><td>2</td><td><code>datetime</code>, <code>calculate</code></td></tr>
               <tr><td><code>mcp_skills_cron</code></td><td>5</td><td><code>propose_mcp</code>, <code>remove_mcp</code>, <code>skills_list</code>, <code>skill_view</code>, <code>cronjob_manage</code></td></tr>
+              <tr><td><code>browser</code></td><td>1</td><td><code>browser</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -225,7 +226,7 @@ docker compose up -d --build</code></pre></div>
         <h2 id="faq">Public API FAQ</h2>
         <details class="faq">
           <summary>Is there a public API for AI Agent Terminal?</summary>
-          <div class="faq-a">Yes — a static, read-only discovery API: /api/info (JSON project info), /api/tools (list of 36 built-in tools), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml and /robots.txt. No key, no account, CORS open.</div>
+          <div class="faq-a">Yes — a static, read-only discovery API: /api/info (JSON project info), /api/tools (list of 37 built-in tools), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml and /robots.txt. No key, no account, CORS open.</div>
         </details>
         <details class="faq">
           <summary>Does the API require an API key or an account?</summary>
@@ -236,8 +237,8 @@ docker compose up -d --build</code></pre></div>
           <div class="faq-a">No. /api/info describes the project. The installed agent runs its own HTTP interface at http://localhost:8020 on your machine, protected by a login session, and it is never exposed on aiagentterminal.space.</div>
         </details>
         <details class="faq">
-          <summary>How do I get the list of 36 tools as JSON?</summary>
-          <div class="faq-a">GET https://aiagentterminal.space/api/tools (or /api/tools.json). The response lists all 36 tools in 8 categories: shell_files, web_search, crypto, media, memory, git_tunnel, utilities and mcp_skills_cron.</div>
+          <summary>How do I get the list of 37 tools as JSON?</summary>
+          <div class="faq-a">GET https://aiagentterminal.space/api/tools (or /api/tools.json). The response lists all 37 tools in 9 categories: shell_files, web_search, crypto, media, memory, git_tunnel, utilities, mcp_skills_cron and browser.</div>
         </details>
         <details class="faq">
           <summary>What is llms.txt on this site?</summary>
@@ -254,8 +255,8 @@ docker compose up -d --build</code></pre></div>
 
         <h2 id="next">What to read next</h2>
         <ul>
-          <li><a href="/how-it-works/">How AI Agent Terminal works</a> — the agent loop, 36 tools, security model and updates.</li>
-          <li><a href="/telegram/">Telegram bot guide</a> — the same agent and 36 tools in your messenger.</li>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> — the agent loop, 37 tools, security model and updates.</li>
+          <li><a href="/telegram/">Telegram bot guide</a> — the same agent and 37 tools in your messenger.</li>
           <li><a href="/mcp/">What is an MCP server and how to connect one</a> — extend the agent with external tools.</li>
           <li><a href="/ollama/">Ollama + local AI agent in Docker: step-by-step guide</a> — fully local models behind the agent.</li>
         </ul>
@@ -276,7 +277,7 @@ docker compose up -d --build</code></pre></div>
           <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
           <span class="word">AI AGENT <span>TERMINAL</span></span>
         </div>
-        <p>A local AI agent in one Docker container: 36 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -298,7 +299,7 @@ docker compose up -d --build</code></pre></div>
           <div class="t">On this page</div>
           <a href="#endpoints">Endpoints</a>
           <a href="#info">Project info</a>
-          <a href="#tools">36 tools</a>
+          <a href="#tools">37 tools</a>
           <a href="#openapi">OpenAPI</a>
           <a href="#examples">Quick start</a>
           <a href="#faq">API FAQ</a>
@@ -319,7 +320,7 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Public API and machine-readable data for crawlers and AI agents",
-      "description": "Public read-only discovery API of AI Agent Terminal: JSON project info, the list of 36 built-in tools, OpenAPI 3.1, llms.txt, sitemap and robots. No key, CORS open.",
+      "description": "Public read-only discovery API of AI Agent Terminal: JSON project info, the list of 37 built-in tools, OpenAPI 3.1, llms.txt, sitemap and robots. No key, CORS open.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/api/",
       "mainEntityOfPage": "https://aiagentterminal.space/api/",
@@ -368,7 +369,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Is there a public API for AI Agent Terminal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — a static, read-only discovery API: /api/info (JSON project info), /api/tools (list of 36 built-in tools), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml and /robots.txt. No key, no account, CORS open."
+            "text": "Yes — a static, read-only discovery API: /api/info (JSON project info), /api/tools (list of 37 built-in tools), /openapi.json (OpenAPI 3.1), /llms.txt, /sitemap.xml and /robots.txt. No key, no account, CORS open."
           }
         },
         {
@@ -389,10 +390,10 @@ docker compose up -d --build</code></pre></div>
         },
         {
           "@type": "Question",
-          "name": "How do I get the list of 36 tools as JSON?",
+          "name": "How do I get the list of 37 tools as JSON?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "GET https://aiagentterminal.space/api/tools (or /api/tools.json). The response lists all 36 tools in 8 categories: shell_files, web_search, crypto, media, memory, git_tunnel, utilities and mcp_skills_cron."
+            "text": "GET https://aiagentterminal.space/api/tools (or /api/tools.json). The response lists all 37 tools in 9 categories: shell_files, web_search, crypto, media, memory, git_tunnel, utilities, mcp_skills_cron and browser."
           }
         },
         {

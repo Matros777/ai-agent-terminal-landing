@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Agent Terminal — Public Discovery API",
-    "description": "Machine-readable description of the AI Agent Terminal project for crawlers and AI agents: project info, guides (Ollama, MCP servers, Ollama on HiveOS, Telegram bot — EN/RU), 36 tools, hardware tests, links and a human-readable API overview at /api/ (EN) and /ru/api/ (RU).",
-    "version": "0.1.49",
+    "description": "Machine-readable description of the AI Agent Terminal project for crawlers and AI agents: project info, guides (Ollama, MCP servers, Ollama on HiveOS, Telegram bot — EN/RU), 37 tools, hardware tests, links and a human-readable API overview at /api/ (EN) and /ru/api/ (RU).",
+    "version": "0.1.50",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://www.gnu.org/licenses/agpl-3.0.html"
@@ -36,7 +36,7 @@
     "/api/tools": {
       "get": {
         "summary": "List of built-in tools",
-        "description": "Categorized list of all 36 built-in tools.",
+        "description": "Categorized list of all 37 built-in tools.",
         "responses": {
           "200": {
             "description": "Tools list",

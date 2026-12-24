@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Local LLM on your PC: run it in 4 commands (2026)</title>
-  <meta name="description" content="What a local LLM is, how much VRAM it needs (4–16 GB), how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit (Qwen 3.5, Gemma, Nemotron, Ministral 3) and how to give it 36 tools.">
+  <meta name="description" content="What a local LLM is, how much VRAM it needs (4–16 GB), how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit (Qwen 3.5, Gemma, Nemotron, Ministral 3) and how to give it 37 tools.">
   <meta name="keywords" content="local llm, local llm on pc, run local llm, llama.cpp, llama-server, gguf, how to run llm locally, local llm vram, best local llm 2026, qwen 3.5, gemma, nemotron, ministral 3, local llm without gpu, local llm agent, self-hosted llm">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -20,7 +20,7 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/local-llm/">
   <meta property="og:title" content="Local LLM on your PC: run it in 4 commands (2026)">
-  <meta property="og:description" content="What a local LLM is, how much VRAM it needs, how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit and how to give it 36 tools.">
+  <meta property="og:description" content="What a local LLM is, how much VRAM it needs, how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit and how to give it 37 tools.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta property="og:image:width" content="960">
   <meta property="og:image:height" content="540">
@@ -30,7 +30,7 @@
   <meta property="article:modified_time" content="2026-12-21T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Local LLM on your PC: run it in 4 commands (2026)">
-  <meta name="twitter:description" content="What a local LLM is, how much VRAM it needs, how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit and how to give it 36 tools.">
+  <meta name="twitter:description" content="What a local LLM is, how much VRAM it needs, how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit and how to give it 37 tools.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta name="twitter:image:alt" content="Six GPUs around the glowing LLM mark on a dark background">
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -79,7 +79,7 @@
       </nav>
       <div class="kicker">LOCAL LLM · ON YOUR OWN PC</div>
       <h1>Local LLM on your PC: <span class="grad-text">run it in 4 commands</span></h1>
-      <p class="lead">A <strong>local LLM</strong> is a language model (Qwen, Gemma, Nemotron, Ministral, Llama) that runs on your own machine: no API key, no subscription, nothing leaving the host. This guide covers what it is, how much VRAM it needs, how to run any GGUF model with <code>llama.cpp</code> (<code>llama-server</code>) in four commands, which models fit today — and how to connect it to AI Agent Terminal so the model gets 36 tools instead of just answering in a chat.</p>
+      <p class="lead">A <strong>local LLM</strong> is a language model (Qwen, Gemma, Nemotron, Ministral, Llama) that runs on your own machine: no API key, no subscription, nothing leaving the host. This guide covers what it is, how much VRAM it needs, how to run any GGUF model with <code>llama.cpp</code> (<code>llama-server</code>) in four commands, which models fit today — and how to connect it to AI Agent Terminal so the model gets 37 tools instead of just answering in a chat.</p>
       <div class="article-meta">
         <span>Updated 21 Dec 2026</span><span aria-hidden="true">·</span><span>~10 min read</span><span aria-hidden="true">·</span><a href="/ollama/">Ollama + local AI agent in Docker</a>
       </div>
@@ -112,7 +112,7 @@
 
       <article class="article">
 
-        <p class="article-intro"><strong>Short answer:</strong> download a ready GGUF model file (Qwen 3.5, light Gemma, Nemotron, Ministral 3), build <code>llama.cpp</code> and start <code>llama-server</code> — the OpenAI-compatible API comes up at <code>http://localhost:8080/v1</code>. A local LLM is a language model that runs on your own machine: no API key, no cloud, no per-token bill. Below: what it is, how much VRAM it needs, the four commands, which models fit, the settings that change speed, and how to turn the model into an AI agent with 36 tools. (Want a ready-made “all-in-one” with a model registry? That has its own guide: <a href="/ollama/">Ollama + local AI agent in Docker</a>.)</p>
+        <p class="article-intro"><strong>Short answer:</strong> download a ready GGUF model file (Qwen 3.5, light Gemma, Nemotron, Ministral 3), build <code>llama.cpp</code> and start <code>llama-server</code> — the OpenAI-compatible API comes up at <code>http://localhost:8080/v1</code>. A local LLM is a language model that runs on your own machine: no API key, no cloud, no per-token bill. Below: what it is, how much VRAM it needs, the four commands, which models fit, the settings that change speed, and how to turn the model into an AI agent with 37 tools. (Want a ready-made “all-in-one” with a model registry? That has its own guide: <a href="/ollama/">Ollama + local AI agent in Docker</a>.)</p>
 
         <h2 id="what">What a local LLM is</h2>
         <p>A <strong>local LLM</strong> (large language model) is a text model — Qwen, Gemma, Nemotron, Ministral, Llama, DeepSeek — whose weights sit on your computer and are executed by your own GPU or CPU. The server loads the model into memory and exposes it as an OpenAI-compatible API: <code>llama-server</code> listens on <code>http://localhost:8080/v1</code>, Ollama on port 11434. No account, no subscription, no prompts leaving the machine.</p>
@@ -244,13 +244,13 @@ curl http://localhost:8080/v1/models</code></pre></div>
   --host 0.0.0.0 --port 8080</code></pre></div>
         <p>To check that the model really runs on the GPU: the <code>llama-server</code> startup log shows how many layers were offloaded and how much memory the KV cache takes. If few or zero layers went to the GPU, use a smaller model or quantisation and a smaller context. Quantisation: <code>Q4_K_M</code> is the default balance; <code>Q8_0</code> is closer to the original at roughly double the size; <code>Q2</code>/<code>Q3</code> are noticeably worse — use them only when nothing else fits.</p>
 
-        <h2 id="agent">From a local LLM to an AI agent with 36 tools</h2>
-        <p>A local LLM on its own answers questions in a chat. An agent with tools does the work: runs shell commands, reads and writes files, opens pages in a real browser, checks git, keeps long-term memory, replies in Telegram and runs scheduled tasks. <a href="/">AI Agent Terminal</a> is a self-hosted agent in one Docker container — 36 built-in tools, MCP servers, Playwright, a Telegram bot and cron — and it works with your <code>llama-server</code>.</p>
+        <h2 id="agent">From a local LLM to an AI agent with 37 tools</h2>
+        <p>A local LLM on its own answers questions in a chat. An agent with tools does the work: runs shell commands, reads and writes files, opens pages in a real browser, checks git, keeps long-term memory, replies in Telegram and runs scheduled tasks. <a href="/">AI Agent Terminal</a> is a self-hosted agent in one Docker container — 37 built-in tools, MCP servers, Playwright, a Telegram bot and cron — and it works with your <code>llama-server</code>.</p>
         <p>In <strong>Settings → Providers</strong> add an OpenAI-compatible provider (llama.cpp): base URL <code>http://host.docker.internal:8080/v1</code> (Docker Desktop) or <code>http://&lt;rig-ip&gt;:8080/v1</code> over the LAN, API key — any string, e.g. <code>local</code>. Then pick the model in the selector next to the input.</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 docker compose up -d --build</code></pre></div>
-        <p>No config files to create: after the container starts, open <code>http://localhost:8020</code> and add <strong>one model key</strong> in <strong>Settings → Providers</strong> — the chat and all 36 tools work right away. A <code>.env</code> file is only needed for the CLI version (<code>python3 cli.py</code>, run from source without the web interface).</p>
+        <p>No config files to create: after the container starts, open <code>http://localhost:8020</code> and add <strong>one model key</strong> in <strong>Settings → Providers</strong> — the chat and all 37 tools work right away. A <code>.env</code> file is only needed for the CLI version (<code>python3 cli.py</code>, run from source without the web interface).</p>
         <p>Then open <code>http://localhost:8020</code>. A step-by-step walkthrough is in the <a href="/ollama/">Ollama + AI agent guide</a>; a mining rig as the model server is covered in <a href="/hiveos/">Ollama on HiveOS</a>.</p>
 
         <h2 id="problems">Common problems and fixes</h2>
@@ -304,7 +304,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Can a local LLM use tools?</summary>
-          <div class="faq-a">Yes. AI Agent Terminal connects to llama-server over an OpenAI-compatible API and gives the model 36 built-in tools - shell, files, web, a real browser, memory, cron, Telegram and MCP servers - in one Docker container. Install with four commands and open http://localhost:8020.</div>
+          <div class="faq-a">Yes. AI Agent Terminal connects to llama-server over an OpenAI-compatible API and gives the model 37 built-in tools - shell, files, web, a real browser, memory, cron, Telegram and MCP servers - in one Docker container. Install with four commands and open http://localhost:8020.</div>
         </details>
 
         <h2 id="next">What to read next</h2>
@@ -335,7 +335,7 @@ docker compose up -d --build</code></pre></div>
           <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
           <span class="word">AI AGENT <span>TERMINAL</span></span>
         </div>
-        <p>A local AI agent in one Docker container: 36 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -381,7 +381,7 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Local LLM on your PC: run it in 4 commands (2026)",
-      "description": "What a local LLM is, how much VRAM it needs (4-16 GB), how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit (Qwen 3.5, Gemma, Nemotron, Ministral 3), settings that change speed, common problems and fixes, and how to turn the model into an AI agent with 36 tools.",
+      "description": "What a local LLM is, how much VRAM it needs (4-16 GB), how to run a GGUF model with llama.cpp (llama-server) in 4 commands, which models fit (Qwen 3.5, Gemma, Nemotron, Ministral 3), settings that change speed, common problems and fixes, and how to turn the model into an AI agent with 37 tools.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/local-llm/",
       "mainEntityOfPage": "https://aiagentterminal.space/local-llm/",
@@ -494,7 +494,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Can a local LLM use tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. AI Agent Terminal connects to llama-server over an OpenAI-compatible API and gives the model 36 built-in tools - shell, files, web, a real browser, memory, cron, Telegram and MCP servers - in one Docker container. Install with four commands and open http://localhost:8020."
+            "text": "Yes. AI Agent Terminal connects to llama-server over an OpenAI-compatible API and gives the model 37 built-in tools - shell, files, web, a real browser, memory, cron, Telegram and MCP servers - in one Docker container. Install with four commands and open http://localhost:8020."
           }
         }
       ]

@@ -2,7 +2,7 @@
   "schema_version": "v1",
   "name_for_human": "AI Agent Terminal",
   "name_for_model": "ai_agent_terminal",
-  "description_for_human": "Self-hosted AI agent in one Docker container with 36 tools, MCP, Playwright, Telegram bot and cron. Local-first, open source. Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot and public API (EN/RU).",
+  "description_for_human": "Self-hosted AI agent in one Docker container with 37 tools, MCP, Playwright, Telegram bot and cron. Local-first, open source. Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot and public API (EN/RU).",
   "description_for_model": "Discovery information about the open-source self-hosted AI Agent Terminal project. Use for installation instructions, feature list, tools, hardware tests and links. Includes guides for Ollama, MCP servers, Ollama on HiveOS and the Telegram bot, plus the public API overview, in English and Russian. The agent itself runs locally via Docker.",
   "auth": {
     "type": "none"

@@ -1,6 +1,6 @@
 # AI Agent Terminal — landing
 
-Static bilingual landing for the **AI Agent Terminal** self-hosted AI agent (Docker, 36 tools, MCP, Playwright, Telegram bot, cron, Ollama).
+Static bilingual landing for the **AI Agent Terminal** self-hosted AI agent (Docker, 37 tools, MCP, Playwright, Telegram bot, cron, Ollama).
 English is the default at `/`, Russian at `/ru/`. Ready to deploy to **Cloudflare Workers Static Assets**.
 
 ## Structure
@@ -87,8 +87,8 @@ Directories and catalogues that track AI Agent Terminal:
 
 | | English (default `/`) | Russian (`/ru/`) |
 |---|---|---|
-| Title | `Self-Hosted AI Agent in Docker: 36 Tools, MCP, Telegram` (55) | `Локальный ИИ-агент в Docker — бесплатно, 36 инструментов` (56) |
-| Description | `Open-source self-hosted AI agent in one Docker container: 36 tools, MCP, Playwright, Telegram, cron. Runs on Ollama and local models. Install in 4 commands.` (156) | `Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот и cron. Работает с Ollama. Open source, установка в 4 команды.` (155) |
+| Title | `Self-Hosted AI Agent in Docker: 37 Tools, MCP, Telegram` (55) | `Локальный ИИ-агент в Docker — бесплатно, 37 инструментов` (56) |
+| Description | `Open-source self-hosted AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram, cron. Runs on Ollama and local models. Install in 4 commands.` (156) | `Локальный ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram-бот и cron. Работает с Ollama. Open source, установка в 4 команды.` (155) |
 | OG image | `assets/og.png` | `assets/og-ru.png` |
 | H1 | Local AI Agent in One Docker Container | Локальный ИИ-агент в одном Docker-контейнере |
 

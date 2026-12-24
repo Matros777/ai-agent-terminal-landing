@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Telegram AI Agent: Self-Hosted Bot with 36 Tools and Cron</title>
+  <title>Telegram AI Agent: Self-Hosted Bot with 37 Tools and Cron</title>
   <meta name="description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
   <meta name="keywords" content="telegram ai agent, self-hosted telegram bot, ai agent telegram bot, open source telegram ai agent, how to create telegram ai agent, telegram ai agent n8n, ollama telegram bot, telegram bot with local llm, telegram bot docker, telegram voice message ai, telegram bot cron reports, local ai agent telegram, self hosted telegram ai agent github">
   <meta name="author" content="Matros777">
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:url" content="https://aiagentterminal.space/telegram/">
-  <meta property="og:title" content="Telegram AI Agent: Self-Hosted Bot with 36 Tools and Cron">
+  <meta property="og:title" content="Telegram AI Agent: Self-Hosted Bot with 37 Tools and Cron">
   <meta property="og:description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-telegram.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <meta property="article:published_time" content="2026-12-19T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Telegram AI Agent: Self-Hosted Bot with 36 Tools and Cron">
+  <meta name="twitter:title" content="Telegram AI Agent: Self-Hosted Bot with 37 Tools and Cron">
   <meta name="twitter:description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-telegram.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — your self-hosted AI agent right in Telegram">
@@ -82,8 +82,8 @@
         <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>Telegram bot guide</span>
       </nav>
       <div class="kicker">TELEGRAM BOT GUIDE</div>
-      <h1>Telegram AI agent: your self-hosted bot <span class="grad-text">with 36 tools</span></h1>
-      <p class="lead">AI Agent Terminal already includes a Telegram bot: the same agent, 36 tools, memory and history — no domain, port forwarding or extra service. Connect @BotFather once and text your agent from any device: tasks in text, photos and voice, answers with images and live pages, and scheduled reports on time.</p>
+      <h1>Telegram AI agent: your self-hosted bot <span class="grad-text">with 37 tools</span></h1>
+      <p class="lead">AI Agent Terminal already includes a Telegram bot: the same agent, 37 tools, memory and history — no domain, port forwarding or extra service. Connect @BotFather once and text your agent from any device: tasks in text, photos and voice, answers with images and live pages, and scheduled reports on time.</p>
       <div class="article-meta">
         <span>Updated 19 Dec 2026</span><span aria-hidden="true">·</span><span>~10 min read</span><span aria-hidden="true">·</span><a href="/#install">Install in 4 commands</a>
       </div>
@@ -116,13 +116,13 @@
 
       <article class="article">
 
-        <p class="article-intro">A <strong>Telegram bot</strong> turns your self-hosted AI agent into a messenger contact. AI Agent Terminal is an open-source, self-hosted AI agent that runs as one Python process in a Docker container; the Telegram bot is part of that process — no extra service, no public domain and no port forwarding. You connect @BotFather once, paste the token and your chat ID in Settings, and the same agent with all <strong>36 tools</strong>, memory, skills, Playwright browser and cron is available from your phone.</p>
+        <p class="article-intro">A <strong>Telegram bot</strong> turns your self-hosted AI agent into a messenger contact. AI Agent Terminal is an open-source, self-hosted AI agent that runs as one Python process in a Docker container; the Telegram bot is part of that process — no extra service, no public domain and no port forwarding. You connect @BotFather once, paste the token and your chat ID in Settings, and the same agent with all <strong>37 tools</strong>, memory, skills, Playwright browser and cron is available from your phone.</p>
 
         <h2 id="why">Why run a self-hosted AI agent in Telegram</h2>
         <p>Telegram is already installed on your phone and desktop. Instead of exposing the web UI to the internet, you let the bot talk to Telegram itself: the container makes outgoing requests (long polling), so it works behind NAT on a home server, a mini-PC or a laptop.</p>
         <ul>
           <li><strong>Works from anywhere without a domain.</strong> No reverse proxy, no SSL certificate, no open ports — the bot connects out to Telegram and receives your messages.</li>
-          <li><strong>The same agent, not a cut-down bot.</strong> Every message runs the same loop with the same 36 tools: web search, shell, files, Playwright browser, BTC analytics, SEO research, image generation, MCP servers, skills and memory.</li>
+          <li><strong>The same agent, not a cut-down bot.</strong> Every message runs the same loop with the same 37 tools: web search, shell, files, Playwright browser, BTC analytics, SEO research, image generation, MCP servers, skills and memory.</li>
           <li><strong>One history.</strong> Each Telegram conversation is saved in the web UI History with a <strong>Telegram</strong> badge — open the laptop later and see what the agent did for you from the phone.</li>
           <li><strong>Your keys and data stay on your server.</strong> The bot uses your local <code>data/</code> volume, your providers and your models — including local Ollama models.</li>
           <li><strong>Only you can use it.</strong> The bot accepts messages from the single owner chat ID configured in Settings; everyone else gets “This bot is private.”</li>
@@ -135,7 +135,7 @@
               <tr><td>Network</td><td>Local only by default</td><td>Outgoing connection from the container — no ports to open</td></tr>
               <tr><td>Input</td><td>Text, files, images for vision</td><td>Text, photos (vision), voice messages (speech recognition), image documents</td></tr>
               <tr><td>Output</td><td>Chat, files, live preview, images</td><td>Formatted Markdown, photos, GIF, video, audio, live preview links</td></tr>
-              <tr><td>Tools and history</td><td>All 36 tools</td><td>The same 36 tools, same history with a Telegram badge</td></tr>
+              <tr><td>Tools and history</td><td>All 37 tools</td><td>The same 37 tools, same history with a Telegram badge</td></tr>
             </tbody>
           </table>
         </div>
@@ -239,15 +239,15 @@
             <tbody>
               <tr><td>What it is</td><td>Ready self-hosted AI agent in one Docker container</td><td>Workflow automation builder with an AI Agent node</td><td>Personal AI assistant runtime you host yourself</td></tr>
               <tr><td>Telegram setup</td><td>4 Docker commands + @BotFather token and chat ID (about 2 minutes)</td><td>Install n8n, add Telegram Trigger, AI Agent and Send nodes, wire credentials</td><td>Install the runtime, configure skills and the Telegram channel</td></tr>
-              <tr><td>Tools out of the box</td><td>36 built-in tools, Playwright MCP preinstalled, MCP servers, memory, skills, cron</td><td>Nodes you add and connect yourself</td><td>Skills and plugins you add</td></tr>
+              <tr><td>Tools out of the box</td><td>37 built-in tools, Playwright MCP preinstalled, MCP servers, memory, skills, cron</td><td>Nodes you add and connect yourself</td><td>Skills and plugins you add</td></tr>
               <tr><td>Best fit</td><td>“I want a working AI agent in Telegram today”</td><td>“I already have workflows or a CRM to route into”</td><td>“A personal assistant I configure per skill”</td></tr>
             </tbody>
           </table>
         </div>
-        <p>An honest note: n8n is excellent when the bot is a triage layer over existing workflows — if you already run n8n, keep it. AI Agent Terminal is for the case where you want the agent itself, with 36 tools, a real browser, memory and a scheduler, talking to you in Telegram without assembling nodes.</p>
+        <p>An honest note: n8n is excellent when the bot is a triage layer over existing workflows — if you already run n8n, keep it. AI Agent Terminal is for the case where you want the agent itself, with 37 tools, a real browser, memory and a scheduler, talking to you in Telegram without assembling nodes.</p>
 
         <h2 id="ollama">Telegram bot with a local Ollama model</h2>
-        <p>The Telegram bot is just a channel to the same agent, and the agent is model-agnostic: connect Ollama and a local model answers your Telegram messages with the same 36 tools, memory and cron. No cloud API key is needed for inference — prompts and tool results stay on your machine, only Telegram messages travel through Telegram.</p>
+        <p>The Telegram bot is just a channel to the same agent, and the agent is model-agnostic: connect Ollama and a local model answers your Telegram messages with the same 37 tools, memory and cron. No cloud API key is needed for inference — prompts and tool results stay on your machine, only Telegram messages travel through Telegram.</p>
 
         <h3>Connect Ollama in 3 steps</h3>
         <ol>
@@ -292,11 +292,11 @@
         </details>
         <details class="faq">
           <summary>Can I run a Telegram AI agent with a local Ollama model?</summary>
-          <div class="faq-a">Yes. Connect Ollama in Settings → Providers → Ollama, select the model in Settings → Models, and the same bot answers with a local model — text, photos and voice tasks run with the same 36 tools. Setup details are in the Ollama guide.</div>
+          <div class="faq-a">Yes. Connect Ollama in Settings → Providers → Ollama, select the model in Settings → Models, and the same bot answers with a local model — text, photos and voice tasks run with the same 37 tools. Setup details are in the Ollama guide.</div>
         </details>
         <details class="faq">
           <summary>Is this a self-hosted alternative to n8n for a Telegram AI agent?</summary>
-          <div class="faq-a">n8n is a workflow builder: there you assemble Telegram, AI Agent and tool nodes yourself. AI Agent Terminal is a ready Docker container with 36 built-in tools, a Playwright browser, MCP servers, memory, skills and cron already wired — install it in four commands and connect @BotFather once.</div>
+          <div class="faq-a">n8n is a workflow builder: there you assemble Telegram, AI Agent and tool nodes yourself. AI Agent Terminal is a ready Docker container with 37 built-in tools, a Playwright browser, MCP servers, memory, skills and cron already wired — install it in four commands and connect @BotFather once.</div>
         </details>
         <details class="faq">
           <summary>Does the Telegram bot need a domain, port forwarding or a public IP?</summary>
@@ -369,7 +369,7 @@ docker compose up -d --build</code></pre></div>
           <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
           <span class="word">AI AGENT <span>TERMINAL</span></span>
         </div>
-        <p>A local AI agent in one Docker container: 36 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -410,7 +410,7 @@ docker compose up -d --build</code></pre></div>
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Telegram AI agent: your self-hosted bot with 36 tools",
+      "headline": "Telegram AI agent: your self-hosted bot with 37 tools",
       "description": "How to create a Telegram AI agent bot with an open-source self-hosted agent: @BotFather setup, owner chat ID, text, photos and voice messages, images, GIF, video, live pages, cron reports, n8n and OpenClaw comparison, Ollama local models and security.",
       "inLanguage": "en",
       "url": "https://aiagentterminal.space/telegram/",
@@ -468,7 +468,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Can I run a Telegram AI agent with a local Ollama model?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Connect Ollama in Settings → Providers → Ollama, select the model in Settings → Models, and the same bot answers with a local model — text, photos and voice tasks run with the same 36 tools. Setup details are in the Ollama guide."
+            "text": "Yes. Connect Ollama in Settings → Providers → Ollama, select the model in Settings → Models, and the same bot answers with a local model — text, photos and voice tasks run with the same 37 tools. Setup details are in the Ollama guide."
           }
         },
         {
@@ -476,7 +476,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Is this a self-hosted alternative to n8n for a Telegram AI agent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "n8n is a workflow builder: there you assemble Telegram, AI Agent and tool nodes yourself. AI Agent Terminal is a ready Docker container with 36 built-in tools, a Playwright browser, MCP servers, memory, skills and cron already wired — install it in four commands and connect @BotFather once."
+            "text": "n8n is a workflow builder: there you assemble Telegram, AI Agent and tool nodes yourself. AI Agent Terminal is a ready Docker container with 37 built-in tools, a Playwright browser, MCP servers, memory, skills and cron already wired — install it in four commands and connect @BotFather once."
           }
         },
         {

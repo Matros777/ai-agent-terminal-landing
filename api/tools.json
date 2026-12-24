@@ -1,6 +1,6 @@
 {
   "name": "AI Agent Terminal Tools",
-  "total": 36,
+  "total": 37,
   "categories": [
     {
       "id": "shell_files",
@@ -92,6 +92,14 @@
         "skills_list",
         "skill_view",
         "cronjob_manage"
+      ]
+    },
+    {
+      "id": "browser",
+      "name": "Browser (CDP)",
+      "count": 1,
+      "tools": [
+        "browser"
       ]
     }
   ]

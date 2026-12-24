@@ -113,7 +113,7 @@
 
       <article class="article">
 
-        <p class="article-intro"><strong>Ollama</strong> runs open language models on your own computer and serves them behind an OpenAI-compatible API. <strong>AI Agent Terminal</strong> can use that API as its brain: you keep all 36 built-in tools, memory, the Playwright browser, cron and Telegram, while every prompt is answered by a model on your hardware — no cloud key and no subscription. This guide covers the full path: install Ollama, pull a model, connect it to the Docker container, tune small models and fix the usual errors.</p>
+        <p class="article-intro"><strong>Ollama</strong> runs open language models on your own computer and serves them behind an OpenAI-compatible API. <strong>AI Agent Terminal</strong> can use that API as its brain: you keep all 37 built-in tools, memory, the Playwright browser, cron and Telegram, while every prompt is answered by a model on your hardware — no cloud key and no subscription. This guide covers the full path: install Ollama, pull a model, connect it to the Docker container, tune small models and fix the usual errors.</p>
 
         <h2 id="what">Why connect Ollama to a local AI agent in Docker</h2>
         <p>A local model removes the two usual dependencies of an AI agent: an API key and a monthly bill. Ollama downloads quantised open models, runs them on your CPU or GPU and exposes a <code>/v1</code> endpoint that speaks the same protocol as OpenAI. For the agent it is simply another provider — the same ReAct loop, tools and memory work exactly as with a cloud model.</p>
@@ -210,7 +210,7 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
             <tbody>
               <tr><td>NVIDIA RTX 3050 Laptop, 4 GB VRAM</td><td>Qwen 3.5 4B and other ≤ 4 GB models fully in VRAM; 7–9B models above 4 GB with partial CPU offload</td><td>Tested — local models work well; start with <code>qwen3.5:4b</code>; for 7–9B use 16 GB RAM or the HiveOS rig</td></tr>
               <tr><td>Intel N97 mini-PC, 16 GB RAM, CPU only</td><td>7–9B models at usable speed, 4B faster</td><td>The whole install including image build took ~314 seconds (~5 min)</td></tr>
-              <tr><td>Old laptop: AMD A4-3300M (2 cores), 2.2 GB RAM, no GPU</td><td>No local model fits; use a cloud key such as free ASI1</td><td>The agent still ran all 36 tools, file tools and shell; image build took 833.6 s (~14 min)</td></tr>
+              <tr><td>Old laptop: AMD A4-3300M (2 cores), 2.2 GB RAM, no GPU</td><td>No local model fits; use a cloud key such as free ASI1</td><td>The agent still ran all 37 tools, file tools and shell; image build took 833.6 s (~14 min)</td></tr>
             </tbody>
           </table>
         </div>
@@ -274,7 +274,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Can I run a local AI agent with Ollama without a GPU?</summary>
-          <div class="faq-a">Yes. On a mini-PC with an Intel N97 and 16 GB RAM, 7–8B models run on CPU. An extreme test on an old laptop with 2.2 GB RAM ran the agent with all 36 tools using a free cloud key, while local Ollama models need about 16 GB RAM.</div>
+          <div class="faq-a">Yes. On a mini-PC with an Intel N97 and 16 GB RAM, 7–8B models run on CPU. An extreme test on an old laptop with 2.2 GB RAM ran the agent with all 37 tools using a free cloud key, while local Ollama models need about 16 GB RAM.</div>
         </details>
         <details class="faq">
           <summary>Which Ollama model fits a 4 GB GPU?</summary>
@@ -302,7 +302,7 @@ docker compose up -d --build</code></pre></div>
           <li><a href="/telegram/">Telegram bot guide: your self-hosted AI agent in Telegram</a> — @BotFather setup, voice and photo tasks, scheduled reports.</li>
           <li><a href="/hiveos/">Ollama on HiveOS: running local models on a mining rig</a> — overclock rules, start.sh, screen and LAN connection.</li>
           <li><a href="/mcp/">What is an MCP server and how to connect one</a> — give the agent a browser, memory, filesystem, git or remote tools.</li>
-          <li><a href="/how-it-works/">How AI Agent Terminal works</a> — the agent loop, 36 tools, security model and honest limitations.</li>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> — the agent loop, 37 tools, security model and honest limitations.</li>
           <li><a href="/#models">Local models on the main page</a> — the short version for the impatient.</li>
         </ul>
         <div class="article-back">
@@ -322,7 +322,7 @@ docker compose up -d --build</code></pre></div>
           <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
           <span class="word">AI AGENT <span>TERMINAL</span></span>
         </div>
-        <p>A local AI agent in one Docker container: 36 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -424,7 +424,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Can I run a local AI agent with Ollama without a GPU?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. On a mini-PC with an Intel N97 and 16 GB RAM, 7–8B models run on CPU. An extreme test on an old laptop with 2.2 GB RAM ran the agent with all 36 tools using a free cloud key, while local Ollama models need about 16 GB RAM."
+            "text": "Yes. On a mini-PC with an Intel N97 and 16 GB RAM, 7–8B models run on CPU. An extreme test on an old laptop with 2.2 GB RAM ran the agent with all 37 tools using a free cloud key, while local Ollama models need about 16 GB RAM."
           }
         },
         {

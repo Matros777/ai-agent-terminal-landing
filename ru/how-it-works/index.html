@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Как работает локальный ИИ-агент: устройство и архитектура</title>
-  <meta name="description" content="Как устроен локальный ИИ-агент: цикл ReAct, 36 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
+  <meta name="description" content="Как устроен локальный ИИ-агент: цикл ReAct, 37 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
   <meta name="keywords" content="как работает локальный ии агент, устройство self-hosted ии агента, цикл react простыми словами, ии агент в docker, ии агент ollama, mcp сервер как работает, лёгкий ии агент, ии агент без облака, как ии агент использует инструменты">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/how-it-works/">
   <meta property="og:title" content="Как работает локальный ИИ-агент: устройство и архитектура">
-  <meta property="og:description" content="Как устроен локальный ИИ-агент: цикл ReAct, 36 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
+  <meta property="og:description" content="Как устроен локальный ИИ-агент: цикл ReAct, 37 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Как работает локальный ИИ-агент: устройство и архитектура">
-  <meta name="twitter:description" content="Как устроен локальный ИИ-агент: цикл ReAct, 36 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
+  <meta name="twitter:description" content="Как устроен локальный ИИ-агент: цикл ReAct, 37 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
   <meta name="twitter:image:alt" content="AI Agent Terminal — как работает локальный ИИ-агент в одном Docker-контейнере">
 
@@ -88,7 +88,7 @@
         <span>Обновлено 17.12.2026</span><span aria-hidden="true">·</span><span>~7 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
       </div>
       <figure class="article-cover">
-        <img src="/assets/terminal-install.gif" alt="Демонстрация AI Agent Terminal: git clone, docker compose up, загрузка 36 инструментов, вызов btc_price и сохранение отчёта в workspace" width="960" height="600">
+        <img src="/assets/terminal-install.gif" alt="Демонстрация AI Agent Terminal: git clone, docker compose up, загрузка 37 инструментов, вызов btc_price и сохранение отчёта в workspace" width="960" height="600">
         <figcaption>Четыре команды, один контейнер — дальше агент сам вызывает инструменты и сохраняет результат в вашу рабочую папку.</figcaption>
       </figure>
     </div>
@@ -100,7 +100,7 @@
         <div class="toc-title">Содержание</div>
         <a href="#inside">Что внутри контейнера</a>
         <a href="#loop">Цикл работы агента</a>
-        <a href="#tools">36 встроенных инструментов</a>
+        <a href="#tools">37 встроенных инструментов</a>
         <a href="#mcp">MCP и браузер</a>
         <a href="#models">Облачные и локальные модели</a>
         <a href="#memory">Чаты, память, cron, Telegram</a>
@@ -138,7 +138,7 @@
         </div>
         <p>Цикл виден прямо в интерфейсе: каждый вызов инструмента показывается шагом с аргументами и результатом, а под готовым сообщением видно, какая модель отвечала и сколько токенов в тексте самого сообщения (полный расход запроса — в подсказке при наведении).</p>
 
-        <h2 id="tools">36 встроенных инструментов — уже подключены</h2>
+        <h2 id="tools">37 встроенных инструментов — уже подключены</h2>
         <p>Инструменты — это обычные функции Python с описаниями для модели и проверками прав. Из коробки их 36 в восьми группах:</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -174,7 +174,7 @@
           <li><strong>16 ГБ RAM и CPU достаточно</strong> для моделей 7–8B через Ollama (например, <code>qwen2.5:7b</code>); 3–4B отвечают быстрее. GPU ускоряет, но не обязателен.</li>
           <li><strong>Небольшие модели работают надёжно</strong> с коротким контекстом (<code>ctx 2–16</code>), меньшим лимитом шагов и меньшим числом инструментов — всё переключается в интерфейсе.</li>
           <li><strong>Ориентир:</strong> на мини-ПК с Intel N97 и 16 ГБ RAM установка вместе со сборкой образа заняла около 314 секунд.</li>
-          <li><strong>Крайний тест — старый ноутбук:</strong> Linux Mint 21.1, AMD A4-3300M (2 ядра, 0.8–1.9 ГГц), 2.2 ГБ RAM (785 МБ свободно, 2 ГБ swap), GPU отключён. Образ собирался 833.6 с (~14 мин); затем агент отработал все 36 инструментов, файловые инструменты и shell с одним бесплатным ключом ASI1. Локальные модели Ollama в 2.2 ГБ RAM не помещаются — это сценарий с облачным ключом; моделям 7–8B нужно около 16 ГБ RAM.</li>
+          <li><strong>Крайний тест — старый ноутбук:</strong> Linux Mint 21.1, AMD A4-3300M (2 ядра, 0.8–1.9 ГГц), 2.2 ГБ RAM (785 МБ свободно, 2 ГБ swap), GPU отключён. Образ собирался 833.6 с (~14 мин); затем агент отработал все 37 инструментов, файловые инструменты и shell с одним бесплатным ключом ASI1. Локальные модели Ollama в 2.2 ГБ RAM не помещаются — это сценарий с облачным ключом; моделям 7–8B нужно около 16 ГБ RAM.</li>
         </ul>
         <p>Две крайние точки, один контейнер: ~314 с на мини-ПК Intel N97 с 16 ГБ RAM и 833.6 с на старом ноутбуке выше — после сборки оба стартуют без пересборки.</p>
 
@@ -203,7 +203,7 @@
             <thead><tr><th></th><th>Облачные агенты</th><th>Фреймворки</th><th>AI Agent Terminal</th></tr></thead>
             <tbody>
               <tr><td>Данные и ключи</td><td>На серверах провайдера</td><td>У вас, но собирать всё самому</td><td>На вашей машине — SQLite и Docker-тома</td></tr>
-              <tr><td>Инструменты</td><td>Что входит в тариф</td><td>Ищете или пишете интеграции</td><td>36 встроенных, подключены и описаны модели</td></tr>
+              <tr><td>Инструменты</td><td>Что входит в тариф</td><td>Ищете или пишете интеграции</td><td>37 встроенных, подключены и описаны модели</td></tr>
               <tr><td>Браузер и MCP</td><td>Редко и с лимитами</td><td>Настраивать вручную</td><td>Playwright MCP предустановлен + MCP stdio/HTTP и пресеты</td></tr>
               <tr><td>Telegram и cron</td><td>Платные надстройки</td><td>Писать код</td><td>Бот и отчёты по расписанию уже в комплекте</td></tr>
               <tr><td>Локальные модели</td><td>Практически нет</td><td>Можно через обёртки</td><td>Ollama, LM Studio, vLLM, llama.cpp, любой OpenAI API</td></tr>
@@ -227,13 +227,13 @@
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 docker compose up -d --build</code></pre></div>
-        <p>Файлы конфигурации создавать не нужно: после запуска контейнера откройте <code>http://localhost:8020</code> и укажите <strong>один ключ модели</strong> в <strong>Настройках → Провайдеры</strong> — чат и все 36 инструментов сразу заработают. Файл <code>.env</code> нужен только для CLI-версии (<code>python3 cli.py</code> — запуск из исходников без веб-интерфейса).</p>
+        <p>Файлы конфигурации создавать не нужно: после запуска контейнера откройте <code>http://localhost:8020</code> и укажите <strong>один ключ модели</strong> в <strong>Настройках → Провайдеры</strong> — чат и все 37 инструментов сразу заработают. Файл <code>.env</code> нужен только для CLI-версии (<code>python3 cli.py</code> — запуск из исходников без веб-интерфейса).</p>
         <div class="article-cta">
           <a class="btn btn-primary" href="/ru/#install">Установить за 4 команды <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="/ru/#faq">Читать FAQ</a>
           <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">↗</span></a>
         </div>
-        <p class="article-note">Ещё сравниваете варианты? В <a href="/ru/#compare">таблице сравнения</a> — облачные агенты и фреймворки, а в разделе <a href="/ru/#tools">36 инструментов</a> перечислены все встроенные возможности с описаниями.</p>
+        <p class="article-note">Ещё сравниваете варианты? В <a href="/ru/#compare">таблице сравнения</a> — облачные агенты и фреймворки, а в разделе <a href="/ru/#tools">37 инструментов</a> перечислены все встроенные возможности с описаниями.</p>
 
         <h2 id="update">Как правильно обновлять (переустанавливать не нужно)</h2>
         <p>Обновление — это не новая установка: не нужно скачивать новый установщик, новый архив или новый контейнер вручную. Ваша существующая установка обновляется на месте — проект забирает свежий код и пересобирает свой контейнер с той же конфигурацией:</p>
@@ -275,7 +275,7 @@ docker compose up -d --build</code></pre></div>
           <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
           <span class="word">AI AGENT <span>TERMINAL</span></span>
         </div>
-        <p>Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -299,7 +299,7 @@ docker compose up -d --build</code></pre></div>
           <div class="t">Статья</div>
           <a href="#inside">Внутри контейнера</a>
           <a href="#loop">Цикл агента</a>
-          <a href="#tools">36 инструментов</a>
+          <a href="#tools">37 инструментов</a>
           <a href="#security">Безопасность</a>
         </div>
       </div>
@@ -318,7 +318,7 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Как работает локальный ИИ-агент: устройство AI Agent Terminal",
-      "description": "Как устроен локальный ИИ-агент под капотом: цикл ReAct, 36 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.",
+      "description": "Как устроен локальный ИИ-агент под капотом: цикл ReAct, 37 встроенных инструментов, MCP, Ollama, Telegram-бот и изолированный shell в одном лёгком Docker-контейнере.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/how-it-works/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/how-it-works/",
