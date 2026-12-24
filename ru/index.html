@@ -81,7 +81,7 @@
     <div class="wrap">
       <div class="kicker">SELF-HOSTED AI AGENT · DOCKER · OPEN SOURCE</div>
       <h1>Локальный ИИ-агент <span class="grad-text">в одном Docker-контейнере</span></h1>
-      <p class="lead">AI Agent Terminal — готовый self-hosted ИИ-агент, а не фреймворк для сборки. 36 реальных инструментов из коробки: MCP-серверы, браузер Playwright, Telegram-бот и задачи по расписанию. Работает с Ollama и слабыми локальными моделями — GPU не нужен; ключи, чаты и данные остаются на вашей машине.</p>
+      <p class="lead">AI Agent Terminal — готовый self-hosted ИИ-агент, а не фреймворк для сборки. 37 реальных инструментов из коробки: MCP-серверы, браузер Playwright, Telegram-бот и задачи по расписанию. Работает с Ollama и слабыми локальными моделями — GPU не нужен; ключи, чаты и данные остаются на вашей машине.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#install">Установить за 4 команды</a>
         <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub проекта <span class="arrow">↗</span></a>
@@ -108,7 +108,7 @@
   <div class="stats-wrap">
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><div class="num cy">36</div><div class="lbl">инструментов</div></div>
+        <div class="stat"><div class="num cy">37</div><div class="lbl">инструментов</div></div>
         <div class="stat"><div class="num">1</div><div class="lbl">Docker-контейнер</div></div>
         <div class="stat"><div class="num">4</div><div class="lbl">команды до запуска</div></div>
         <div class="stat"><div class="num mg">0</div><div class="lbl">телеметрии</div></div>
@@ -286,6 +286,7 @@
         <div class="kicker">MCP &amp; PLAYWRIGHT</div>
         <h2>MCP-серверы и браузер Playwright</h2>
         <p class="lead">Расширяйте агента без переписывания кода: MCP-серверы добавляют инструменты через stdio или streamable HTTP, а headless Chromium в контейнере даёт 25 браузерных инструментов.</p>
+      <p class="tools-note">Кроме headless-браузера Playwright есть встроенный инструмент <code>browser</code> — настоящее видимое окно Chrome/Edge на твоём компьютере через хост-мост <code>AAT Bridge</code>: открыть страницы и вкладки, прочитать текст, выполнить JS, снять скриншот, кликнуть, ввести текст и нажать клавишу. В окне остаются твои логины и 2FA — выручает там, где headless ловит капчу. Мост слушает порт 9222 и проксирует DevTools в Chrome на 9223; включается в Настройках → Общие → CDP-браузер. Работает, когда контейнер видит хост через <code>host.docker.internal:9222</code> или docker-шлюз.</p>
       </div>
       <div class="grid-2">
         <article class="card reveal">

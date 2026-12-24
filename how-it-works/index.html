@@ -113,7 +113,7 @@
       </aside>
 
       <article class="article">
-        <p class="article-intro">AI Agent Terminal is a <strong>self-hosted AI agent</strong> that lives in one Docker container. It is not a chat wrapper and not a framework you have to assemble: you start the container, open a browser on <code>localhost:8020</code>, connect a model — cloud or local — and the agent already has 36 working tools, memory, a browser, scheduled tasks and a Telegram bot.</p>
+        <p class="article-intro">AI Agent Terminal is a <strong>self-hosted AI agent</strong> that lives in one Docker container. It is not a chat wrapper and not a framework you have to assemble: you start the container, open a browser on <code>localhost:8020</code>, connect a model — cloud or local — and the agent already has 37 working tools, memory, a browser, scheduled tasks and a Telegram bot.</p>
 
         <h2 id="inside">What is inside the container</h2>
         <p>There is no cluster, no Redis, no Postgres and no separate queue worker. The entire application is a single Python process, <code>server.py</code>, which serves both the terminal-style web UI and the HTTP API. On first start it creates a SQLite database for chats and search, and Docker mounts three volumes:</p>
@@ -139,12 +139,12 @@
         <p>You can see the loop in the interface: every tool call appears as a step with its arguments and result, and each finished message also shows which model answered and how many tokens the message text contains (with full request usage in the tooltip).</p>
 
         <h2 id="tools">37 built-in tools, already wired</h2>
-        <p>Tools are ordinary Python functions with descriptions the model can read and permission checks around them. Out of the box there are 36 across eight groups:</p>
+        <p>Tools are ordinary Python functions with descriptions the model can read and permission checks around them. Out of the box there are 37 across nine groups:</p>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Group</th><th>Count</th><th>What it does</th></tr></thead>
             <tbody>
-              <tr><td>Shell &amp; files</td><td>7</td><td><code>shell</code>, read/write/edit files, list folders, search text, glob — all inside the workspace by default</td></tr>
+              <tr><td>Shell &amp; files</td><td>8</td><td><code>shell</code>, read/write/edit files, list folders, search text, glob, file info (size, mime, sha256, image/PDF/archive details) — all inside the workspace by default</td></tr>
               <tr><td>Web &amp; search</td><td>6</td><td><code>web_fetch</code>, <code>http_get</code>, Exa semantic search, news search, crypto news, SEO keyword research</td></tr>
               <tr><td>Crypto · BTC Observer</td><td>5</td><td>BTC price, report, klines, ETF flows, forecast via a public market API</td></tr>
               <tr><td>Media &amp; art</td><td>2</td><td>Image generation (ASI1-compatible image API) and Met Museum art search</td></tr>
@@ -152,6 +152,7 @@
               <tr><td>Git &amp; tunnel</td><td>4</td><td>Git status/diff/commit inside the workspace and a public SSH tunnel helper</td></tr>
               <tr><td>Utilities</td><td>2</td><td>Date/time and a calculator</td></tr>
               <tr><td>MCP, skills, cron</td><td>5</td><td>Propose/remove MCP servers, load skills, manage scheduled tasks</td></tr>
+              <tr><td>Browser (CDP)</td><td>1</td><td><code>browser</code> — a real visible Chrome/Edge window on your computer through the host bridge AAT Bridge: pages, tabs, page text, JS, screenshots, clicks, typing, keys</td></tr>
             </tbody>
           </table>
         </div>
@@ -160,6 +161,7 @@
         <h2 id="mcp">MCP servers and the preinstalled browser</h2>
         <p>Beyond the built-in tools, the agent can use any <strong>Model Context Protocol</strong> server. Both transports are supported: <code>stdio</code> (a command such as <code>npx</code>) and streamable HTTP (URL plus headers). Every MCP tool appears to the model as <code>mcp_&lt;server&gt;_&lt;tool&gt;</code> and can be toggled individually.</p>
         <p><strong>Playwright MCP is preinstalled and enabled by default</strong>, with headless Chromium inside the container. The agent can open pages, read the DOM, click, fill forms, run JavaScript, inspect console and network requests, and take screenshots that are saved to <code>workspace/uploads</code> and displayed right in the chat. Other presets — filesystem, memory, sequential-thinking, everything, btc-observer — fill in the configuration for you. You can also ask the agent in chat to connect a server: it calls <code>propose_mcp</code> and shows a confirmation card — nothing starts until you press Connect.</p>
+        <p>Besides the headless Playwright browser, the <code>browser</code> tool drives a real, visible Chrome/Edge window on your computer via the host bridge <code>AAT Bridge</code> (port 9222 → Chrome DevTools on 9223): open pages and tabs, read the page text, run JS, take a screenshot, click, type and press keys. The window keeps your logins and 2FA, so it works on sites where headless hits captchas. Turn it on in Settings → General → CDP browser; the agent can also open the window by itself (a Telegram command or a cron task).</p>
 
         <h2 id="models">Cloud or fully local models</h2>
         <p>AI Agent Terminal is provider-agnostic. In Settings → Providers you add a preset or your own base URL and key, fetch the model list, and pick the ones you need; the model selector shows each model's context window. You can mix a free cloud model for serious reasoning with a local Ollama model for private work.</p>

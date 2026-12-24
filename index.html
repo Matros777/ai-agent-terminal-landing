@@ -81,7 +81,7 @@
     <div class="wrap">
       <div class="kicker">SELF-HOSTED AI AGENT · DOCKER · OPEN SOURCE</div>
       <h1>Local AI Agent <span class="grad-text">in One Docker Container</span></h1>
-      <p class="lead">AI Agent Terminal is a ready-to-use self-hosted AI agent — not a framework to assemble. 36 real tools out of the box: MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. Runs on Ollama and weak local models, no GPU required — keys, chats and data stay on your machine.</p>
+      <p class="lead">AI Agent Terminal is a ready-to-use self-hosted AI agent — not a framework to assemble. 37 real tools out of the box: MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. Runs on Ollama and weak local models, no GPU required — keys, chats and data stay on your machine.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#install">Install in 4 commands</a>
         <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Project on GitHub <span class="arrow">↗</span></a>
@@ -108,7 +108,7 @@
   <div class="stats-wrap">
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><div class="num cy">36</div><div class="lbl">built-in tools</div></div>
+        <div class="stat"><div class="num cy">37</div><div class="lbl">built-in tools</div></div>
         <div class="stat"><div class="num">1</div><div class="lbl">Docker container</div></div>
         <div class="stat"><div class="num">4</div><div class="lbl">commands to launch</div></div>
         <div class="stat"><div class="num mg">0</div><div class="lbl">telemetry</div></div>
@@ -286,6 +286,7 @@
         <div class="kicker">MCP &amp; PLAYWRIGHT</div>
         <h2>MCP servers and a Playwright browser</h2>
         <p class="lead">Extend the agent without rewriting code: MCP servers add tools over stdio or streamable HTTP, while headless Chromium inside the container brings 25 browser tools.</p>
+      <p class="tools-note">Besides the headless Playwright browser there is the built-in <code>browser</code> tool: a real, visible Chrome/Edge window on your computer via the host bridge <code>AAT Bridge</code> — open pages and tabs, read page text, run JS, take a screenshot, click, type and press keys. The window keeps your logins and 2FA, so it works where headless hits captchas. The bridge listens on port 9222 and proxies DevTools to Chrome on 9223; turn it on in Settings → General → CDP browser. Works when the container can reach the host via <code>host.docker.internal:9222</code> or the Docker gateway.</p>
       </div>
       <div class="grid-2">
         <article class="card reveal">
