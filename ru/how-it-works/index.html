@@ -170,7 +170,16 @@
           <p><strong>Docker внутри WSL / Linux</strong> — в том же WSL/Linux (из любой папки):</p>
           <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.sh | sh">Копировать</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.sh | sh</code></pre></div>
           <p>или из папки контейнера/репозитория (где лежат <code>install.sh</code>, <code>docker-compose.yml</code> и <code>bridge/</code>): <code>sh bridge/install-bridge.sh</code> — возьмёт локальный <code>bridge/aat_bridge.py</code>.</p>
-          <p>Как понять, где Docker: в WSL выполни <code>docker info --format '{{.OperatingSystem}}'</code> — <code>Docker Desktop</code> → команда для Windows; <code>Ubuntu</code> / <code>Debian</code> / <code>Docker Engine</code> → команда для WSL/Linux. Проверка: <code>curl http://127.0.0.1:9222/_aat/ping</code> (Windows: <code>curl.exe ...</code>) должен вернуть <code>{"ok": true, "bridge": true, ...}</code>, после этого нажми «Включить» ещё раз. Обновить мост = повторить ту же команду.</p>
+          <p>Как понять, где Docker: в WSL выполни <code>docker info --format '{{.OperatingSystem}}'</code> — <code>Docker Desktop</code> → команда для Windows; <code>Ubuntu</code> / <code>Debian</code> / <code>Docker Engine</code> → команда для WSL/Linux.</p>
+          <p><strong>WSL: должен быть включён systemd</strong> (иначе мост запустится только в фоне и не переживёт перезапуск WSL). Включи в WSL:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="printf '[boot]\nsystemd=true\n' | sudo tee /etc/wsl.conf">Копировать</button><pre><code>printf '[boot]\nsystemd=true\n' | sudo tee /etc/wsl.conf</code></pre></div>
+          <p>затем перезапусти WSL из Windows PowerShell:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="wsl --shutdown">Копировать</button><pre><code>wsl --shutdown</code></pre></div>
+          <p>открой WSL заново и проверь <code>systemctl is-system-running</code> (должно быть <code>running</code> или <code>degraded</code>). Включи и запусти сервис моста:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="systemctl --user enable --now aat-bridge">Копировать</button><pre><code>systemctl --user enable --now aat-bridge</code></pre></div>
+          <p>и разреши user-сервисам работать без входа в систему:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="sudo loginctl enable-linger $USER">Копировать</button><pre><code>sudo loginctl enable-linger $USER</code></pre></div>
+          <p>Проверка: <code>curl http://127.0.0.1:9222/_aat/ping</code> (Windows: <code>curl.exe ...</code>) должен вернуть <code>{"ok": true, "bridge": true, ...}</code>, после этого нажми «Включить» ещё раз. Обновить мост = повторить ту же команду.</p>
         </div>
 
         <h2 id="models">Облачные или полностью локальные модели</h2>

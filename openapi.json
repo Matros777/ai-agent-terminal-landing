@@ -3,7 +3,7 @@
   "info": {
     "title": "AI Agent Terminal — Public Discovery API",
     "description": "Machine-readable description of the AI Agent Terminal project for crawlers and AI agents: project info, guides (Ollama, MCP servers, Ollama on HiveOS, Telegram bot — EN/RU), 37 tools, hardware tests, links and a human-readable API overview at /api/ (EN) and /ru/api/ (RU).",
-    "version": "0.1.78",
+    "version": "0.1.79",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://www.gnu.org/licenses/agpl-3.0.html"

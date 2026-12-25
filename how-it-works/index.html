@@ -170,7 +170,16 @@
           <p><strong>Docker inside WSL / Linux</strong> — in the same WSL/Linux (any folder):</p>
           <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.sh | sh">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.sh | sh</code></pre></div>
           <p>or from the container/repository folder (where <code>install.sh</code>, <code>docker-compose.yml</code> and <code>bridge/</code> live): <code>sh bridge/install-bridge.sh</code> — it uses the local <code>bridge/aat_bridge.py</code>.</p>
-          <p>How to tell where Docker runs: in WSL run <code>docker info --format '{{.OperatingSystem}}'</code> — <code>Docker Desktop</code> → Windows command; <code>Ubuntu</code> / <code>Debian</code> / <code>Docker Engine</code> → WSL/Linux command. Check: <code>curl http://127.0.0.1:9222/_aat/ping</code> (Windows: <code>curl.exe ...</code>) must return <code>{"ok": true, "bridge": true, ...}</code>, then press Turn on again. Update = run the same command again.</p>
+          <p>How to tell where Docker runs: in WSL run <code>docker info --format '{{.OperatingSystem}}'</code> — <code>Docker Desktop</code> → Windows command; <code>Ubuntu</code> / <code>Debian</code> / <code>Docker Engine</code> → WSL/Linux command.</p>
+          <p><strong>WSL: systemd must be enabled</strong> (otherwise the bridge starts only in the background and does not survive a WSL restart). Enable it in WSL:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="printf '[boot]\nsystemd=true\n' | sudo tee /etc/wsl.conf">Copy</button><pre><code>printf '[boot]\nsystemd=true\n' | sudo tee /etc/wsl.conf</code></pre></div>
+          <p>then restart WSL from Windows PowerShell:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="wsl --shutdown">Copy</button><pre><code>wsl --shutdown</code></pre></div>
+          <p>open WSL again and check <code>systemctl is-system-running</code> (should print <code>running</code> or <code>degraded</code>). Start and enable the bridge service:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="systemctl --user enable --now aat-bridge">Copy</button><pre><code>systemctl --user enable --now aat-bridge</code></pre></div>
+          <p>and allow user services to run without login:</p>
+          <div class="code-block"><button class="copy-btn" type="button" data-copy="sudo loginctl enable-linger $USER">Copy</button><pre><code>sudo loginctl enable-linger $USER</code></pre></div>
+          <p>Check: <code>curl http://127.0.0.1:9222/_aat/ping</code> (Windows: <code>curl.exe ...</code>) must return <code>{"ok": true, "bridge": true, ...}</code>, then press Turn on again. Update = run the same command again.</p>
         </div>
 
         <h2 id="models">Cloud or fully local models</h2>
