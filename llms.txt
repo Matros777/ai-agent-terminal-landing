@@ -45,6 +45,8 @@
 - Ollama on HiveOS guide (RU): https://aiagentterminal.space/ru/hiveos/
 - Telegram bot guide — run your self-hosted agent in Telegram: @BotFather setup, photos, voice messages, live pages and cron reports (EN): https://aiagentterminal.space/telegram/
 - Telegram bot guide (RU): https://aiagentterminal.space/ru/telegram/
+- Cron tasks guide - scheduled AI agent tasks with Telegram reports: cron format, examples, limits (EN): https://aiagentterminal.space/cron/
+- Cron tasks guide (RU): https://aiagentterminal.space/ru/cron/
 - Public API and machine-readable data — JSON endpoints, OpenAPI 3.1, llms.txt, sitemap (EN): https://aiagentterminal.space/api/
 - Public API (RU): https://aiagentterminal.space/ru/api/
 
