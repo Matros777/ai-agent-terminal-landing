@@ -165,6 +165,9 @@
         <h2 id="presets">MCP presets and the preinstalled Playwright MCP server</h2>
         <p><strong>Playwright MCP is already enabled</strong> out of the box: it runs headless Chromium inside the container and exposes 25 browser tools. Ask the agent to open a page, click, fill a form, read the DOM or take a screenshot — screenshots are saved to <code>workspace/uploads</code> and shown right in the chat. Other presets fill in the form for you:</p>
         <p>And for sites that need a normal desktop browser there is the built-in <code>browser</code> tool: a real visible Chrome/Edge window on your computer via the host bridge <code>AAT Bridge</code> — with your logins and 2FA, on/off in Settings → General → CDP browser.</p>
+        <div class="callout">
+          <p><strong>Host bridge not installed automatically?</strong> Install it separately (no need to reinstall the app). <strong>Docker Desktop on Windows</strong> — PowerShell on Windows: <code>irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.ps1 | iex</code>. <strong>Docker inside WSL / Linux</strong> — in the same WSL/Linux: <code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.sh | sh</code>, or from the container/repository folder (where <code>install.sh</code> and <code>bridge/</code> live): <code>sh bridge/install-bridge.sh</code>. Check: <code>curl http://127.0.0.1:9222/_aat/ping</code> → <code>{"ok": true, "bridge": true, ...}</code>, then press Turn on again. Details in <a href="/how-it-works/#mcp">How it works</a>.</p>
+        </div>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Preset</th><th>Transport</th><th>What it adds</th></tr></thead>

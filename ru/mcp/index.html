@@ -165,6 +165,9 @@
         <h2 id="presets">Пресеты MCP и предустановленный Playwright MCP</h2>
         <p><strong>Playwright MCP уже включён</strong> из коробки: он запускает headless Chromium внутри контейнера и даёт 25 браузерных инструментов. Попросите агента открыть страницу, кликнуть, заполнить форму, прочитать DOM или сделать скриншот — скриншоты сохраняются в <code>workspace/uploads</code> и показываются прямо в чате. Остальные пресеты заполняют форму за вас:</p>
         <p>А для сайтов, которым нужен обычный десктопный браузер, есть встроенный инструмент <code>browser</code>: настоящее видимое окно Chrome/Edge на твоём компьютере через хост-мост <code>AAT Bridge</code> — с твоими логинами и 2FA, включается в Настройках → Общие → CDP-браузер.</p>
+        <div class="callout">
+          <p><strong>Хост-мост не установился автоматически?</strong> Установи его отдельно (приложение переустанавливать не нужно). <strong>Docker Desktop на Windows</strong> — PowerShell на Windows: <code>irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.ps1 | iex</code>. <strong>Docker внутри WSL / Linux</strong> — в том же WSL/Linux: <code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/bridge/install-bridge.sh | sh</code>, или из папки контейнера/репозитория (где лежат <code>install.sh</code> и <code>bridge/</code>): <code>sh bridge/install-bridge.sh</code>. Проверка: <code>curl http://127.0.0.1:9222/_aat/ping</code> → <code>{"ok": true, "bridge": true, ...}</code>, затем нажми «Включить» ещё раз. Подробнее — в <a href="/ru/how-it-works/#mcp">Как это работает</a>.</p>
+        </div>
         <div class="article-table-wrap">
           <table class="article-table">
             <thead><tr><th>Пресет</th><th>Транспорт</th><th>Что добавляет</th></tr></thead>
