@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ollama + локальный ИИ-агент в Docker: гайд по подключению</title>
-  <meta name="description" content="Как подключить Ollama к локальному ИИ-агенту в Docker: установка, модель Qwen 3.5 4B, подключение из контейнера (хост или LAN) и частые ошибки.">
-  <meta name="keywords" content="локальный ии агент ollama, ollama ии агент, как подключить ollama к docker, ollama docker compose, ollama вызов инструментов, tool calling ollama, qwen3.5 4b, ollama rtx 3050 4 гб, локальный ии агент без видеокарты, host.docker.internal ollama, ollama телеграм бот">
+  <title>Как установить Ollama на Windows, Ubuntu и Mac: гайд</title>
+  <meta name="description" content="Как установить Ollama на Windows, Ubuntu и macOS: установка, загрузка модели (Qwen 3.5 4B для 4 ГБ GPU) и подключение к локальному ИИ-агенту в Docker.">
+  <meta name="keywords" content="установить ollama, как установить ollama, установить ollama на windows, установить ollama ubuntu, ollama установить модель, скачать и установить ollama, ollama mac, локальный ии агент ollama, ollama ии агент, как подключить ollama к docker, ollama docker compose, ollama вызов инструментов, tool calling ollama, qwen3.5 4b, ollama rtx 3050 4 гб, локальный ии агент без видеокарты, host.docker.internal ollama, ollama телеграм бот">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -21,18 +21,18 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/ollama/">
-  <meta property="og:title" content="Ollama + локальный ИИ-агент в Docker: гайд по подключению">
-  <meta property="og:description" content="Как подключить Ollama к локальному ИИ-агенту в Docker: установка, модель Qwen 3.5 4B, подключение из контейнера (хост или LAN) и частые ошибки.">
+  <meta property="og:title" content="Как установить Ollama на Windows, Ubuntu и Mac: гайд">
+  <meta property="og:description" content="Как установить Ollama на Windows, Ubuntu и macOS: установка, загрузка модели (Qwen 3.5 4B для 4 ГБ GPU) и подключение к локальному ИИ-агенту в Docker.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — как запустить локального ИИ-агента на Ollama в Docker">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ollama + локальный ИИ-агент в Docker: гайд по подключению">
-  <meta name="twitter:description" content="Как подключить Ollama к локальному ИИ-агенту в Docker: установка, модель Qwen 3.5 4B, подключение из контейнера (хост или LAN) и частые ошибки.">
+  <meta name="twitter:title" content="Как установить Ollama на Windows, Ubuntu и Mac: гайд">
+  <meta name="twitter:description" content="Как установить Ollama на Windows, Ubuntu и macOS: установка, загрузка модели (Qwen 3.5 4B для 4 ГБ GPU) и подключение к локальному ИИ-агенту в Docker.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ollama.jpg">
   <meta name="twitter:image:alt" content="AI Agent Terminal — как запустить локального ИИ-агента на Ollama в Docker">
 
@@ -82,10 +82,10 @@
         <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Гайд по Ollama</span>
       </nav>
       <div class="kicker">ГАЙД ПО OLLAMA</div>
-      <h1>Локальный ИИ-агент в Docker: как подключить <span class="grad-text">Ollama</span></h1>
-      <p class="lead">Ollama отдаёт открытые модели на вашем компьютере через OpenAI-совместимый API. В этом гайде — как пошагово подключить её к AI Agent Terminal: от установки Ollama и загрузки модели до настройки небольшой модели на видеокарте 4 ГБ и разбора частых ошибок.</p>
+      <h1>Как установить Ollama <span class="grad-text">и подключить её к локальному ИИ-агенту</span></h1>
+      <p class="lead">Ollama отдаёт открытые модели на вашем компьютере через OpenAI-совместимый API. В этом гайде — как установить Ollama на Windows, Ubuntu или macOS, загрузить модель и пошагово подключить её к AI Agent Terminal: до настройки небольшой модели на видеокарте 4 ГБ и разбора частых ошибок.</p>
       <div class="article-meta">
-        <span>Обновлено 18.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
+        <span>Обновлено 26.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
       </div>
       <figure class="article-cover">
         <img src="/assets/ollama-guide.jpg" alt="Минималистичная иллюстрация в белой теме: ламы настраивают локальный сервер ИИ-моделей Ollama" width="1280" height="720">
@@ -99,8 +99,8 @@
       <aside class="article-toc" aria-label="Содержание">
         <div class="toc-title">Содержание</div>
         <a href="#what">Зачем Ollama</a>
-        <a href="#install">1. Установка Ollama</a>
-        <a href="#model">2. Загрузка модели</a>
+        <a href="#install">1. Как установить Ollama</a>
+        <a href="#model">2. Как установить модель</a>
         <a href="#connect">3. Подключение к агенту</a>
         <a href="#gpu">Слабое железо и 4 ГБ</a>
         <a href="#tune">Настройка моделей</a>
@@ -125,7 +125,7 @@
         </ul>
         <div class="callout"><strong>Локально или облако — выбираете под чат.</strong> Можно держать бесплатную облачную модель (например, ASI1) для сложных рассуждений и переключаться на модель Ollama для приватных задач. Оба варианта — в выборе модели в поле ввода.</div>
 
-        <h2 id="install">1. Установите Ollama</h2>
+        <h2 id="install">1. Как установить Ollama (Windows, Ubuntu, macOS)</h2>
         <p>Ставьте Ollama на ту машину, где хотите использовать CPU или GPU: тот же ПК с Docker или другой компьютер в локальной сети. В Linux официальный установщик одной строкой поднимает сервис:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://ollama.com/install.sh | sh">Копировать</button><pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre></div>
         <p>В Windows и macOS скачайте установщик с <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>. После установки проверьте, что сервис запущен — по умолчанию он слушает <code>http://localhost:11434</code>:</p>
@@ -133,7 +133,7 @@
 ollama list</code></pre></div>
         <p>Вторая команда показывает уже скачанные модели; на чистой установке список пустой.</p>
 
-        <h2 id="model">2. Скачайте модель (Qwen 3.5 4B для видеокарты 4 ГБ)</h2>
+        <h2 id="model">2. Как установить модель в Ollama (Qwen 3.5 4B для видеокарты 4 ГБ)</h2>
         <p>Для видеокарты на 4 ГБ рекомендуем начать с <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) — современная мультимодальная модель с сильными рассуждениями и работой с инструментами для своего размера (3.3–4.0 ГБ загрузки при Q4, контекст 256K). Она помещается в NVIDIA RTX 3050 Laptop 4 ГБ и хорошо на ней работает. На машине с 16 ГБ RAM или 8+ ГБ VRAM можно также скачать модель побольше на 7–9B — <code>qwen2.5:7b</code> или <code>qwen3.5:9b</code> — для более тяжёлых рассуждений:</p>
         <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:4b">Копировать</button><pre><code>ollama pull qwen3.5:4b</code></pre></div>
         <p>Опционально модели побольше (им нужно больше 4 ГБ VRAM — см. раздел про модели больше 4 ГБ ниже):</p>
@@ -273,6 +273,10 @@ docker compose up -d --build</code></pre></div>
           <div class="faq-a">Запустите Ollama на хосте или другой машине, скачайте модель, затем в AI Agent Terminal откройте «Настройки → Провайдеры → Ollama»: base URL http://host.docker.internal:11434/v1 на той же машине (в Linux добавьте host.docker.internal:host-gateway в docker-compose.yml) или http://&lt;IP-машины-с-Ollama&gt;:11434/v1 для удалённой, API-ключ ollama, нажмите «Загрузить модели», «Добавить», затем «Настройки → Модели → Использовать».</div>
         </details>
         <details class="faq">
+          <summary>Как установить Ollama на Windows и macOS?</summary>
+          <div class="faq-a">Скачайте установщик с ollama.com/download и запустите его — сервис поднимется сам и будет слушать http://localhost:11434. Проверьте установку в терминале командой <code>ollama --version</code>. В Linux установка одной строкой: <code>curl -fsSL https://ollama.com/install.sh | sh</code>. Модель ставится командой <code>ollama pull qwen3.5:4b</code>.</div>
+        </details>
+        <details class="faq">
           <summary>Можно ли запустить локального ИИ-агента на Ollama без видеокарты?</summary>
           <div class="faq-a">Да. На мини-ПК с Intel N97 и 16 ГБ RAM модели 7–8B работают на CPU. В экстремальном тесте на старом ноутбуке с 2.2 ГБ RAM агент выполнил все 37 инструментов с бесплатным облачным ключом, а локальным моделям Ollama нужно около 16 ГБ RAM.</div>
         </details>
@@ -370,13 +374,13 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Локальный ИИ-агент в Docker: как подключить Ollama",
-      "description": "Пошаговый гайд: как подключить Ollama к локальному ИИ-агенту в Docker — установка Ollama, модель qwen2.5 или 3–4B, подключение через host.docker.internal, настройка на слабом железе и RTX 3050 Laptop 4 ГБ, решение частых ошибок.",
+      "description": "Пошаговый гайд: как установить Ollama на Windows, Ubuntu и macOS и подключить её к локальному ИИ-агенту в Docker — установка, модель qwen2.5 или 3–4B, подключение через host.docker.internal, настройка на слабом железе и RTX 3050 Laptop 4 ГБ, решение частых ошибок.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/ollama/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/ollama/",
       "image": "https://aiagentterminal.space/assets/og-ru.png",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
@@ -420,6 +424,14 @@ docker compose up -d --build</code></pre></div>
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Запустите Ollama на хосте или другой машине, скачайте модель, затем в AI Agent Terminal откройте «Настройки → Провайдеры → Ollama»: base URL http://host.docker.internal:11434/v1 на той же машине (в Linux добавьте host.docker.internal:host-gateway в docker-compose.yml) или http://<IP-машины-с-Ollama>:11434/v1 для удалённой, API-ключ ollama, нажмите «Загрузить модели», «Добавить», затем «Настройки → Модели → Использовать»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как установить Ollama на Windows и macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Скачайте установщик с ollama.com/download и запустите его — сервис поднимется сам и будет слушать http://localhost:11434. Проверьте установку в терминале командой ollama --version. В Linux установка одной строкой: curl -fsSL https://ollama.com/install.sh | sh. Модель ставится командой ollama pull qwen3.5:4b."
           }
         },
         {

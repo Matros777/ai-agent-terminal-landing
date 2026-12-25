@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Что такое MCP-сервер простыми словами и как его подключить</title>
   <meta name="description" content="Что такое MCP-сервер простыми словами: как подключить его к ИИ-агенту, stdio и HTTP, пресеты (Playwright, Ollama, git), каталог серверов и безопасность.">
-  <meta name="keywords" content="что такое mcp сервер, mcp сервер простыми словами, model context protocol, как подключить mcp сервер к ии агенту, mcp сервер для ии агента, mcp сервер ollama, playwright mcp, mcp сервер git, mcp сервер docker, каталог mcp серверов, безопасность mcp">
+  <meta name="keywords" content="как создать mcp сервер, создать свой mcp сервер, mcp сервер своими руками, написать mcp сервер, что такое mcp сервер, mcp сервер простыми словами, model context protocol, как подключить mcp сервер к ии агенту, mcp сервер для ии агента, mcp сервер ollama, playwright mcp, mcp сервер git, mcp сервер docker, каталог mcp серверов, безопасность mcp">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — MCP-серверы: подключайте любой инструмент">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Что такое MCP-сервер простыми словами и как его подключить">
   <meta name="twitter:description" content="Что такое MCP-сервер простыми словами: как подключить его к ИИ-агенту, stdio и HTTP, пресеты (Playwright, Ollama, git), каталог серверов и безопасность.">
@@ -85,7 +85,7 @@
       <h1>Что такое MCP-сервер <span class="grad-text">и как его подключить</span></h1>
       <p class="lead">MCP-серверы дают ИИ-агенту новые инструменты без изменения кода. В этом гайде — Model Context Protocol простыми словами и как подключать, проверять и обезопасить серверы в AI Agent Terminal: от предустановленного браузера Playwright до памяти, git и удалённых HTTP API.</p>
       <div class="article-meta">
-        <span>Обновлено 18.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
+        <span>Обновлено 26.12.2026</span><span aria-hidden="true">·</span><span>~8 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/#install">Установка в 4 команды</a>
       </div>
       <figure class="article-cover">
         <img src="/assets/mcp-servers-guide.gif" alt="MCP-серверы подключаются к агенту AI Agent Terminal: Playwright (stdio), memory (stdio) и btc-observer (HTTP) в одном self-hosted агенте" width="960" height="540">
@@ -104,6 +104,7 @@
         <a href="#presets">Пресеты и Playwright MCP</a>
         <a href="#catalog">Каталог MCP-серверов</a>
         <a href="#connect">Как подключить сервер</a>
+        <a href="#create">Как создать свой сервер</a>
         <a href="#examples">Реальные примеры</a>
         <a href="#security">Безопасность и подтверждение</a>
         <a href="#tune">Держите контекст компактным</a>
@@ -229,6 +230,22 @@ Command: uvx
 Arguments:
   mcp-server-git</code></pre></div>
 
+        <h2 id="create">Как создать свой MCP-сервер</h2>
+        <p>Свой MCP-сервер пишется на любом языке — это обычная программа, которая говорит с агентом по протоколу <strong>Model Context Protocol</strong> (JSON-RPC 2.0). Агенту достаточно трёх вещей: метод <code>initialize</code> (рукопожатие), <code>tools/list</code> (список инструментов с именем, описанием и JSON Schema аргументов) и <code>tools/call</code> (вызов инструмента). Транспорт — <code>stdio</code> (процесс запускается командой, общение через stdin/stdout) или <code>streamable HTTP</code> (сервер доступен по URL).</p>
+        <p>Самый короткий путь на Python — официальный SDK <code>mcp</code> с <code>FastMCP</code>: инструмент — это функция с декоратором <code>@mcp.tool()</code>, а описание и схема аргументов берутся из docstring и типов. Минимальный сервер:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="from mcp.server.fastmcp import FastMCP&#10;&#10;mcp = FastMCP(&quot;demo&quot;)&#10;&#10;@mcp.tool()&#10;def word_count(text: str) -&gt; int:&#10;    &quot;&quot;&quot;Count words in a text&quot;&quot;&quot;&#10;    return len(text.split())&#10;&#10;if __name__ == &quot;__main__&quot;:&#10;    mcp.run()">Копировать</button><pre><code>from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("demo")
+
+@mcp.tool()
+def word_count(text: str) -&gt; int:
+    """Count words in a text"""
+    return len(text.split())
+
+if __name__ == "__main__":
+    mcp.run()</code></pre></div>
+        <p>По умолчанию <code>mcp.run()</code> поднимает stdio-транспорт — этого достаточно для локального сервера. Установите SDK (<code>pip install mcp</code>), положите файл, например, в <code>workspace/mcp/wordcount.py</code> и добавьте сервер в <strong>Настройки → MCP → + Добавить MCP-сервер</strong>: транспорт <code>stdio</code>, команда <code>python3</code>, аргумент <code>mcp/wordcount.py</code>. После <strong>Проверить</strong> в списке появится инструмент <code>mcp_wordcount_word_count</code> — и агент сможет его вызывать. Для Node.js есть официальный SDK <code>@modelcontextprotocol/sdk</code>, а готовые серверы из npm и PyPI можно подключать без написания кода — через пресеты и каталог выше.</p>
+
         <h2 id="examples">Реальные примеры MCP: Playwright, git и удалённый HTTP</h2>
         <ul>
           <li><strong>Браузер (уже включён).</strong> Попросите: «Открой example.com и сделай скриншот». Агент задействует инструменты Playwright MCP, сохранит скриншот в workspace и покажет его в чате.</li>
@@ -285,6 +302,10 @@ docker compose up -d --build</code></pre></div>
         <details class="faq">
           <summary>Что такое MCP-сервер простыми словами?</summary>
           <div class="faq-a">MCP-сервер — это небольшая программа или удалённый эндпоинт, который отдаёт ИИ-агенту инструменты и данные по открытому протоколу Model Context Protocol: один стандартный интерфейс вместо самодельной интеграции под каждый сервис. В AI Agent Terminal каждый MCP-инструмент становится обычным инструментом модели с именем mcp_&lt;server&gt;_&lt;tool&gt;.</div>
+        </details>
+        <details class="faq">
+          <summary>Как создать свой MCP-сервер?</summary>
+          <div class="faq-a">Напишите отдельную программу на Python, Node.js или любом языке: она отвечает по JSON-RPC 2.0 (Model Context Protocol) и реализует initialize, tools/list и tools/call. Проще всего на Python с официальным SDK mcp и FastMCP: инструмент — функция с декоратором @mcp.tool(). Подключите её как stdio-сервер в «Настройки → MCP» (команда python3 и путь к файлу) — после «Проверить» инструменты появятся у агента с префиксом mcp_&lt;сервер&gt;_&lt;инструмент&gt;.</div>
         </details>
         <details class="faq">
           <summary>Как подключить MCP-сервер к ИИ-агенту?</summary>
@@ -382,13 +403,13 @@ docker compose up -d --build</code></pre></div>
     {
       "@type": "TechArticle",
       "headline": "Что такое MCP-сервер и как его подключить",
-      "description": "MCP-серверы простыми словами: что такое Model Context Protocol, stdio и HTTP, пресеты и Playwright MCP, подключение в чате или настройках, безопасность с изоляцией sandbox и решение частых ошибок.",
+      "description": "MCP-серверы простыми словами: что такое Model Context Protocol, stdio и HTTP, пресеты и Playwright MCP, подключение в чате или настройках, безопасность с изоляцией sandbox, как создать свой MCP-сервер и решение частых ошибок.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/mcp/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/mcp/",
       "image": "https://aiagentterminal.space/assets/og-mcp-guide.jpg",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
@@ -432,6 +453,14 @@ docker compose up -d --build</code></pre></div>
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "MCP-сервер — это небольшая программа или удалённый эндпоинт, который отдаёт ИИ-агенту инструменты и данные по открытому протоколу Model Context Protocol: один стандартный интерфейс вместо самодельной интеграции под каждый сервис. В AI Agent Terminal каждый MCP-инструмент становится обычным инструментом модели с именем mcp_<server>_<tool>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как создать свой MCP-сервер?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Напишите отдельную программу на Python, Node.js или любом языке: она отвечает по JSON-RPC 2.0 (Model Context Protocol) и реализует initialize, tools/list и tools/call. Проще всего на Python с официальным SDK mcp и FastMCP: инструмент — функция с декоратором @mcp.tool(). Подключите её как stdio-сервер в Настройки → MCP (команда python3 и путь к файлу) — после Проверить инструменты появятся у агента с префиксом mcp_<сервер>_<инструмент>."
           }
         },
         {

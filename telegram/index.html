@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AI Agent Terminal — your self-hosted AI agent right in Telegram">
   <meta property="article:published_time" content="2026-12-19T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-19T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Telegram AI Agent: Self-Hosted Bot with 37 Tools and Cron">
   <meta name="twitter:description" content="Run a self-hosted, open-source AI agent as a Telegram bot: @BotFather setup in 2 minutes, text, photos and voice tasks, images, live pages and cron reports.">
@@ -147,7 +147,7 @@
         <p>Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> in Telegram, send <code>/newbot</code>, choose a name and a username ending with <code>bot</code> (for example <code>my_agent_terminal_bot</code>). BotFather replies with a token like <code>123456789:AA…</code> — keep it private.</p>
 
         <h3 id="chat-id">Step 2 — find your Telegram chat ID</h3>
-        <p>Send <code>/start</code> to <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — it replies with your numeric ID. That is your owner chat ID (for a private chat it equals your user ID). You can also check it later with the bot command <code>/id</code>.</p>
+        <p>Paste the token into the <strong>Bot token</strong> field and press <strong>Save</strong> — the bot starts. Send <code>/start</code> to your bot in Telegram, then press the <strong>Detect chat ID</strong> button in Settings — the <strong>Owner chat ID</strong> field is filled with the ID of the last sender; press Save again. Alternative: send <code>/start</code> to <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a> — it replies with your numeric ID (for a private chat it equals your chat ID).</p>
 
         <h3 id="connect-bot">Step 3 — save the token and chat ID in Settings</h3>
         <p>In AI Agent Terminal open <strong>Settings → General → Telegram bot</strong>, paste the <strong>Bot token</strong> and <strong>Owner chat ID</strong>, press <strong>Save</strong>. The bot starts automatically — no container restart.</p>
@@ -155,7 +155,7 @@
         <h3 id="test-bot">Step 4 — test the connection</h3>
         <p>Open <strong>Settings → Tasks</strong> and press <strong>Send test</strong> — a test message arrives in Telegram. These two fields are shared: the same token and chat ID are used for the bot and for scheduled reports.</p>
 
-        <p>On first start the bot configures itself through the Telegram API: it sets its <strong>name</strong>, <strong>description</strong>, <strong>command list</strong> (/start, /new, /id, /help) and uploads the project <strong>logo as its avatar</strong>. Then send the bot any message — it replies with “⏳ Working…” and starts the agent.</p>
+        <p>On first start the bot configures itself through the Telegram API: it sets its <strong>name</strong>, <strong>description</strong>, <strong>command list</strong> (/start, /new, /model, /stop, /status, /compact, /help) and uploads the project <strong>logo as its avatar</strong>. Then send the bot any message — it replies with “⏳ Working…” and starts the agent.</p>
         <div class="callout"><strong>Token leaked?</strong> Open @BotFather → <code>/revoke</code> to issue a new token, paste it in Settings → General → Telegram bot and save again. The bot reconnects automatically.</div>
 
         <h2 id="commands">Telegram bot commands and sessions</h2>
@@ -165,7 +165,10 @@
             <tbody>
               <tr><td><code>/start</code>, <code>/help</code></td><td>Show the bot overview: tools, what it accepts, history and privacy notes</td></tr>
               <tr><td><code>/new</code></td><td>Start a new session — your next message creates a new chat in History instead of continuing the current one</td></tr>
-              <tr><td><code>/id</code></td><td>Show the chat ID of the current conversation</td></tr>
+              <tr><td><code>/model</code></td><td>Pick a model with buttons or by name (e.g. <code>/model asi1</code>)</td></tr>
+              <tr><td><code>/stop</code></td><td>Stop the current answer (or the ⏹ Stop button under “⏳ Working…”)</td></tr>
+              <tr><td><code>/status</code></td><td>Show the current model and state</td></tr>
+              <tr><td><code>/compact</code></td><td>Compact old messages into a summary; at 128 uncompacted messages the bot offers ✅ Compact / 🆕 New chat / ✖ Don't compact buttons</td></tr>
             </tbody>
           </table>
         </div>
@@ -288,7 +291,7 @@
         <h2 id="faq">FAQ: Telegram AI agent</h2>
         <details class="faq">
           <summary>How do I create a Telegram AI agent bot?</summary>
-          <div class="faq-a">Create a bot with @BotFather (/newbot), copy the token, find your chat ID with @userinfobot, then paste both into Settings → General → Telegram bot and press Save. The bot starts automatically — no restart, domain or port forwarding needed.</div>
+          <div class="faq-a">Create a bot with @BotFather (/newbot), copy the token, paste it into Settings → General → Telegram bot and press Save. Send /start to the bot in Telegram and press Detect chat ID — the field is filled with your ID; press Save again. The bot starts automatically — no restart, domain or port forwarding needed.</div>
         </details>
         <details class="faq">
           <summary>Can I run a Telegram AI agent with a local Ollama model?</summary>
@@ -308,7 +311,7 @@
         </details>
         <details class="faq">
           <summary>How do I get my Telegram chat ID?</summary>
-          <div class="faq-a">Send /start to @userinfobot — it replies with your numeric ID. In a private chat it equals your user ID; you can also check it later with the /id command of your bot.</div>
+          <div class="faq-a">In Settings → General → Telegram bot paste the token and press Save, send /start to your bot in Telegram and press the Detect chat ID button — the field is filled with the ID of the last sender. Alternative: send /start to @userinfobot — it replies with your numeric ID (for a private chat it equals your chat ID).</div>
         </details>
         <details class="faq">
           <summary>Does the bot understand voice messages and photos?</summary>
@@ -321,9 +324,9 @@
             <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
             <tbody>
               <tr><td>Bot does not answer at all</td><td>Token or chat ID not saved, or a wrong token</td><td>Settings → General → Telegram bot: paste both values and press Save (no restart needed); check the container log with <code>docker compose logs --tail=100</code></td></tr>
-              <tr><td>“⛔ This bot is private.”</td><td>You write from another account or chat, not the owner chat ID</td><td>Use the account whose chat ID is saved; check your ID with @userinfobot or <code>/id</code></td></tr>
+              <tr><td>“⛔ This bot is private.”</td><td>You write from another account or chat, not the owner chat ID</td><td>Use the account whose chat ID is saved; check your ID with the Detect chat ID button in Settings or @userinfobot</td></tr>
               <tr><td>“⚙ This bot is not configured yet…”</td><td>The chat ID field is empty</td><td>Add your Owner chat ID in Settings → General → Telegram bot and save</td></tr>
-              <tr><td>“Unknown command”</td><td>A command other than /start, /help, /new, /id</td><td>Send the task as plain text; use only the four supported commands</td></tr>
+              <tr><td>“Unknown command”</td><td>A command other than /start, /new, /model, /stop, /status, /compact, /help</td><td>Send the task as plain text; use the commands from the bot menu</td></tr>
               <tr><td>Voice message not recognised</td><td>No internet for speech recognition, unclear audio or longer than 3 minutes</td><td>Type the task instead; check that the container has internet; keep voice messages under 3 minutes</td></tr>
               <tr><td>No image in the reply</td><td>The link or path was not recognised as a local file</td><td>Use a workspace path or an <code>/api/files/raw</code> link; images, GIF, MP4/WebM/MOV and audio are supported</td></tr>
               <tr><td>Cron report not in Telegram</td><td>Token/chat ID missing in Settings → Tasks, timezone wrong or “Send report to Telegram” off</td><td>Fill the same token and chat ID in Settings → Tasks, press Send test, check the timezone and the toggle on the task card</td></tr>
@@ -420,7 +423,7 @@ docker compose up -d --build</code></pre></div>
       "mainEntityOfPage": "https://aiagentterminal.space/telegram/",
       "image": "https://aiagentterminal.space/assets/og-telegram.jpg",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
@@ -463,7 +466,7 @@ docker compose up -d --build</code></pre></div>
           "name": "How do I create a Telegram AI agent bot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Create a bot with @BotFather (/newbot), copy the token, find your chat ID with @userinfobot, then paste both into Settings → General → Telegram bot and press Save. The bot starts automatically — no restart, domain or port forwarding needed."
+            "text": "Create a bot with @BotFather (/newbot), copy the token, paste it into Settings → General → Telegram bot and press Save. Send /start to the bot in Telegram and press Detect chat ID — the field is filled with your ID; press Save again. The bot starts automatically — no restart, domain or port forwarding needed."
           }
         },
         {
@@ -503,7 +506,7 @@ docker compose up -d --build</code></pre></div>
           "name": "How do I get my Telegram chat ID?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send /start to @userinfobot — it replies with your numeric ID. In a private chat it equals your user ID; you can also check it later with the /id command of your bot."
+            "text": "In Settings → General → Telegram bot paste the token and press Save, send /start to your bot in Telegram and press the Detect chat ID button — the field is filled with the ID of the last sender. Alternative: send /start to @userinfobot — it replies with your numeric ID (for a private chat it equals your chat ID)."
           }
         },
         {
