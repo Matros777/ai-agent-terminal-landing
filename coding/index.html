@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local AI Coding Agent in Docker: Code Mode with 37 Tools</title>
+  <meta name="description" content="Local AI coding agent in Docker: Code mode reads files first, patches with edit_file, runs tests in the shell, fixes errors and shows the diff. 37 tools.">
+  <meta name="keywords" content="local ai coding agent, ai coding agent docker, local ai agent for coding, self-hosted coding agent, code mode ai agent, ai agent edit_file, ai coding agent with shell and git, local coding agent ollama, open source coding agent, ai agent for programming">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/coding/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/coding/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/coding/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/coding/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/coding/">
+  <meta property="og:title" content="Local AI Coding Agent in Docker: Code Mode with 37 Tools">
+  <meta property="og:description" content="Code mode for a local AI coding agent: read files first, patch with edit_file, run tests in the shell, fix errors and show the diff.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI Agent Terminal - Code mode: a local AI coding agent in Docker">
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local AI Coding Agent in Docker: Code Mode with 37 Tools">
+  <meta name="twitter:description" content="Code mode for a local AI coding agent: read files first, patch with edit_file, run tests in the shell, fix errors and show the diff.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - Code mode: a local AI coding agent in Docker">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/coding/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>Code mode guide</span>
+      </nav>
+      <div class="kicker">CODE MODE GUIDE</div>
+      <h1>Code mode: <span class="grad-text">a local AI coding agent</span> in Docker</h1>
+      <p class="lead">AI Agent Terminal has a built-in <strong>Code</strong> agent mode: switch it on in Settings - General - Agent mode, and the agent works like a careful developer - reads the code first, patches files with <code>edit_file</code> instead of rewriting them, runs tests in the shell, fixes errors and reports a short diff with the check result. Any model works: local Ollama on 16 GB of RAM or a cloud API key.</p>
+      <div class="article-meta">
+        <span>Updated 26 Dec 2026</span><span aria-hidden="true">-</span><span>~7 min read</span><span aria-hidden="true">-</span><a href="/#install">Install in 4 commands</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#what">What Code mode gives you</a>
+        <a href="#enable">How to turn it on</a>
+        <a href="#tools">Code tools</a>
+        <a href="#workflow">Example workflow</a>
+        <a href="#safety">Safety</a>
+        <a href="#models">Local models and hardware</a>
+        <a href="#faq">FAQ: local AI coding agent</a>
+        <a href="#try">Try it yourself</a>
+        <a href="#next">What to read next</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">A <strong>local AI coding agent</strong> does not have to live in a cloud IDE. In AI Agent Terminal coding is an agent mode of the same self-hosted container: the agent reads files, edits them with <code>edit_file</code>, runs your tests and linters in the shell and shows what changed. No IDE plugin, no code upload to a SaaS - the repository stays in your workspace on your machine.</p>
+
+        <h2 id="what">What Code mode gives you</h2>
+        <p>Code mode is not just a label. When it is on, the agent gets a strict working order in its system prompt (the <code>CODE MODE</code> block) and a lower temperature, so it behaves like a disciplined developer rather than a chat partner:</p>
+        <ul>
+          <li><strong>Read before edit.</strong> The agent first inspects the project with <code>glob</code>, <code>read_file</code> and <code>search_text</code> - it does not patch code blindly.</li>
+          <li><strong>Targeted patches.</strong> Changes go through <code>edit_file</code> with an old/new pair, so only the needed lines change - the file is not rewritten from scratch.</li>
+          <li><strong>Check after edit.</strong> After a patch the agent runs the result in the shell - tests, a linter, the app or a script - and fixes errors it finds.</li>
+          <li><strong>Short report.</strong> The final answer contains a short diff (what changed) and the result of the check, not a wall of text.</li>
+          <li><strong>Stay in the workspace.</strong> Files outside the agent workspace are not touched without an explicit request.</li>
+          <li><strong>Lower temperature.</strong> In Code mode the model runs at temperature 0.1 instead of the usual 0.2 - more deterministic answers for code tasks.</li>
+        </ul>
+
+        <h2 id="enable">How to turn it on</h2>
+        <p>Open <strong>Settings - General</strong> and find <strong>Agent mode</strong>: choose <strong>Code</strong> instead of Chat and press Save. The next messages run in Code mode. The same settings row shows the hint: "Code mode: read files first, patch with edit_file, run checks after edits (temperature 0.1). Guard blocks dangerous shell commands."</p>
+        <p>To go back to a regular assistant (research, web, reports, chatting), switch Agent mode back to <strong>Chat</strong>. The setting is global for the agent, so one container can be your code editor in the morning and your research assistant at night.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Agent mode</th><th>Behaviour</th><th>Best for</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Chat</strong> (default)</td><td>Free ReAct loop: answer, search the web, call tools as needed</td><td>Questions, research, reports, crypto, Telegram and cron tasks</td></tr>
+              <tr><td><strong>Code</strong></td><td>Strict order: read files first, patch with edit_file, run checks, fix errors, show the diff</td><td>Bug fixes, refactoring, tests, small features, scripts</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tools">Code tools</h2>
+        <p>Code mode uses the same 37 built-in tools, but for a coding task it mostly relies on a compact set:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>read_file</code></td><td>Reads text and code (about 60 extensions), supports line ranges and offsets, auto-detects encoding; reads PDF text too</td></tr>
+              <tr><td><code>edit_file</code></td><td>Targeted edits with old/new blocks (batch edits in one call); the main tool of a patch</td></tr>
+              <tr><td><code>write_file</code></td><td>Creates new files (append and diff preview supported)</td></tr>
+              <tr><td><code>glob</code>, <code>list_dir</code>, <code>search_text</code>, <code>file_info</code></td><td>Find files and code, overview of a folder, file metadata</td></tr>
+              <tr><td><code>shell</code></td><td>Runs tests, linters, scripts and builds - as the sandbox user inside the container</td></tr>
+              <tr><td><code>git_status</code>, <code>git_diff</code>, <code>git_commit</code></td><td>See what changed in the repo and commit the result</td></tr>
+              <tr><td>MCP servers</td><td>Playwright (open docs, check a UI), filesystem, git, memory and any other MCP server you connect</td></tr>
+              <tr><td><code>remember</code>, <code>recall</code>, skills, <code>cronjob_manage</code></td><td>Project conventions, reusable recipes and scheduled checks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For a real visible browser (log in to your staging site, click through a UI) there is the CDP browser tool with the host bridge - see the <a href="/how-it-works/">how it works</a> page.</p>
+
+        <h2 id="workflow">Example workflow</h2>
+        <p>Ask in chat, for example: <em>"find the bug in parser.py, fix it and run the tests"</em>. In Code mode the loop looks like this:</p>
+        <ol>
+          <li><code>glob</code> / <code>search_text</code> - the agent finds <code>parser.py</code> and the tests that cover it.</li>
+          <li><code>read_file</code> - reads the function and the failing test, no guessing.</li>
+          <li><code>edit_file</code> - replaces the broken lines with an old/new patch.</li>
+          <li><code>shell</code> - runs <code>pytest</code> (or the project test command) inside the workspace.</li>
+          <li>If the test fails - reads the error, edits again, re-runs until it is green.</li>
+          <li>Final answer: a short diff and the test output; optionally <code>git_commit</code> if you ask for it.</li>
+        </ol>
+        <p>Typical tasks that work well:</p>
+        <ul>
+          <li>Fix a bug or a failing test and prove the fix with the test suite.</li>
+          <li>Refactor one function or module without touching the rest of the file.</li>
+          <li>Add tests for existing code and run them.</li>
+          <li>Write a small script or a new module from a description.</li>
+          <li>Update dependencies, configs or version strings across files.</li>
+          <li>Explain how a file works: read the code and write a short summary.</li>
+        </ul>
+
+        <h2 id="safety">Safety</h2>
+        <p>Code mode runs with the same protections as the rest of the agent, so a local coding agent does not mean "a shell with root":</p>
+        <ul>
+          <li><strong>Workspace only</strong> - file tools are limited to the agent workspace folder (symlink and <code>.secrets</code> guards included).</li>
+          <li><strong>Shell isolation</strong> - commands run as a separate unprivileged sandbox user; chats, API keys and MCP/cron configs in <code>data/</code> are not readable.</li>
+          <li><strong>Dangerous command guard</strong> - with Approvals on, the guard blocks destructive shell commands such as <code>rm -rf</code>, <code>git push --force</code>, <code>curl | sh</code>, <code>ssh</code> and <code>docker rm</code>.</li>
+          <li><strong>Full access is off by default</strong> - you can allow it in Settings - General for a specific machine, but the default is a sandboxed workspace.</li>
+        </ul>
+
+        <h2 id="models">Local models and hardware</h2>
+        <p>The agent is model-agnostic: any OpenAI-compatible provider works - Ollama, LM Studio, vLLM, llama.cpp, DeepSeek, OpenRouter, Groq, ASI1. That means a coding agent can run fully locally or use a cloud key when the task needs more brain power.</p>
+        <ul>
+          <li><strong>CPU only, 16 GB RAM</strong> - 7-8B Ollama models work for small edits, scripts and file work; tested on an Intel N97 mini-PC.</li>
+          <li><strong>4 GB GPU</strong> - Qwen 3.5 4B (<code>qwen3.5:4b</code>) fits in VRAM and is the recommended local model for small tasks (tested on an RTX 3050 laptop).</li>
+          <li><strong>Hard tasks</strong> - when a local model is not enough, add a cloud provider in Settings - Providers and switch the model in the picker; the same chat continues with the same workspace.</li>
+        </ul>
+        <p>See the <a href="/ollama/">Ollama guide</a> for the exact setup, and the <a href="/local-llm/">local LLM guide</a> if you run llama.cpp directly.</p>
+
+        <h2 id="faq">FAQ: local AI coding agent</h2>
+        <details class="faq">
+          <summary>Does AI Agent Terminal have a coding mode?</summary>
+          <div class="faq-a">Yes. Settings - General - Agent mode - Code. In Code mode the agent reads files first, patches them with edit_file, runs checks in the shell after edits and reports a short diff with the result of the check.</div>
+        </details>
+        <details class="faq">
+          <summary>Can a local AI agent edit code without rewriting whole files?</summary>
+          <div class="faq-a">Yes - Code mode uses the edit_file tool with an old/new pair, so only the needed lines change. write_file is used for new files. Line ranges and encoding are detected automatically by read_file.</div>
+        </details>
+        <details class="faq">
+          <summary>Can it run tests and fix errors on its own?</summary>
+          <div class="faq-a">Yes. The Code mode order is strict: read - edit - run tests or a linter in the shell - fix the errors - show the diff. The shell runs as the sandbox user inside the container.</div>
+        </details>
+        <details class="faq">
+          <summary>Does Code mode work with a local Ollama model?</summary>
+          <div class="faq-a">Yes. Any OpenAI-compatible provider works. On 16 GB RAM and a CPU 7-8B models handle small edits and scripts; on a 4 GB GPU Qwen 3.5 4B fits in VRAM. For larger tasks you can switch to a cloud model - the workspace stays the same.</div>
+        </details>
+        <details class="faq">
+          <summary>What protects my files from a coding agent?</summary>
+          <div class="faq-a">Workspace-only file tools, a symlink and .secrets guard, shell isolation as an unprivileged sandbox user, and the dangerous command guard (rm -rf, git push --force, curl | sh, ssh, docker rm). Full access is off by default.</div>
+        </details>
+        <details class="faq">
+          <summary>Can the agent work with git?</summary>
+          <div class="faq-a">Yes: git_status, git_diff and git_commit show what changed and commit the result. Force push is blocked by the guard, and the agent only commits when you ask it to.</div>
+        </details>
+
+        <h2 id="try">Try it yourself</h2>
+        <p>Install the agent in four commands, open Settings - General - Agent mode - Code, and give it a bug:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/ollama/">Ollama guide</a>
+          <a class="btn btn-ghost" href="/how-it-works/">How it works</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">What to read next</h2>
+        <ul>
+          <li><a href="/vs-cloud/">Local AI agent vs cloud agent</a> - where data lives, what it costs and when cloud is still better.</li>
+          <li><a href="/windows/">Install on Windows</a> - Setup.exe, Docker Desktop and PowerShell for a Windows PC.</li>
+          <li><a href="/ollama/">Ollama + local AI agent in Docker</a> - connect a local model for Code mode.</li>
+          <li><a href="/mcp/">What is an MCP server and how to connect one</a> - add Playwright, git or filesystem tools to the agent.</li>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> - the agent loop, tools and security under the hood.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/"><span class="arr" aria-hidden="true">&lt;-</span> Back to home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Guides</div>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/mcp/">MCP server guide</a>
+          <a href="/telegram/">Telegram bot guide</a>
+          <a href="/coding/">AI coding agent (Code mode)</a>
+          <a href="/windows/">Install on Windows</a>
+          <a href="/vs-cloud/">Local vs cloud agent</a>
+          <a href="/cron/">Cron tasks guide</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/api/">Public API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#what">What Code mode gives</a>
+          <a href="#enable">Turn it on</a>
+          <a href="#workflow">Example workflow</a>
+          <a href="#faq">FAQ</a>
+          <a href="#safety">Safety</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Code mode: a local AI coding agent in Docker",
+      "description": "How Code mode turns the self-hosted AI agent into a local AI coding agent: read files first, patch with edit_file, run tests in the shell, fix errors and show the diff. 37 tools, local Ollama models, safety guards.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/coding/",
+      "mainEntityOfPage": "https://aiagentterminal.space/coding/",
+      "image": "https://aiagentterminal.space/assets/og.png",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Docker (Linux, macOS, Windows)"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiagentterminal.space/"},
+        {"@type": "ListItem", "position": 2, "name": "Code mode guide", "item": "https://aiagentterminal.space/coding/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Does AI Agent Terminal have a coding mode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Settings - General - Agent mode - Code. In Code mode the agent reads files first, patches them with edit_file, runs checks in the shell after edits and reports a short diff with the result of the check."}},
+        {"@type": "Question", "name": "Can a local AI agent edit code without rewriting whole files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - Code mode uses the edit_file tool with an old/new pair, so only the needed lines change. write_file is used for new files. Line ranges and encoding are detected automatically by read_file."}},
+        {"@type": "Question", "name": "Can it run tests and fix errors on its own?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Code mode order is strict: read - edit - run tests or a linter in the shell - fix the errors - show the diff. The shell runs as the sandbox user inside the container."}},
+        {"@type": "Question", "name": "Does Code mode work with a local Ollama model?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any OpenAI-compatible provider works. On 16 GB RAM and a CPU 7-8B models handle small edits and scripts; on a 4 GB GPU Qwen 3.5 4B fits in VRAM. For larger tasks you can switch to a cloud model - the workspace stays the same."}},
+        {"@type": "Question", "name": "What protects my files from a coding agent?", "acceptedAnswer": {"@type": "Answer", "text": "Workspace-only file tools, a symlink and .secrets guard, shell isolation as an unprivileged sandbox user, and the dangerous command guard (rm -rf, git push --force, curl | sh, ssh, docker rm). Full access is off by default."}},
+        {"@type": "Question", "name": "Can the agent work with git?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: git_status, git_diff and git_commit show what changed and commit the result. Force push is blocked by the guard, and the agent only commits when you ask it to."}}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261221a"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>

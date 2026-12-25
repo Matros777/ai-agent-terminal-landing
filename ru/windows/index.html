@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Локальный ИИ-агент на Windows: Setup.exe и Docker Desktop</title>
+  <meta name="description" content="Установка локального ИИ-агента на Windows: Setup.exe ставит Docker Desktop, запускает контейнер и открывает localhost:8020. PowerShell, обновление, Ollama.">
+  <meta name="keywords" content="локальный ии агент на windows, локальный ии агент на пк, ии агент windows, ии агент docker desktop, self-hosted ии агент windows, локальный ии агент windows 10, ollama windows docker, ии агент setup exe, local ai agent for windows">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ru/windows/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/windows/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/windows/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/windows/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/windows/">
+  <meta property="og:title" content="Локальный ИИ-агент на Windows: Setup.exe и Docker Desktop">
+  <meta property="og:description" content="Установка локального ИИ-агента на Windows: Setup.exe ставит Docker Desktop, запускает контейнер и открывает localhost:8020. PowerShell, обновление, Ollama.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI Agent Terminal - локальный ИИ-агент на Windows">
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Локальный ИИ-агент на Windows: Setup.exe и Docker Desktop">
+  <meta name="twitter:description" content="Установка локального ИИ-агента на Windows: Setup.exe ставит Docker Desktop, запускает контейнер и открывает localhost:8020. PowerShell, обновление, Ollama.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-ru.png">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - локальный ИИ-агент на Windows">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Зачем self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Локальные модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/windows/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Установка на Windows</span>
+      </nav>
+      <div class="kicker">ГАЙД ДЛЯ WINDOWS</div>
+      <h1><span class="grad-text">Локальный ИИ-агент на Windows</span>: Setup.exe и Docker Desktop</h1>
+      <p class="lead">AI Agent Terminal работает на Windows 10/11 через Docker Desktop. Установщик в один клик <strong>AI-Agent-Terminal-Setup.exe</strong> ставит Docker Desktop, если его нет, скачивает проект в <code>%USERPROFILE%\ai-agent-terminal</code>, собирает и запускает контейнер, открывает <code>http://localhost:8020</code> и создаёт ярлык на рабочем столе. Для тех, кто любит терминал, есть однострочник для PowerShell.</p>
+      <div class="article-meta">
+        <span>Обновлено 26 дек 2026</span><span aria-hidden="true">-</span><span>~7 мин чтения</span><span aria-hidden="true">-</span><a href="/ru/#install">Установка в 4 команды</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="На этой странице">
+        <div class="toc-title">На этой странице</div>
+        <a href="#requirements">Что нужно</a>
+        <a href="#setup">Setup.exe в один клик</a>
+        <a href="#powershell">Установка через PowerShell</a>
+        <a href="#ollama">Ollama на Windows</a>
+        <a href="#update">Обновление</a>
+        <a href="#bridge">Chrome на хосте (опционально)</a>
+        <a href="#faq">FAQ: Windows</a>
+        <a href="#try">Попробовать</a>
+        <a href="#next">Что почитать дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">Windows - полноценная платформа для этого <strong>локального ИИ-агента</strong>: сам агент работает в одном Docker-контейнере, а Docker Desktop запускается поверх WSL 2. На хосте не нужны ни Python, ни Node.js, ни компилятор - всё уже есть в контейнере: 37 инструментов, MCP-серверы, Playwright, Telegram-бот и cron.</p>
+
+        <h2 id="requirements">Что нужно</h2>
+        <ul>
+          <li><strong>Windows 10 или 11</strong> (64-бит).</li>
+          <li><strong>Docker Desktop</strong> с backend WSL 2 - Setup.exe поставит его сам, если Docker ещё не установлен (вход в Docker можно пропустить).</li>
+          <li><strong>Модель</strong>: бесплатный облачный API-ключ (например, ASI1) или локальная модель Ollama на этом же ПК.</li>
+          <li>Права администратора для установки Docker Desktop (только если Docker ещё не стоит).</li>
+        </ul>
+
+        <h2 id="setup">Setup.exe в один клик</h2>
+        <p>Скачайте установщик со страницы релизов на GitHub и запустите двойным кликом:</p>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="https://github.com/Matros777/ai-agent-terminal/releases/latest/download/AI-Agent-Terminal-Setup.exe" target="_blank" rel="noopener">Скачать AI-Agent-Terminal-Setup.exe <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal/releases/latest" target="_blank" rel="noopener">Страница релиза</a>
+        </div>
+        <p>Что делает установщик, по шагам:</p>
+        <ol>
+          <li>Ставит <strong>Docker Desktop</strong>, если его нет (вход можно пропустить).</li>
+          <li>Скачивает проект в <code>%USERPROFILE%\ai-agent-terminal</code>.</li>
+          <li>Собирает и запускает контейнер командой <code>docker compose up -d --build</code>.</li>
+          <li>Открывает <code>http://localhost:8020</code> и создаёт ярлык на рабочем столе.</li>
+        </ol>
+        <p><strong>SmartScreen.</strong> EXE пока не подписан код-сертификатом, поэтому Windows может показать синее окно SmartScreen - нажмите <strong>«Подробнее» -&gt; «Выполнить в любом случае»</strong>. Если Windows всё равно блокирует скачанный файл: правый клик - <strong>Свойства</strong> - галочка <strong>«Разблокировать»</strong> - ОК, или в PowerShell:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="Unblock-File .\AI-Agent-Terminal-Setup.exe">Копировать</button><pre><code>Unblock-File .\AI-Agent-Terminal-Setup.exe</code></pre></div>
+        <p><strong>Проверка целостности (опционально).</strong> Сравните SHA-256 файла с <code>SHA256SUMS.txt</code> на <a href="https://github.com/Matros777/ai-agent-terminal/releases/latest" target="_blank" rel="noopener">странице релиза</a> (файл сумм подписан - <code>SHA256SUMS.txt.sig</code>, SSH ED25519):</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="(Get-FileHash .\AI-Agent-Terminal-Setup.exe -Algorithm SHA256).Hash.ToLower()">Копировать</button><pre><code>(Get-FileHash .\AI-Agent-Terminal-Setup.exe -Algorithm SHA256).Hash.ToLower()</code></pre></div>
+
+        <h2 id="powershell">Установка через PowerShell</h2>
+        <p>Если Docker Desktop уже установлен и вы предпочитаете терминал, выполните в PowerShell:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.ps1 | iex">Копировать</button><pre><code>irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.ps1 | iex</code></pre></div>
+        <p>Или сделайте то же вручную через Git и Docker Desktop:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <p>После запуска откройте <code>http://localhost:8020</code>, нажмите шестерёнку в верхней панели и добавьте любого OpenAI-совместимого провайдера в <strong>Настройки - Провайдеры</strong> (пресет ASI1, OpenRouter, Ollama, LM Studio, Groq, DeepSeek или свой base URL + ключ), запросите список моделей, добавьте нужные и нажмите <strong>«Use»</strong>.</p>
+
+        <h2 id="ollama">Ollama на Windows</h2>
+        <p>Установите <a href="https://ollama.com/download/windows" target="_blank" rel="noopener">Ollama для Windows</a> и скачайте модель, например <code>ollama pull qwen2.5:7b</code> (16 ГБ RAM) или <code>ollama pull qwen3.5:4b</code> (помещается в GPU 4 ГБ). Агент работает внутри Docker Desktop, поэтому хост виден из контейнера как <code>host.docker.internal</code>:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Поле</th><th>Значение</th></tr></thead>
+            <tbody>
+              <tr><td>Base URL</td><td><code>http://host.docker.internal:11434/v1</code></td></tr>
+              <tr><td>API-ключ</td><td><code>ollama</code></td></tr>
+              <tr><td>Модель</td><td><code>qwen2.5:7b</code> (или <code>qwen3.5:4b</code> на GPU 4 ГБ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Подробности - выбор модели, tool calling и настройка под слабое железо - в <a href="/ru/ollama/">гайде по Ollama</a>.</p>
+
+        <h2 id="update">Обновление</h2>
+        <p>Три способа, и все сохраняют чаты, ключи, настройки и workspace (они лежат в Docker-томах <code>aat-data</code>, <code>aat-workspace</code> и <code>aat-generated</code>):</p>
+        <ul>
+          <li><strong>В приложении</strong> - стрелка обновления рядом с ONLINE: скачивает подписанный релиз, проверяет SHA-256 и SSH-подпись (<code>SHA256SUMS.txt.sig</code>) офлайн, делает бэкап и перезапускает контейнер.</li>
+          <li><strong>Скрипт</strong> - <code>.\update.ps1</code> в папке проекта (Windows PowerShell).</li>
+          <li><strong>Вручную</strong> - <code>cd $env:USERPROFILE\ai-agent-terminal; git pull; docker compose up -d --build</code>.</li>
+        </ul>
+        <p>После пересборки контейнер перезапускается сам - обновите страницу в браузере (Ctrl+F5).</p>
+
+        <h2 id="bridge">Chrome на хосте (опционально)</h2>
+        <p>По умолчанию у агента headless-браузер Playwright внутри контейнера. Если сайту нужен ваш настоящий Chrome (логины, cookies, видимое окно), AI Agent Terminal может управлять Chrome на Windows-хосте через <strong>CDP-мост</strong>:</p>
+        <ul>
+          <li><strong>AI-Agent-Terminal-Setup.exe</strong> кладёт <code>AAT-Bridge.exe</code> в <code>%LOCALAPPDATA%\ai-agent-terminal\bridge</code>, добавляет автозапуск при входе в систему (HKCU <code>Run\AAT-Bridge</code>) и запускает его.</li>
+          <li>Профиль Chrome хранится на диске: <code>%LOCALAPPDATA%\ai-agent-terminal\chrome-cdp-profile</code> - залогиньтесь в нужные сайты в этом окне один раз.</li>
+          <li>Проверить, что мост жив: <code>curl.exe http://127.0.0.1:9222/_aat/ping</code> -&gt; <code>{"ok": true, "bridge": true, ...}</code>.</li>
+          <li>Обновить Chrome: <code>chrome://settings/help</code> или <code>winget upgrade Google.Chrome</code>.</li>
+          <li>Остановить / удалить мост: закрыть <code>AAT-Bridge.exe</code> и убрать его из автозапуска.</li>
+        </ul>
+        <p>Сам переключатель браузера - в <strong>Настройках - Общие</strong>; полные шаги (включая вариант для Linux/WSL) - в <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README</a> и на странице <a href="/ru/how-it-works/">как это работает</a>.</p>
+
+        <h2 id="faq">FAQ: Windows</h2>
+        <details class="faq">
+          <summary>Работает ли AI Agent Terminal на Windows?</summary>
+          <div class="faq-a">Да. Он работает в одном Docker-контейнере через Docker Desktop (backend WSL 2). Установщик AI-Agent-Terminal-Setup.exe в один клик ставит Docker Desktop, если его нет, запускает контейнер и открывает http://localhost:8020.</div>
+        </details>
+        <details class="faq">
+          <summary>Нужен ли Docker Desktop на Windows?</summary>
+          <div class="faq-a">Да. Агент, его инструменты, MCP-серверы и Playwright работают внутри контейнера, поэтому Docker Desktop - единственное, что ставится на хост. Setup.exe может установить его за вас.</div>
+        </details>
+        <details class="faq">
+          <summary>Что устанавливает AI-Agent-Terminal-Setup.exe?</summary>
+          <div class="faq-a">Docker Desktop, если его нет; проект в %USERPROFILE%\ai-agent-terminal; запущенный контейнер; ярлык на рабочем столе; опционально AAT-Bridge.exe для настоящего окна Chrome (%LOCALAPPDATA%\ai-agent-terminal\bridge).</div>
+        </details>
+        <details class="faq">
+          <summary>Setup.exe подписан?</summary>
+          <div class="faq-a">Пока нет - SmartScreen может предупредить, нажмите «Подробнее» -&gt; «Выполнить в любом случае». Файл можно проверить: сравните его SHA-256 с SHA256SUMS.txt на странице релиза; файл сумм подписан (SHA256SUMS.txt.sig, SSH ED25519).</div>
+        </details>
+        <details class="faq">
+          <summary>Где хранятся чаты, ключи и workspace?</summary>
+          <div class="faq-a">В Docker-томах: aat-data (чаты, настройки, ключи, конфиги MCP и cron), aat-workspace (рабочая папка агента, загрузки, скиллы) и aat-generated (сгенерированные медиа). Они переживают обновления и пересборку контейнера.</div>
+        </details>
+        <details class="faq">
+          <summary>Можно ли использовать локальную модель Ollama на Windows?</summary>
+          <div class="faq-a">Да. Установите Ollama для Windows, скачайте модель и в Настройках - Провайдеры укажите base URL http://host.docker.internal:11434/v1 и API-ключ ollama. Контейнеры Docker Desktop видят хост Windows через host.docker.internal.</div>
+        </details>
+        <details class="faq">
+          <summary>Как обновляться на Windows?</summary>
+          <div class="faq-a">Нажмите стрелку обновления рядом с ONLINE в приложении (проверит подписанный релиз и перезапустит контейнер), или запустите .\update.ps1, или выполните git pull + docker compose up -d --build в %USERPROFILE%\ai-agent-terminal.</div>
+        </details>
+
+        <h2 id="try">Попробовать</h2>
+        <p>Скачайте установщик, запустите его и откройте <code>http://localhost:8020</code>:</p>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="https://github.com/Matros777/ai-agent-terminal/releases/latest/download/AI-Agent-Terminal-Setup.exe" target="_blank" rel="noopener">Скачать Setup.exe <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/ru/#install">Установка в 4 команды</a>
+          <a class="btn btn-ghost" href="/ru/ollama/">Гайд по Ollama</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/coding/">Режим «Код»: локальный ИИ-агент для кодинга в Docker</a> - читает файлы, правит через edit_file, гоняет тесты, показывает дифф.</li>
+          <li><a href="/ru/vs-cloud/">Локальный ИИ-агент или облако</a> - данные, цена, инструменты и когда облако всё ещё лучше.</li>
+          <li><a href="/ru/local-llm/">Локальная LLM на своём ПК: запуск за 4 команды</a> - что под капотом и сколько нужно VRAM.</li>
+          <li><a href="/ru/telegram/">ИИ-агент в Телеграм</a> - управляйте тем же агентом из Telegram.</li>
+          <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> - цикл агента, инструменты и безопасность.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">&lt;-</span> На главную</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/ollama/">Гайд по Ollama</a>
+          <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/telegram/">Гайд по Telegram-боту</a>
+          <a href="/ru/coding/">ИИ-агент для кодинга (режим «Код»)</a>
+          <a href="/ru/windows/">Установка на Windows</a>
+          <a href="/ru/vs-cloud/">Локальный агент или облако</a>
+          <a href="/ru/cron/">Гайд по cron-задачам</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+          <a href="/ru/api/">Публичный API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На странице</div>
+          <a href="#setup">Setup.exe</a>
+          <a href="#powershell">PowerShell</a>
+          <a href="#ollama">Ollama</a>
+          <a href="#update">Обновление</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Локальный ИИ-агент на Windows: Setup.exe и Docker Desktop",
+      "description": "Как установить AI Agent Terminal на Windows 10/11: установщик AI-Agent-Terminal-Setup.exe в один клик, установка через PowerShell, обновление, Ollama через host.docker.internal и опциональный CDP-мост для Chrome.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/windows/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/windows/",
+      "image": "https://aiagentterminal.space/assets/og-ru.png",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10/11, Docker Desktop"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://aiagentterminal.space/ru/"},
+        {"@type": "ListItem", "position": 2, "name": "Установка на Windows", "item": "https://aiagentterminal.space/ru/windows/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Работает ли AI Agent Terminal на Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Он работает в одном Docker-контейнере через Docker Desktop (backend WSL 2). Установщик AI-Agent-Terminal-Setup.exe в один клик ставит Docker Desktop, если его нет, запускает контейнер и открывает http://localhost:8020."}},
+        {"@type": "Question", "name": "Нужен ли Docker Desktop на Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Агент, его инструменты, MCP-серверы и Playwright работают внутри контейнера, поэтому Docker Desktop - единственное, что ставится на хост. Setup.exe может установить его за вас."}},
+        {"@type": "Question", "name": "Что устанавливает AI-Agent-Terminal-Setup.exe?", "acceptedAnswer": {"@type": "Answer", "text": "Docker Desktop, если его нет; проект в %USERPROFILE%\\ai-agent-terminal; запущенный контейнер; ярлык на рабочем столе; опционально AAT-Bridge.exe для настоящего окна Chrome (%LOCALAPPDATA%\\ai-agent-terminal\\bridge)."}},
+        {"@type": "Question", "name": "Setup.exe подписан?", "acceptedAnswer": {"@type": "Answer", "text": "Пока нет - SmartScreen может предупредить, нажмите «Подробнее» -> «Выполнить в любом случае». Файл можно проверить: сравните его SHA-256 с SHA256SUMS.txt на странице релиза; файл сумм подписан (SHA256SUMS.txt.sig, SSH ED25519)."}},
+        {"@type": "Question", "name": "Где хранятся чаты, ключи и workspace?", "acceptedAnswer": {"@type": "Answer", "text": "В Docker-томах: aat-data (чаты, настройки, ключи, конфиги MCP и cron), aat-workspace (рабочая папка агента, загрузки, скиллы) и aat-generated (сгенерированные медиа). Они переживают обновления и пересборку контейнера."}},
+        {"@type": "Question", "name": "Можно ли использовать локальную модель Ollama на Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Установите Ollama для Windows, скачайте модель и в Настройках - Провайдеры укажите base URL http://host.docker.internal:11434/v1 и API-ключ ollama. Контейнеры Docker Desktop видят хост Windows через host.docker.internal."}},
+        {"@type": "Question", "name": "Как обновляться на Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Нажмите стрелку обновления рядом с ONLINE в приложении (проверит подписанный релиз и перезапустит контейнер), или запустите .\\update.ps1, или выполните git pull + docker compose up -d --build в %USERPROFILE%\\ai-agent-terminal."}}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261221a"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>

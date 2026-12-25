@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local AI Agent vs Cloud Agent: Data, Cost, Tools Compared</title>
+  <meta name="description" content="Local AI agent vs cloud agent: where your data lives, what you pay, which tools work out of the box - and when a cloud model is still the better choice.">
+  <meta name="keywords" content="local ai agent vs cloud, local ai agent vs claude, local ai agent vs chatgpt, self-hosted vs cloud ai agent, local vs cloud ai agent, ai agent cost, free local ai agent, ai agent privacy, open source ai agent vs saas, local ai agent vs cloud ai agent">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/vs-cloud/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/vs-cloud/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/vs-cloud/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/vs-cloud/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/vs-cloud/">
+  <meta property="og:title" content="Local AI Agent vs Cloud Agent: Data, Cost, Tools Compared">
+  <meta property="og:description" content="Local AI agent vs cloud agent: where your data lives, what you pay, which tools work out of the box - and when a cloud model is still the better choice.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI Agent Terminal - local AI agent vs cloud agent">
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local AI Agent vs Cloud Agent: Data, Cost, Tools Compared">
+  <meta name="twitter:description" content="Local AI agent vs cloud agent: where your data lives, what you pay, which tools work out of the box - and when a cloud model is still the better choice.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og.png">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - local AI agent vs cloud agent">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/vs-cloud/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>Local vs cloud agent</span>
+      </nav>
+      <div class="kicker">LOCAL VS CLOUD</div>
+      <h1>Local AI agent vs <span class="grad-text">cloud agent</span>: data, cost, tools</h1>
+      <p class="lead">A cloud agent rents you a model and a platform. A local AI agent runs on your machine - your files, your keys, your workspace - and the model is your choice: a local Ollama model for $0 or a cloud API key when a task needs more brain power. Here is an honest comparison, including when cloud is still the better call.</p>
+      <div class="article-meta">
+        <span>Updated 26 Dec 2026</span><span aria-hidden="true">-</span><span>~8 min read</span><span aria-hidden="true">-</span><a href="/#install">Install in 4 commands</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#short">The short answer</a>
+        <a href="#data">Where your data lives</a>
+        <a href="#cost">What it costs</a>
+        <a href="#tools">Tools out of the box</a>
+        <a href="#models">Local and cloud models together</a>
+        <a href="#when-cloud">When cloud is still better</a>
+        <a href="#not">What we don't do</a>
+        <a href="#faq">FAQ: local vs cloud</a>
+        <a href="#try">Try it yourself</a>
+        <a href="#next">What to read next</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">"Local" here means <strong>where the agent runs and where your data lives</strong>, not that you are stuck with weak models. AI Agent Terminal is one Docker container on your machine with 37 built-in tools; the LLM behind it can be a local Ollama model or any OpenAI-compatible cloud provider, and you switch between them in the model picker at any time.</p>
+
+        <h2 id="short">The short answer</h2>
+        <p>"Local AI agent vs cloud agent" usually comes down to one question: who holds your files, keys and chats - and what do you pay for that.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Criteria</th><th>Cloud agents (SaaS)</th><th>Agent frameworks (n8n, LangChain)</th><th>AI Agent Terminal</th></tr></thead>
+            <tbody>
+              <tr><td>Where data lives</td><td>On someone else's servers; account required</td><td>Wherever you deploy it, but flows and keys are on you</td><td><strong>Your machine.</strong> One Docker container, SQLite and three data volumes</td></tr>
+              <tr><td>Cost</td><td>Subscription and request limits</td><td>Free, but takes dev and maintenance time</td><td><strong>Free, AGPL-3.0.</strong> Pay only for the model - or $0 with Ollama</td></tr>
+              <tr><td>Built-in tools</td><td>Depends on the plan</td><td>You build them or hunt for integrations</td><td><strong>37 built-in</strong> - shell, files, web, memory, git, media, MCP</td></tr>
+              <tr><td>Browser and MCP</td><td>Rarely, and with limits</td><td>Manual setup</td><td><strong>Playwright MCP preinstalled</strong> + MCP stdio/HTTP and presets</td></tr>
+              <tr><td>Telegram and cron</td><td>Separate paid add-ons</td><td>Node/code work to wire up</td><td><strong>Telegram bot and cron reports</strong> already included</td></tr>
+              <tr><td>Local models</td><td>Rarely</td><td>Through code and wrappers</td><td><strong>Ollama, LM Studio, vLLM, llama.cpp</strong> and any OpenAI-compatible API</td></tr>
+              <tr><td>Time to first result</td><td>Sign up, pick a plan, configure</td><td>Hours or days for the first flow</td><td><strong>4 commands</strong> and open <code>http://localhost:8020</code></td></tr>
+              <tr><td>Hardware requirements</td><td>Their servers - but you pay with a subscription</td><td>Often a VPS, GPU or a paid cloud plan</td><td><strong>A mini-PC or an old laptop.</strong> 16 GB RAM and a CPU are enough; GPU optional</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="data">Where your data lives</h2>
+        <p>Everything the agent knows sits in three Docker volumes on your machine:</p>
+        <ul>
+          <li><code>aat-data</code> - settings, chats (<code>chats.db</code>, SQLite), providers and keys, MCP and cron configs.</li>
+          <li><code>aat-workspace</code> - the agent working folder: files, uploads, skills, screenshots, reports.</li>
+          <li><code>aat-generated</code> - generated images and media.</li>
+        </ul>
+        <p>There is no account, no telemetry and no vendor lock-in. Outbound calls go only to the model provider you configured and to the tools you enabled (for example a search API, the Telegram bot or an MCP server you added). And if you use a local Ollama model, even the model call stays on your network.</p>
+
+        <h2 id="cost">What it costs</h2>
+        <p>The app is free under AGPL-3.0: no seats, no per-request markup. You pay only for the model - and with Ollama on your own hardware that is $0. The real price is the hardware you already have:</p>
+        <ul>
+          <li><strong>Mini-PC, Intel N97, 16 GB RAM, no GPU</strong> - install ~314 s; 7-8B Ollama models run on CPU.</li>
+          <li><strong>Old laptop, AMD A4-3300M, 2 cores, 2.2 GB RAM, no GPU</strong> - image build ~14 min, then all 37 tools, file tools and shell work with a free ASI1 key (no local models).</li>
+          <li><strong>Laptop with NVIDIA RTX 3050 4 GB</strong> - local Ollama models work well; Qwen 3.5 4B (<code>qwen3.5:4b</code>) fits in VRAM.</li>
+        </ul>
+        <p>Compare that with a cloud agent subscription: a fixed monthly price per seat plus request limits, no matter how much you actually use it.</p>
+
+        <h2 id="tools">Tools out of the box</h2>
+        <p>A cloud agent sells you a model; the tools around it are often limited by the plan. Here all 37 tools are included and working after four commands:</p>
+        <ul>
+          <li><strong>Shell and files</strong> - <code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>, <code>file_info</code>.</li>
+          <li><strong>Web and search</strong> - <code>web_fetch</code>, <code>http_get</code>, search and news tools.</li>
+          <li><strong>Memory and history</strong> - the agent remembers facts, rules and past chats.</li>
+          <li><strong>Git and tunnel</strong> - <code>git_status</code>, <code>git_diff</code>, <code>git_commit</code>, <code>ssh_tunnel</code>.</li>
+          <li><strong>MCP and browser</strong> - Playwright MCP preinstalled, stdio and HTTP MCP servers, the CDP browser (a real Chrome window on your computer through the host bridge).</li>
+          <li><strong>Telegram and cron</strong> - a self-hosted Telegram bot (text, photos, voice) and scheduled tasks with reports.</li>
+          <li><strong>Code mode</strong> - a coding mode: read files first, patch with <code>edit_file</code>, run tests in the shell, fix errors, show the diff.</li>
+          <li><strong>Skills</strong> - markdown recipes the agent can load for repeatable work.</li>
+        </ul>
+
+        <h2 id="models">Local and cloud models together</h2>
+        <p>The model is a setting, not a lock-in. Connect Ollama, LM Studio, vLLM or llama.cpp for private tasks - and add DeepSeek, OpenRouter, Groq, ASI1 or any OpenAI-compatible endpoint for hard ones. The model picker shows each model's context window; switching does not reset your chat or workspace.</p>
+        <p>That is the practical middle ground in the "local vs cloud" debate: keep the agent and the data local, and choose per task whether the model runs on your GPU or in the cloud.</p>
+
+        <h2 id="when-cloud">When cloud is still better</h2>
+        <p>Being honest: a local agent is not always the right answer.</p>
+        <ul>
+          <li><strong>You need the strongest model and have no GPU.</strong> Front-line cloud models are still smarter for very hard reasoning and big refactors. The terminal works with them - you just need an API key.</li>
+          <li><strong>You don't want to run Docker.</strong> A SaaS agent needs no setup at all; here you need Docker and four commands (or one Setup.exe on Windows).</li>
+          <li><strong>You need a multi-user team platform.</strong> This is a personal agent on your machine, not a multi-tenant SaaS with seats and shared roles.</li>
+          <li><strong>You need everything inside a managed cloud.</strong> Compliance, SSO and audit trails of a big vendor are out of scope here.</li>
+        </ul>
+
+        <h2 id="not">What we don't do</h2>
+        <p>Focus is a feature: every skipped feature keeps the container small, the prompt short and the behaviour predictable.</p>
+        <ul>
+          <li><strong>No multi-tenant SaaS</strong> - it is your personal agent, not a cloud account with seats, quotas and billing.</li>
+          <li><strong>No 20 messengers</strong> - one web UI (PWA), one Telegram bot and cron reports.</li>
+          <li><strong>No visual workflow builder</strong> - the agent decides the next step itself.</li>
+          <li><strong>No 70B requirement</strong> - built for 7-8B local models on CPU: a plain JSON ReAct loop, short context and toggleable tools.</li>
+        </ul>
+
+        <h2 id="faq">FAQ: local vs cloud</h2>
+        <details class="faq">
+          <summary>Is a local AI agent cheaper than a cloud agent?</summary>
+          <div class="faq-a">The app is free (AGPL-3.0) and with Ollama on your own hardware the model is free too - you pay for electricity and hardware you already have. You pay only for a cloud model if you choose to use one. A cloud agent charges a subscription and limits requests.</div>
+        </details>
+        <details class="faq">
+          <summary>Is a local AI agent different from Claude or ChatGPT?</summary>
+          <div class="faq-a">Claude and ChatGPT are cloud chat assistants: the model lives on their servers. AI Agent Terminal is an agent with tools on your machine - shell, files, git, browser, Telegram, cron - and you pick the model: local Ollama or a cloud API. You can even connect a cloud key for hard tasks while the data and tools stay local.</div>
+        </details>
+        <details class="faq">
+          <summary>Does a local AI agent work without internet?</summary>
+          <div class="faq-a">Yes, with a local Ollama model: chats, file tools, shell, code mode and memory work offline. Only the tools that need the network - web search, some MCP servers, Telegram, cloud model APIs - require internet access.</div>
+        </details>
+        <details class="faq">
+          <summary>Where is my data sent?</summary>
+          <div class="faq-a">Only to the model provider you configured and the tools you enabled. Chats, keys and the workspace stay in Docker volumes on your machine; there is no telemetry and no account. With Ollama the model calls stay on your network.</div>
+        </details>
+        <details class="faq">
+          <summary>How much hardware does a local AI agent need?</summary>
+          <div class="faq-a">16 GB RAM and a CPU are enough for 7-8B Ollama models, and a mini-PC or an old laptop works; a GPU is optional. A 4 GB GPU fits Qwen 3.5 4B. For hard tasks you can use a free cloud key instead of local models.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I use both local and cloud models?</summary>
+          <div class="faq-a">Yes. Add any OpenAI-compatible provider in Settings - Providers, then switch models in the picker. The chat and the workspace stay the same; only the brain changes.</div>
+        </details>
+
+        <h2 id="try">Try it yourself</h2>
+        <p>Four commands, then pick a model - local or cloud:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/ollama/">Ollama guide</a>
+          <a class="btn btn-ghost" href="/coding/">Code mode guide</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">What to read next</h2>
+        <ul>
+          <li><a href="/coding/">Code mode: a local AI coding agent in Docker</a> - read files first, patch with edit_file, run tests, show the diff.</li>
+          <li><a href="/windows/">Install on Windows</a> - Setup.exe, Docker Desktop and Ollama through host.docker.internal.</li>
+          <li><a href="/ollama/">Ollama + local AI agent in Docker</a> - step-by-step local model setup.</li>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> - the loop, tools and security under the hood.</li>
+          <li><a href="/telegram/">Telegram AI agent</a> - the same agent in your Telegram chat.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/"><span class="arr" aria-hidden="true">&lt;-</span> Back to home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Guides</div>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/mcp/">MCP server guide</a>
+          <a href="/telegram/">Telegram bot guide</a>
+          <a href="/coding/">AI coding agent (Code mode)</a>
+          <a href="/windows/">Install on Windows</a>
+          <a href="/vs-cloud/">Local vs cloud agent</a>
+          <a href="/cron/">Cron tasks guide</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/api/">Public API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#short">The short answer</a>
+          <a href="#data">Data</a>
+          <a href="#cost">Cost</a>
+          <a href="#when-cloud">When cloud is better</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Local AI agent vs cloud agent: data, cost, tools",
+      "description": "An honest comparison of a local AI agent and a cloud agent: where data lives, what it costs, what tools work out of the box, how local and cloud models mix - and when cloud is still the better choice.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/vs-cloud/",
+      "mainEntityOfPage": "https://aiagentterminal.space/vs-cloud/",
+      "image": "https://aiagentterminal.space/assets/og.png",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Docker (Linux, macOS, Windows)"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiagentterminal.space/"},
+        {"@type": "ListItem", "position": 2, "name": "Local vs cloud agent", "item": "https://aiagentterminal.space/vs-cloud/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is a local AI agent cheaper than a cloud agent?", "acceptedAnswer": {"@type": "Answer", "text": "The app is free (AGPL-3.0) and with Ollama on your own hardware the model is free too - you pay for electricity and hardware you already have. You pay only for a cloud model if you choose to use one. A cloud agent charges a subscription and limits requests."}},
+        {"@type": "Question", "name": "Is a local AI agent different from Claude or ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Claude and ChatGPT are cloud chat assistants: the model lives on their servers. AI Agent Terminal is an agent with tools on your machine - shell, files, git, browser, Telegram, cron - and you pick the model: local Ollama or a cloud API. You can even connect a cloud key for hard tasks while the data and tools stay local."}},
+        {"@type": "Question", "name": "Does a local AI agent work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a local Ollama model: chats, file tools, shell, code mode and memory work offline. Only the tools that need the network - web search, some MCP servers, Telegram, cloud model APIs - require internet access."}},
+        {"@type": "Question", "name": "Where is my data sent?", "acceptedAnswer": {"@type": "Answer", "text": "Only to the model provider you configured and the tools you enabled. Chats, keys and the workspace stay in Docker volumes on your machine; there is no telemetry and no account. With Ollama the model calls stay on your network."}},
+        {"@type": "Question", "name": "How much hardware does a local AI agent need?", "acceptedAnswer": {"@type": "Answer", "text": "16 GB RAM and a CPU are enough for 7-8B Ollama models, and a mini-PC or an old laptop works; a GPU is optional. A 4 GB GPU fits Qwen 3.5 4B. For hard tasks you can use a free cloud key instead of local models."}},
+        {"@type": "Question", "name": "Can I use both local and cloud models?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add any OpenAI-compatible provider in Settings - Providers, then switch models in the picker. The chat and the workspace stay the same; only the brain changes."}}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261221a"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>

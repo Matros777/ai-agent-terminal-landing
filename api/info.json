@@ -23,6 +23,7 @@
   },
   "features": [
     "37 built-in tools out of the box",
+    "Code agent mode (Settings - General - Agent mode - Code): read files first, patch with edit_file, run tests in the shell, fix errors, show the diff (temperature 0.1)",
     "MCP servers (stdio + streamable HTTP) with presets",
     "Playwright MCP preinstalled (headless Chromium)",
     "Telegram bot (text, photos, voice) + cron reports",
@@ -32,7 +33,7 @@
     "Any OpenAI-compatible provider",
     "Workspace isolation + sandbox user by default",
     "PWA + English / Russian interface",
-    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot and public API (EN/RU)",
+    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot, cron, code mode, Windows, local vs cloud and public API (EN/RU)",
     "Telegram bot guide and public API page (EN/RU)"
   ],
   "tools": {
@@ -120,7 +121,7 @@
     "https://flowtoworld.com/radar/site/aiagentterminal.space",
     "https://x402-ai-agent.space/blog/ai-agent-terminal"
   ],
-  "updated": "2026-12-22T00:00:00Z",
+  "updated": "2026-12-26T00:00:00Z",
   "hardware_tests": [
     {
       "machine": "Mini-PC (reference)",
@@ -187,6 +188,27 @@
       "ru": "https://aiagentterminal.space/ru/cron/",
       "title_en": "Cron AI agent: scheduled tasks with Telegram reports",
       "title_ru": "Cron ИИ-агент: задачи по расписанию и отчёты в Telegram"
+    },
+    {
+      "slug": "coding",
+      "en": "https://aiagentterminal.space/coding/",
+      "ru": "https://aiagentterminal.space/ru/coding/",
+      "title_en": "Code mode: local AI coding agent in Docker",
+      "title_ru": "Режим «Код»: локальный ИИ-агент для кодинга в Docker"
+    },
+    {
+      "slug": "windows",
+      "en": "https://aiagentterminal.space/windows/",
+      "ru": "https://aiagentterminal.space/ru/windows/",
+      "title_en": "Local AI agent for Windows: Setup.exe and Docker Desktop",
+      "title_ru": "Локальный ИИ-агент на Windows: Setup.exe и Docker Desktop"
+    },
+    {
+      "slug": "vs-cloud",
+      "en": "https://aiagentterminal.space/vs-cloud/",
+      "ru": "https://aiagentterminal.space/ru/vs-cloud/",
+      "title_en": "Local AI agent vs cloud agent: data, cost, tools",
+      "title_ru": "Локальный ИИ-агент или облако: данные, цена, инструменты"
     }
   ],
   "pages": [
@@ -205,7 +227,13 @@
     "https://aiagentterminal.space/api/",
     "https://aiagentterminal.space/ru/api/",
     "https://aiagentterminal.space/cron/",
-    "https://aiagentterminal.space/ru/cron/"
+    "https://aiagentterminal.space/ru/cron/",
+    "https://aiagentterminal.space/coding/",
+    "https://aiagentterminal.space/ru/coding/",
+    "https://aiagentterminal.space/windows/",
+    "https://aiagentterminal.space/ru/windows/",
+    "https://aiagentterminal.space/vs-cloud/",
+    "https://aiagentterminal.space/ru/vs-cloud/"
   ],
   "api_page": {
     "en": "https://aiagentterminal.space/api/",
