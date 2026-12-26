@@ -111,3 +111,20 @@
       if (e.key === 'Escape' && ov.classList.contains('on')) closeZoom();
     });
   })();
+
+  // Yandex Metrika goals: outbound clicks on GitHub and Telegram links (JS events gh_click / tg_click)
+  (function () {
+    var MID = 115216436;
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var a = t && t.closest ? t.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var goal = null;
+      if (/^https?:\/\/(www\.)?github\.com\//i.test(href)) goal = 'gh_click';
+      else if (/^https?:\/\/t\.me\//i.test(href)) goal = 'tg_click';
+      if (goal && typeof window.ym === 'function') {
+        try { window.ym(MID, 'reachGoal', goal); } catch (e) {}
+      }
+    }, true);
+  })();
