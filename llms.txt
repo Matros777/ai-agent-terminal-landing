@@ -44,6 +44,10 @@
 - MCP server guide (RU): https://aiagentterminal.space/ru/mcp/
 - Ollama on HiveOS guide — running Ollama on a mining rig: overclock rules, start.sh, screen, context and LAN connection (EN): https://aiagentterminal.space/hiveos/
 - Ollama on HiveOS guide (RU): https://aiagentterminal.space/ru/hiveos/
+- Local LLM guide — run a local LLM on your PC in 4 commands: what a local LLM is, VRAM needs (4–16 GB), GGUF + llama.cpp, which models fit (EN): https://aiagentterminal.space/local-llm/
+- Local LLM guide (RU): https://aiagentterminal.space/ru/local-llm/
+- HiveOS nvtool guide — lock the P106-100 memory clock at 810 MHz: nvtool --setmem 810, why DISPLAY=:0, LMEM reset after a Power Limit change (EN): https://aiagentterminal.space/hiveos-nvtool/
+- HiveOS nvtool guide (RU): https://aiagentterminal.space/ru/hiveos-nvtool/
 - Telegram bot guide — run your self-hosted agent in Telegram: @BotFather setup, photos, voice messages, live pages and cron reports (EN): https://aiagentterminal.space/telegram/
 - Telegram bot guide (RU): https://aiagentterminal.space/ru/telegram/
 - Cron tasks guide - scheduled AI agent tasks with Telegram reports: cron format, examples, limits (EN): https://aiagentterminal.space/cron/

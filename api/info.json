@@ -33,8 +33,7 @@
     "Any OpenAI-compatible provider",
     "Workspace isolation + sandbox user by default",
     "PWA + English / Russian interface",
-    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot, cron, code mode, Windows, local vs cloud and public API (EN/RU)",
-    "Telegram bot guide and public API page (EN/RU)"
+    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot, cron, code mode, Windows, local vs cloud and public API (EN/RU)"
   ],
   "tools": {
     "total": 37,
@@ -233,7 +232,11 @@
     "https://aiagentterminal.space/windows/",
     "https://aiagentterminal.space/ru/windows/",
     "https://aiagentterminal.space/vs-cloud/",
-    "https://aiagentterminal.space/ru/vs-cloud/"
+    "https://aiagentterminal.space/ru/vs-cloud/",
+    "https://aiagentterminal.space/local-llm/",
+    "https://aiagentterminal.space/ru/local-llm/",
+    "https://aiagentterminal.space/hiveos-nvtool/",
+    "https://aiagentterminal.space/ru/hiveos-nvtool/"
   ],
   "api_page": {
     "en": "https://aiagentterminal.space/api/",
