@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Локальная LLM на своём ПК: запуск за 4 команды (2026)</title>
-  <meta name="description" content="Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3) и как дать ей 37 инструментов.">
-  <meta name="keywords" content="локальная llm, локальная llm на пк, запуск локальной llm, llama.cpp, llama-server, gguf, как запустить llm локально, локальная llm vram, лучшие локальные llm 2026, qwen 3.5, gemma, nemotron, ministral 3, локальная llm без видеокарты, локальная llm агент">
+  <title>Локальная LLM на ПК: какую выбрать и как запустить (2026)</title>
+  <meta name="description" content="Локальная LLM на ПК: что это, какую выбрать (Qwen 3.5, Gemma), сколько VRAM (4–16 ГБ) и как запустить GGUF через llama.cpp за 4 команды. Без интернета.">
+  <meta name="keywords" content="локальная llm без цензуры, локальная llm для кодинга, локальная llm для программирования, какая локальная llm лучше, лучшая локальная llm, локальная llm на телефоне, локальная llm без интернета, локальная llm для генерации изображений, что такое локальная llm, как работает локальная llm, локальная llm, локальная llm на пк, запуск локальной llm, llama.cpp, llama-server, gguf, как запустить llm локально, локальная llm vram, лучшие локальные llm 2026, qwen 3.5, gemma, nemotron, ministral 3, локальная llm без видеокарты, локальная llm агент">
   <meta name="author" content="Matros777">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050506">
@@ -19,18 +19,18 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aiagentterminal.space/ru/local-llm/">
-  <meta property="og:title" content="Локальная LLM на своём ПК: запуск за 4 команды (2026)">
-  <meta property="og:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 37 инструментов.">
+  <meta property="og:title" content="Локальная LLM на ПК: какую выбрать и как запустить (2026)">
+  <meta property="og:description" content="Локальная LLM на ПК: что это, какую выбрать (Qwen 3.5, Gemma), сколько VRAM (4–16 ГБ) и как запустить GGUF через llama.cpp за 4 команды. Без интернета.">
   <meta property="og:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta property="og:image:width" content="960">
   <meta property="og:image:height" content="540">
   <meta property="og:image:type" content="image/gif">
   <meta property="og:image:alt" content="Шесть GPU вокруг светящейся надписи LLM на тёмном фоне">
   <meta property="article:published_time" content="2026-12-20T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-21T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Локальная LLM на своём ПК: запуск за 4 команды (2026)">
-  <meta name="twitter:description" content="Что такое локальная LLM, сколько нужно VRAM, как запустить GGUF-модель через llama.cpp за 4 команды, какие модели влезают и как дать ей 37 инструментов.">
+  <meta name="twitter:title" content="Локальная LLM на ПК: какую выбрать и как запустить (2026)">
+  <meta name="twitter:description" content="Локальная LLM на ПК: что это, какую выбрать (Qwen 3.5, Gemma), сколько VRAM (4–16 ГБ) и как запустить GGUF через llama.cpp за 4 команды. Без интернета.">
   <meta name="twitter:image" content="https://aiagentterminal.space/assets/local-llm-hero.gif">
   <meta name="twitter:image:alt" content="Шесть GPU вокруг светящейся надписи LLM на тёмном фоне">
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -78,10 +78,10 @@
         <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Локальная LLM</span>
       </nav>
       <div class="kicker">ЛОКАЛЬНАЯ LLM · НА СВОЁМ ПК</div>
-      <h1>Локальная LLM на своём ПК: <span class="grad-text">запуск за 4 команды</span></h1>
+      <h1>Локальная LLM на ПК: <span class="grad-text">какую выбрать и как запустить</span></h1>
       <p class="lead"><strong>Локальная LLM</strong> — это языковая модель (Qwen, Gemma, Nemotron, Ministral, Llama), которая работает на вашей машине: без API-ключа, подписки и отправки данных наружу. Здесь — что это такое, сколько нужно VRAM, как запустить любую GGUF-модель через <code>llama.cpp</code> (<code>llama-server</code>) за четыре команды, какие модели влезают сегодня — и как подключить модель к AI Agent Terminal, чтобы у неё было 37 инструментов, а не только чат.</p>
       <div class="article-meta">
-        <span>Обновлено 21.12.2026</span><span aria-hidden="true">·</span><span>~10 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>
+        <span>Обновлено 26.12.2026</span><span aria-hidden="true">·</span><span>~10 мин чтения</span><span aria-hidden="true">·</span><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a>
       </div>
       <div class="article-meta">
         <span><strong>Что нового · 21.12.2026:</strong> гайд переведён на llama.cpp; добавлены Nemotron, Ministral 3 и лёгкие Gemma; 9 вопросов FAQ</span>
@@ -101,7 +101,9 @@
         <a href="#hardware">Сколько нужно VRAM</a>
         <a href="#quickstart">Запуск за 4 команды</a>
         <a href="#tools">llama.cpp, LM Studio, Ollama</a>
-        <a href="#models">Какие модели</a>
+        <a href="#models">Какая LLM лучше</a>
+        <a href="#censorship">Без цензуры</a>
+        <a href="#coding">Для кодинга</a>
         <a href="#cost">Сколько стоит</a>
         <a href="#settings">Настройки и скорость</a>
         <a href="#agent">LLM → ИИ-агент</a>
@@ -183,7 +185,7 @@ curl http://localhost:8080/v1/models</code></pre></div>
         </div>
         <p>Если нужен максимум контроля над моделью и контекстом — <code>llama-server</code>: один файл GGUF, одна команда запуска, понятные флаги. LM Studio — правильный вариант, если хочется окна с поиском моделей и ползунком GPU-offload. Ollama — если важнее «одна команда и не думать».</p>
 
-        <h2 id="models">Какие локальные LLM запускать</h2>
+        <h2 id="models">Какая локальная LLM лучше: как выбрать модель</h2>
         <p>Выбор сегодня гораздо шире, чем «одна модель на всё»: лёгкие Nemotron, Gemma, Ministral 3 и Qwen закрывают 4–8 ГБ VRAM, а 24–27B — тяжёлые задачи на 16–24 ГБ. Все размеры — для квантования <code>Q4_K_M</code>; точный размер файла смотрите на странице GGUF-репозитория.</p>
         <div class="article-table-wrap">
           <table class="article-table">
@@ -201,6 +203,12 @@ curl http://localhost:8080/v1/models</code></pre></div>
           </table>
         </div>
         <p>Начните с самой маленькой модели, которая влезает в вашу карту, проверьте, что она пошла на GPU (см. лог <code>llama-server</code> ниже), и поднимайтесь выше только когда есть запас VRAM.</p>
+
+        <h2 id="censorship">Локальная LLM без цензуры</h2>
+        <p>У облачных ассистентов фильтры стоят на стороне сервера: тема может быть заблокирована, а сам разговор — попасть в логи. У локальной модели «фильтр» — это только то, что заложили в её веса, и запросы никуда не уходят с вашей машины. Степень свободы у моделей разная: одни открытые веса отвечают почти на любой вопрос, у других есть встроенные отказы. В сообществе для этого берут «uncensored» / «abliterated»-версии открытых моделей (их публикуют на Hugging Face) — они запускаются тем же <code>llama-server</code> или Ollama, достаточно подменить GGUF-файл. Ответственность за использование таких моделей — на владельце машины.</p>
+
+        <h2 id="coding">Локальная LLM для кодинга и программирования</h2>
+        <p>Для кода выбирайте модели, обученные на программировании и поддерживающие вызов инструментов: на 4 ГБ VRAM — <strong>Qwen 3.5 4B</strong> (наш выбор для 4 ГБ), на 16 ГБ RAM или 8+ ГБ VRAM — <strong>Qwen 3.5 9B</strong> или <code>gpt-oss 20B</code>; для чисто кодовых задач подойдут семейства Qwen-Coder и DeepSeek-Coder. В AI Agent Terminal локальная модель работает в режиме «Код» («Настройки → Общие → Режим агента → Код»): агент читает файлы, правит через <code>edit_file</code>, запускает тесты в shell и показывает дифф — подробнее в <a href="/ru/coding/">гайде по режиму «Код»</a>. Если на ПК нет видеокарты, начните с <a href="/ru/ollama/">Ollama</a> и модели 7–8B на CPU.</p>
 
         <h2 id="cost">Сколько стоит локальная LLM</h2>
         <p>Сама модель и <code>llama.cpp</code> бесплатны — платить нужно только за электричество. Экономика считается просто: по потреблению видеокарты и вашему тарифу.</p>
@@ -306,6 +314,18 @@ docker compose up -d --build</code></pre></div>
           <summary>Может ли локальная LLM использовать инструменты?</summary>
           <div class="faq-a">Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 37 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020.</div>
         </details>
+        <details class="faq">
+          <summary>Работает ли локальная LLM без интернета?</summary>
+          <div class="faq-a">Да. После скачивания GGUF-файла модели интернет не нужен: llama-server (как и Ollama) работает целиком локально. Офлайн работает и AI Agent Terminal с локальной моделью — сеть понадобится только инструментам, которые без неё не могут: веб-поиск, Telegram, MCP-серверы и т. п.</div>
+        </details>
+        <details class="faq">
+          <summary>Можно ли запустить локальную LLM на телефоне?</summary>
+          <div class="faq-a">Можно — отдельными приложениями для Android или через Termux с llama.cpp, но память и скорость на смартфоне ограничены: реально брать модели 1–4B. Практичнее держать модель на ПК, а веб-интерфейс AI Agent Terminal открывать с телефона — это PWA, её можно добавить на главный экран и пользоваться в той же сети.</div>
+        </details>
+        <details class="faq">
+          <summary>Может ли локальная LLM генерировать изображения?</summary>
+          <div class="faq-a">Текстовая LLM — нет: за картинки отвечают отдельные диффузионные модели (Stable Diffusion и подобные). В AI Agent Terminal генерация изображений идёт через отдельный image API — endpoint, модель и ключ указываются в Настройках, локальная языковая модель для этого не нужна.</div>
+        </details>
 
         <h2 id="next">Что почитать дальше</h2>
         <ul>
@@ -383,14 +403,14 @@ docker compose up -d --build</code></pre></div>
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Локальная LLM на своём ПК: запуск за 4 команды (2026)",
-      "description": "Что такое локальная LLM, сколько нужно VRAM (4–16 ГБ), как запустить GGUF-модель через llama.cpp (llama-server) за 4 команды, какие модели влезают (Qwen 3.5, Gemma, Nemotron, Ministral 3), настройки скорости, частые проблемы и как превратить модель в ИИ-агента с 37 инструментами.",
+      "headline": "Локальная LLM на ПК: какую выбрать и как запустить (2026)",
+      "description": "Что такое локальная LLM, какая модель лучше (Qwen 3.5, Gemma, Nemotron, Ministral 3), сколько нужно VRAM (4–16 ГБ), как запустить GGUF через llama.cpp (llama-server) за 4 команды, работа без интернета и для кодинга.",
       "inLanguage": "ru",
       "url": "https://aiagentterminal.space/ru/local-llm/",
       "mainEntityOfPage": "https://aiagentterminal.space/ru/local-llm/",
       "image": "https://aiagentterminal.space/assets/local-llm-hero.gif",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "AI Agent Terminal",
@@ -498,6 +518,30 @@ docker compose up -d --build</code></pre></div>
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Да. AI Agent Terminal подключается к llama-server по OpenAI-совместимому API и даёт модели 37 встроенных инструментов — shell, файлы, веб, настоящий браузер, память, cron, Telegram и MCP-серверы — в одном Docker-контейнере. Установка в четыре команды, затем откройте http://localhost:8020."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работает ли локальная LLM без интернета?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. После скачивания GGUF-файла модели интернет не нужен: llama-server (как и Ollama) работает целиком локально. Офлайн работает и AI Agent Terminal с локальной моделью — сеть понадобится только инструментам, которые без неё не могут: веб-поиск, Telegram, MCP-серверы и т. п."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли запустить локальную LLM на телефоне?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Можно — отдельными приложениями для Android или через Termux с llama.cpp, но память и скорость на смартфоне ограничены: реально брать модели 1–4B. Практичнее держать модель на ПК, а веб-интерфейс AI Agent Terminal открывать с телефона — это PWA, её можно добавить на главный экран и пользоваться в той же сети."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Может ли локальная LLM генерировать изображения?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Текстовая LLM — нет: за картинки отвечают отдельные диффузионные модели (Stable Diffusion и подобные). В AI Agent Terminal генерация изображений идёт через отдельный image API — endpoint, модель и ключ указываются в Настройках, локальная языковая модель для этого не нужна."
           }
         }
       ]
