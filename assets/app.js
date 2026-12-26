@@ -112,19 +112,36 @@
     });
   })();
 
-  // Yandex Metrika goals: outbound clicks on GitHub and Telegram links (JS events gh_click / tg_click)
+  // Yandex Metrika goals: all CTA buttons, copy buttons and outbound links (JS events)
   (function () {
     var MID = 115216436;
+    var GUIDES = /^\/(?:ru\/)?(ollama|mcp|telegram|cron|coding|windows|vs-cloud|local-llm|hiveos|hiveos-nvtool|how-it-works|api)\/?$/;
+    function send(goal, params) {
+      try { window.ym(MID, 'reachGoal', goal, params || {}); } catch (e) {}
+    }
     document.addEventListener('click', function (ev) {
       var t = ev.target;
-      var a = t && t.closest ? t.closest('a[href]') : null;
+      var a = t && t.closest ? t.closest('a[href],button') : null;
       if (!a) return;
+      if (typeof window.ym !== 'function') return;
       var href = a.getAttribute('href') || '';
-      var goal = null;
-      if (/^https?:\/\/(www\.)?github\.com\//i.test(href)) goal = 'gh_click';
-      else if (/^https?:\/\/t\.me\//i.test(href)) goal = 'tg_click';
-      if (goal && typeof window.ym === 'function') {
-        try { window.ym(MID, 'reachGoal', goal); } catch (e) {}
-      }
+      var cls = (typeof a.className === 'string') ? a.className : '';
+      var isGitHub = a.tagName === 'A' && /^https?:\/\/(www\.)?github\.com\//i.test(href);
+      var isTelegram = a.tagName === 'A' && /^https?:\/\/t\.me\//i.test(href);
+      // outbound links anywhere on the site: GitHub / Telegram (@BotFather)
+      if (isGitHub) send('gh_click');
+      else if (isTelegram) send('tg_click');
+      // Copy buttons inside code blocks
+      if (/(^|\s)copy-btn(\s|$)/.test(cls)) { send('copy_click', { page: location.pathname }); return; }
+      // CTA buttons: .btn (primary / ghost / sm) and links inside .article-cta
+      var isBtn = /(^|\s)btn(\s|$)/.test(cls) || !!(a.closest && a.closest('.article-cta'));
+      if (!isBtn) return;
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+      send('btn_click', { btn: label, href: href.slice(0, 80), page: location.pathname });
+      if (isGitHub || isTelegram) return;
+      var path = '', hash = '';
+      try { var u = new URL(href || '', location.href); path = u.pathname; hash = u.hash; } catch (e) {}
+      if (hash === '#install') send('install_click');
+      else if (GUIDES.test(path)) send('guide_open_click');
     }, true);
   })();
