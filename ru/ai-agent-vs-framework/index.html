@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИИ-агент или фреймворк: LangGraph, CrewAI или готовый агент</title>
+  <meta name="description" content="ИИ-агент или фреймворк: что дают LangGraph, CrewAI и OpenAI Agents SDK, что даёт готовый агент из коробки - и когда фреймворк действительно нужен.">
+  <meta name="keywords" content="ии-агент или фреймворк, фреймворк для ии-агентов, langgraph или готовый агент, crewai или готовый агент, openai agents sdk, ии-агент без фреймворка, готовый ии-агент или своя сборка, self-hosted ии-агент, mcp вместо фреймворка, сравнение фреймворков ии-агентов">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ru/ai-agent-vs-framework/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ai-agent-vs-framework/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ai-agent-vs-framework/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ai-agent-vs-framework/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/ai-agent-vs-framework/">
+  <meta property="og:title" content="ИИ-агент или фреймворк: LangGraph, CrewAI или готовый агент">
+  <meta property="og:description" content="ИИ-агент или фреймворк: что дают LangGraph, CrewAI и OpenAI Agents SDK, что даёт готовый агент из коробки - и когда фреймворк действительно нужен.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-framework.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="AI Agent Terminal - ИИ-агент или фреймворк: фреймворк начинается с пустого чата, готовый агент - с 37 инструментов">
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ИИ-агент или фреймворк: LangGraph, CrewAI или готовый агент">
+  <meta name="twitter:description" content="ИИ-агент или фреймворк: что дают LangGraph, CrewAI и OpenAI Agents SDK, что даёт готовый агент из коробки - и когда фреймворк действительно нужен.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-framework.jpg">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - ИИ-агент или фреймворк: фреймворк начинается с пустого чата, готовый агент - с 37 инструментов">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Зачем self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Локальные модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ai-agent-vs-framework/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>ИИ-агент или фреймворк</span>
+      </nav>
+      <div class="kicker">АГЕНТ ИЛИ ФРЕЙМВОРК</div>
+      <h1>ИИ-агент или <span class="grad-text">фреймворк</span>: готовый агент или своя сборка</h1>
+      <p class="lead">Фреймворк даёт строительные блоки - графы, узлы, схемы инструментов, передачи управления - а агента вы пишете сами. Готовый агент сразу даёт рабочий цикл, инструменты, интерфейс, Telegram и cron. Ниже честная разница, кому что подходит и почему «фреймворк начинается с пустого чата, а готовый агент - с 37 инструментов».</p>
+      <div class="article-meta">
+        <span>Обновлено 26 дек 2026</span><span aria-hidden="true">-</span><span>~8 мин чтения</span><span aria-hidden="true">-</span><a href="/ru/#install">Установка в 4 команды</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/og-framework.jpg" alt="ИИ-агент или фреймворк: слева пустой чат фреймворка и граф узлов, справа готовый агент с 37 инструментами" width="1280" height="720" loading="lazy" decoding="async">
+        <figcaption>Фреймворк начинается с пустого чата. Готовый агент начинается с 37 инструментов.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="На этой странице">
+        <div class="toc-title">На этой странице</div>
+        <a href="#short">Короткий ответ</a>
+        <a href="#poles">Фреймворк или готовый агент</a>
+        <a href="#framework">Что даёт фреймворк</a>
+        <a href="#ready">Что даёт готовый агент</a>
+        <a href="#compare">Таблица сравнения</a>
+        <a href="#when-framework">Когда фреймворк - правильный выбор</a>
+        <a href="#when-ready">Когда правильный выбор - готовый агент</a>
+        <a href="#middle">Середина: MCP и скиллы</a>
+        <a href="#faq">FAQ: агент или фреймворк</a>
+        <a href="#try">Попробовать</a>
+        <a href="#next">Что почитать дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">«ИИ-агент» и «фреймворк для ИИ-агентов» - не конкуренты, а разные слои. Фреймворк (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen) - это <strong>библиотека для сборки агента</strong>: вы получаете примитивы и пишете остальное. Готовый агент - это <strong>работающий продукт</strong>: цикл, инструменты, интерфейс и интеграции уже работают. AI Agent Terminal - из вторых: один Docker-контейнер на вашей машине с 37 встроенными инструментами, MCP, Telegram и cron; при этом его можно расширять своими инструментами через MCP-серверы, не собирая агента с нуля.</p>
+
+        <h2 id="short">Короткий ответ</h2>
+        <p><strong>Фреймворк начинается с пустого чата. Готовый агент начинается с 37 инструментов.</strong> Если вы делаете свой продукт и вам нужна оркестрация в коде - берите фреймворк. Если нужен работающий локальный агент сегодня - файлы, shell, браузер, git, Telegram, cron - берите готового и расширяйте его MCP-серверами и скиллами вместо написания связующего кода.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Критерий</th><th>Фреймворки (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen)</th><th>AI Agent Terminal (готовый агент)</th></tr></thead>
+            <tbody>
+              <tr><td>Что это</td><td>Библиотека: строительные блоки, из которых вы собираете агента</td><td><strong>Работающий агент:</strong> установил и пользуешься</td></tr>
+              <tr><td>Время до первого результата</td><td>Часы или дни: цикл, инструменты, интерфейс, хранение, хостинг</td><td><strong>4 команды</strong> и открыть <code>http://localhost:8020</code></td></tr>
+              <tr><td>Описание инструментов</td><td>Схемы и обёртки пишете вы (или берёте декораторы SDK)</td><td><strong>37 встроенных инструментов</strong> - shell, файлы, веб, память, git, медиа, MCP</td></tr>
+              <tr><td>Цикл агента</td><td>Реализуете сами: цикл, повторы, разбор ответа</td><td><strong>Простой JSON-цикл ReAct с починкой ответа</strong> - уже внутри</td></tr>
+              <tr><td>Браузер и MCP</td><td>Добавляете и настраиваете сами</td><td><strong>Playwright MCP предустановлен</strong> + MCP stdio/HTTP и пресеты</td></tr>
+              <tr><td>Интерфейс и история</td><td>Нет - пишете свой</td><td><strong>Веб-интерфейс (PWA)</strong>, чаты, память, сжатие истории</td></tr>
+              <tr><td>Telegram и cron</td><td>Интеграции пишете сами</td><td><strong>Telegram-бот и отчёты cron</strong> уже включены</td></tr>
+              <tr><td>Слабые локальные модели</td><td>Примеры обычно рассчитаны на сильные модели и нативный tool calling</td><td><strong>Заточен под локальные 7-8B Ollama:</strong> короткий промпт, отключаемые инструменты, контроль контекста</td></tr>
+              <tr><td>Безопасность</td><td>Зависит от вашего кода</td><td><strong>Изоляция workspace + sandbox-пользователь</strong> по умолчанию</td></tr>
+              <tr><td>Данные</td><td>Где развернёте</td><td><strong>Ваша машина:</strong> один контейнер, SQLite, три тома</td></tr>
+              <tr><td>Расширяемость</td><td>Неограниченная - это код</td><td><strong>MCP-серверы и скиллы</strong> (markdown-рецепты) + правила промпта</td></tr>
+              <tr><td>Обслуживание</td><td>Связующий код и его обновления - на вас</td><td>Один проект, один контейнер, самообновление в интерфейсе</td></tr>
+              <tr><td>Лицензия</td><td>MIT / Apache-2.0 (зависит от проекта)</td><td><strong>AGPL-3.0</strong>, бесплатно</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="poles">Фреймворк или готовый агент</h2>
+        <p>Путаница в споре «ИИ-агент или фреймворк» обычно из-за сравнения <em>библиотеки</em> с <em>продуктом</em>. Фреймворк - как ORM: мощный, гибкий и бесполезный, пока вокруг него не напишешь приложение. Готовый агент - как готовое приложение: установил, открыл и дал задачу.</p>
+        <p>Оба варианта законны - они просто решают разные задачи. Ошибка - выбрать фреймворк, когда на самом деле нужен был работающий агент, и потратить неделю на схемы инструментов, разбор JSON, чат-интерфейс и интеграцию с Telegram ещё до первого полезного результата.</p>
+
+        <h2 id="framework">Что даёт фреймворк</h2>
+        <p>Фреймворк - правильный инструмент, когда агент - часть чего-то большего, что вы строите:</p>
+        <ul>
+          <li><strong>Примитивы оркестрации.</strong> LangGraph даёт графы состояний и узлы; CrewAI организует команды ролей; OpenAI Agents SDK - агентов, передачи управления и guardrails; AutoGen моделирует диалоги нескольких агентов. Вы выбираете топологию вместо фиксированного цикла.</li>
+          <li><strong>Всё есть код.</strong> Свои ветвления, циклы, шаги с участием человека, своя стейт-машина, свои повторы и стриминг - вы контролируете каждый шаг.</li>
+          <li><strong>Встраивание в продукт.</strong> Агент может жить в вашем бэкенде, вызывать ваши сервисы и отдавать ваш API - агент как модуль, а не отдельное приложение.</li>
+          <li><strong>Эксперименты.</strong> Новые паттерны, исследования, бенчмарки - фреймворк позволяет связать что угодно с чем угодно.</li>
+        </ul>
+        <p>Цена тоже реальна: вы пишете схемы инструментов, разбор JSON и повторы, системный промпт, хранение чатов, интерфейс, авторизацию, хостинг и модель безопасности. Фреймворк даёт примитивы - не работающий терминал. Для одного персонального агента это часто дни работы до первого результата.</p>
+
+        <h2 id="ready">Что даёт готовый агент</h2>
+        <p>Готовый агент поставляет весь цикл целиком, уже связанный и укреплённый:</p>
+        <ul>
+          <li><strong>37 встроенных инструментов</strong> - <code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>, <code>file_info</code>, веб-загрузка и поиск, память и история чатов, git, медиа, крипта (BTC Observer), MCP, скиллы, cron и браузер.</li>
+          <li><strong>Цикл, который работает на слабых моделях.</strong> Простой JSON-цикл ReAct с починкой ответа: обрезанный JSON, текстовые ответы и разметка tool-call конкретных моделей обрабатываются - поэтому локальные 7-8B Ollama-модели на CPU тоже умеют вызывать инструменты.</li>
+          <li><strong>Веб-интерфейс и история.</strong> PWA-интерфейс, чаты в SQLite, память, правила промпта, сжатие истории, пикер моделей с контекстным окном каждой модели.</li>
+          <li><strong>Telegram-бот и отчёты cron.</strong> Текст, фото, голосовые и задачи по расписанию с отчётами в Telegram - без отдельного сервиса.</li>
+          <li><strong>MCP и браузер.</strong> Playwright MCP предустановлен, MCP-серверы stdio и streamable HTTP с пресетами, плюс CDP-браузер, который управляет настоящим окном Chrome на вашем компьютере через хост-мост.</li>
+          <li><strong>Режим «Код».</strong> Кодинг-режим: сначала читает файлы, правит через <code>edit_file</code>, запускает тесты в shell, исправляет ошибки, показывает дифф (temperature 0.1).</li>
+          <li><strong>Безопасные значения по умолчанию и один контейнер.</strong> Файлы только в workspace, shell от sandbox-пользователя, один Python-процесс + SQLite, три Docker-тома, установка в 4 команды.</li>
+        </ul>
+
+        <h2 id="compare">Таблица сравнения</h2>
+        <p>То же сравнение по пунктам - что вы получаете в первый день и что придётся написать:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Вопрос</th><th>Фреймворк</th><th>Готовый агент</th></tr></thead>
+            <tbody>
+              <tr><td>Кто пишет цикл агента?</td><td>Вы</td><td>Проект</td></tr>
+              <tr><td>Кто пишет инструменты?</td><td>Вы (или обёртки SDK)</td><td>37 инструментов включены</td></tr>
+              <tr><td>Где интерфейс?</td><td>Пишете вы</td><td>Веб-интерфейс (PWA) включён</td></tr>
+              <tr><td>Telegram / cron?</td><td>Ваша интеграция</td><td>Включены</td></tr>
+              <tr><td>Браузер?</td><td>Ваша настройка</td><td>Playwright MCP предустановлен + CDP-мост</td></tr>
+              <tr><td>Поддержка слабых локальных моделей?</td><td>Насколько хорош ваш код разбора</td><td>Починка, повторы, отключаемые инструменты, короткий промпт</td></tr>
+              <tr><td>Где живут данные?</td><td>Где развернёте</td><td>Ваша машина, Docker-тома</td></tr>
+              <tr><td>Лицензия?</td><td>MIT / Apache-2.0 (зависит от проекта)</td><td>AGPL-3.0</td></tr>
+              <tr><td>Для чего лучше</td><td>Свои продукты и своя оркестрация</td><td>Работающий локальный агент, который можно использовать и расширять</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="when-framework">Когда фреймворк - правильный выбор</h2>
+        <p>Честно: иногда фреймворк - именно то, что нужно.</p>
+        <ul>
+          <li><strong>Вы делаете продукт, а не пользуетесь агентом.</strong> Агент должен быть встроен в ваш код, вызывать ваши сервисы и поставляться как часть приложения.</li>
+          <li><strong>Нужна нестандартная оркестрация.</strong> Ветвящиеся графы, команды ролей из нескольких агентов, передачи управления, checkpoints с участием человека, своя стейт-машина.</li>
+          <li><strong>Нужны интеграции, а не инструменты.</strong> Прямые API провайдеров, стриминг, свои повторы, своё хранение и мониторинг.</li>
+          <li><strong>Есть разработчики и время.</strong> Вы готовы владеть связующим кодом, тестами и обновлениями зависимостей.</li>
+          <li><strong>Вы экспериментируете.</strong> Новые паттерны, бенчмарки, исследования - фреймворк позволяет связать что угодно с чем угодно.</li>
+        </ul>
+        <p>Если это ваш случай - фреймворк правильный инструмент. Ошибка - выбрать его только потому, что о нём все говорят, и потом пересобирать внутри него терминал.</p>
+
+        <h2 id="when-ready">Когда правильный выбор - готовый агент</h2>
+        <ul>
+          <li><strong>Нужен работающий агент сегодня.</strong> Файлы, shell, браузер, git, веб, Telegram, cron - а не каркас фреймворка, который ещё строить.</li>
+          <li><strong>Вы один или небольшая команда.</strong> Нет времени сначала писать интерфейс, хранение, авторизацию и интеграции.</li>
+          <li><strong>Вы работаете на локальных моделях.</strong> Нужно, чтобы вызов инструментов работал на 7-8B моделях на мини-ПК с 16 ГБ RAM или на GPU 4 ГБ с Qwen 3.5 4B, а не только на самой большой облачной модели.</li>
+          <li><strong>Вам важно, где живут данные.</strong> Чаты, ключи, файлы и память остаются в Docker-томах на вашей машине; с Ollama и вызовы модели остаются в вашей сети.</li>
+          <li><strong>Хотите расширять, а не пересобирать.</strong> Добавьте инструмент как MCP-сервер (stdio или HTTP, на любом языке) или скилл (markdown-рецепт) - форк агента не нужен.</li>
+        </ul>
+
+        <h2 id="middle">Середина: MCP и скиллы вместо связующего кода</h2>
+        <p>Ради одной особой возможности редко нужно брать фреймворк. Готовый агент + MCP - это практичная середина:</p>
+        <ul>
+          <li><strong>MCP-серверы</strong> - стандартный способ добавить инструменты, не меняя агента. Напишите небольшой stdio- или HTTP-сервер (Python, Node, что угодно), укажите его в Настройках - MCP, и инструмент появляется в цикле. Пресеты playwright, filesystem, memory, sequential-thinking и everything уже есть.</li>
+          <li><strong>Скиллы</strong> - markdown-рецепты, которые агент загружает для повторяемой работы: формат отчёта, чек-лист, конвенция проекта.</li>
+          <li><strong>Правила промпта</strong> - глобальные правила в <code>data/rules/*.md</code>, которые стоят в начале системного промпта.</li>
+          <li><strong>Shell и скрипты</strong> - если ради чего-то не стоит писать MCP-сервер, агент запустит ваш скрипт в песочнице инструментом <code>shell</code>.</li>
+        </ul>
+        <p>Честный вывод: берите фреймворк, когда агент - <em>ваш продукт</em>; берите готового агента, когда агент - <em>ваш инструмент</em>. Инструмент расширяйте через MCP и скиллы, а фреймворк оставляйте для случая, когда действительно нужна оркестрация в коде.</p>
+
+        <h2 id="faq">FAQ: агент или фреймворк</h2>
+        <details class="faq">
+          <summary>LangGraph или CrewAI - это ИИ-агент?</summary>
+          <div class="faq-a">Нет. LangGraph, CrewAI, OpenAI Agents SDK и AutoGen - это фреймворки (библиотеки) для сборки агентов: они дают примитивы - графы, команды ролей, передачи управления, обёртки инструментов. Логику агента, инструменты, интерфейс, хранение и хостинг вы всё равно пишете сами. ИИ-агент - это работающий цикл: промпт, модель, вызовы инструментов и результат.</div>
+        </details>
+        <details class="faq">
+          <summary>Нужен ли фреймворк, чтобы запустить локального ИИ-агента?</summary>
+          <div class="faq-a">Нет. AI Agent Terminal работает в одном Docker-контейнере: 37 инструментов, MCP, Playwright, веб-интерфейс, Telegram-бот и cron. Установка в 4 команды и выбор модели: локальная Ollama или любой OpenAI-совместимый провайдер. Фреймворк не обязателен - он нужен, только когда вы строите своего агента как часть продукта.</div>
+        </details>
+        <details class="faq">
+          <summary>Чем фреймворк для ИИ-агентов отличается от готового агента?</summary>
+          <div class="faq-a">Фреймворк даёт строительные блоки - цикл, инструменты, интерфейс и интеграции вы собираете сами. Готовый агент - готовый продукт: цикл и 37 инструментов работают сразу после установки. Фреймворк начинается с пустого чата, готовый агент - с 37 инструментов.</div>
+        </details>
+        <details class="faq">
+          <summary>Можно ли добавить свои инструменты без фреймворка?</summary>
+          <div class="faq-a">Да. Подключите свой MCP-сервер (stdio или streamable HTTP, на любом языке) в Настройках - MCP или напишите скилл как markdown-рецепт. Новый инструмент или скилл появляется в цикле агента без изменения кода агента.</div>
+        </details>
+        <details class="faq">
+          <summary>Что дешевле: фреймворк или готовый агент?</summary>
+          <div class="faq-a">Оба open source. Фреймворк бесплатен как библиотека, но вы платите временем разработчика: схемы инструментов, разбор, интерфейс, хранение и обслуживание. AI Agent Terminal бесплатен под AGPL-3.0, а с Ollama на своём железе и модель стоит $0.</div>
+        </details>
+        <details class="faq">
+          <summary>Может ли готовый агент работать на слабых локальных моделях?</summary>
+          <div class="faq-a">Да - под это он и заточен. Цикл - простой JSON ReAct с починкой ответа: обрезанный JSON, текстовые ответы и разметка tool-call конкретных моделей обрабатываются, инструменты можно отключать, промпт остаётся коротким. Локальные 7-8B Ollama-модели работают на 16 ГБ RAM и CPU; в GPU 4 ГБ помещается Qwen 3.5 4B.</div>
+        </details>
+        <details class="faq">
+          <summary>Можно ли использовать фреймворк и терминал вместе?</summary>
+          <div class="faq-a">Да. Они не конфликтуют: фреймворк может питать свою оркестрацию в вашем продукте, а терминал остаётся вашим повседневным агентом на машине. И всё, что терминал отдаёт через MCP или shell, доступно вашему коду.</div>
+        </details>
+
+        <h2 id="try">Попробовать</h2>
+        <p>Четыре команды, затем выберите модель - локальную или облачную:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/ru/#install">Установка в 4 команды <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/ru/vs-cloud/">Локальный агент или облако</a>
+          <a class="btn btn-ghost" href="/ru/how-it-works/">Как это работает</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/vs-cloud/">Локальный ИИ-агент или облачный агент</a> - где живут данные, сколько это стоит и когда облако всё ещё лучше.</li>
+          <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> - цикл агента, инструменты, MCP и безопасность под капотом.</li>
+          <li><a href="/ru/mcp/">Гайд по MCP-серверам</a> - добавить свои инструменты без фреймворка: MCP-серверы stdio и HTTP.</li>
+          <li><a href="/ru/coding/">Режим «Код»: локальный ИИ-агент для кодинга в Docker</a> - читает файлы, правит через edit_file, гоняет тесты, показывает дифф.</li>
+          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a> - пошаговая настройка локальной модели.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">&lt;-</span> На главную</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под лицензией AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/ollama/">Гайд по Ollama</a>
+          <a href="/ru/mcp/">Гайд по MCP-серверам</a>
+          <a href="/ru/telegram/">Гайд по Telegram-боту</a>
+          <a href="/ru/coding/">ИИ-агент для кодинга (режим «Код»)</a>
+          <a href="/ru/windows/">Установка на Windows</a>
+          <a href="/ru/vs-cloud/">Локальный агент или облако</a>
+          <a href="/ru/ai-agent-vs-framework/">ИИ-агент или фреймворк</a>
+          <a href="/ru/cron/">Гайд по cron-задачам</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+          <a href="/ru/api/">Публичный API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На странице</div>
+          <a href="#short">Короткий ответ</a>
+          <a href="#compare">Таблица сравнения</a>
+          <a href="#when-framework">Когда фреймворк</a>
+          <a href="#middle">MCP и скиллы</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "ИИ-агент или фреймворк: готовый агент или своя сборка",
+      "description": "Честное сравнение фреймворка для ИИ-агентов (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen) и готового self-hosted агента: что даёт каждый, инструменты в первый день, работа на слабых локальных моделях и когда фреймворк действительно нужен.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/ai-agent-vs-framework/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/ai-agent-vs-framework/",
+      "image": "https://aiagentterminal.space/assets/og-framework.jpg",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Docker (Linux, macOS, Windows)"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://aiagentterminal.space/ru/"},
+        {"@type": "ListItem", "position": 2, "name": "ИИ-агент или фреймворк", "item": "https://aiagentterminal.space/ru/ai-agent-vs-framework/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "LangGraph или CrewAI - это ИИ-агент?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. LangGraph, CrewAI, OpenAI Agents SDK и AutoGen - это фреймворки (библиотеки) для сборки агентов: они дают примитивы - графы, команды ролей, передачи управления, обёртки инструментов. Логику агента, инструменты, интерфейс, хранение и хостинг вы всё равно пишете сами. ИИ-агент - это работающий цикл: промпт, модель, вызовы инструментов и результат."}},
+        {"@type": "Question", "name": "Нужен ли фреймворк, чтобы запустить локального ИИ-агента?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. AI Agent Terminal работает в одном Docker-контейнере: 37 инструментов, MCP, Playwright, веб-интерфейс, Telegram-бот и cron. Установка в 4 команды и выбор модели: локальная Ollama или любой OpenAI-совместимый провайдер. Фреймворк не обязателен - он нужен, только когда вы строите своего агента как часть продукта."}},
+        {"@type": "Question", "name": "Чем фреймворк для ИИ-агентов отличается от готового агента?", "acceptedAnswer": {"@type": "Answer", "text": "Фреймворк даёт строительные блоки - цикл, инструменты, интерфейс и интеграции вы собираете сами. Готовый агент - готовый продукт: цикл и 37 инструментов работают сразу после установки. Фреймворк начинается с пустого чата, готовый агент - с 37 инструментов."}},
+        {"@type": "Question", "name": "Можно ли добавить свои инструменты без фреймворка?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Подключите свой MCP-сервер (stdio или streamable HTTP, на любом языке) в Настройках - MCP или напишите скилл как markdown-рецепт. Новый инструмент или скилл появляется в цикле агента без изменения кода агента."}},
+        {"@type": "Question", "name": "Что дешевле: фреймворк или готовый агент?", "acceptedAnswer": {"@type": "Answer", "text": "Оба open source. Фреймворк бесплатен как библиотека, но вы платите временем разработчика: схемы инструментов, разбор, интерфейс, хранение и обслуживание. AI Agent Terminal бесплатен под AGPL-3.0, а с Ollama на своём железе и модель стоит $0."}},
+        {"@type": "Question", "name": "Может ли готовый агент работать на слабых локальных моделях?", "acceptedAnswer": {"@type": "Answer", "text": "Да - под это он и заточен. Цикл - простой JSON ReAct с починкой ответа: обрезанный JSON, текстовые ответы и разметка tool-call конкретных моделей обрабатываются, инструменты можно отключать, промпт остаётся коротким. Локальные 7-8B Ollama-модели работают на 16 ГБ RAM и CPU; в GPU 4 ГБ помещается Qwen 3.5 4B."}},
+        {"@type": "Question", "name": "Можно ли использовать фреймворк и терминал вместе?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Они не конфликтуют: фреймворк может питать свою оркестрацию в вашем продукте, а терминал остаётся вашим повседневным агентом на машине. И всё, что терминал отдаёт через MCP или shell, доступно вашему коду."}}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261226b"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>

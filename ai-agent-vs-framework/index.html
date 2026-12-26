@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent vs Framework: LangGraph, CrewAI or a Ready Agent</title>
+  <meta name="description" content="AI agent vs framework: what LangGraph, CrewAI and OpenAI Agents SDK give you, what a ready agent ships - and when a framework is the right call.">
+  <meta name="keywords" content="ai agent vs framework, ai agent framework, langgraph vs ai agent, crewai vs ai agent, openai agents sdk, ai agent without framework, build ai agent vs ready agent, self-hosted ai agent, mcp instead of framework, ai agent framework comparison">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ai-agent-vs-framework/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ai-agent-vs-framework/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ai-agent-vs-framework/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ai-agent-vs-framework/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/ai-agent-vs-framework/">
+  <meta property="og:title" content="AI Agent vs Framework: LangGraph, CrewAI or a Ready Agent">
+  <meta property="og:description" content="AI agent vs framework: what LangGraph, CrewAI and OpenAI Agents SDK give you, what a ready agent ships - and when a framework is the right call.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-framework.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="AI Agent Terminal - AI agent vs framework: framework starts with an empty chat, a ready agent starts with 37 tools">
+  <meta property="article:published_time" content="2026-12-26T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agent vs Framework: LangGraph, CrewAI or a Ready Agent">
+  <meta name="twitter:description" content="AI agent vs framework: what LangGraph, CrewAI and OpenAI Agents SDK give you, what a ready agent ships - and when a framework is the right call.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-framework.jpg">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - AI agent vs framework: framework starts with an empty chat, a ready agent starts with 37 tools">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/ai-agent-vs-framework/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>AI agent vs framework</span>
+      </nav>
+      <div class="kicker">AGENT VS FRAMEWORK</div>
+      <h1>AI agent vs <span class="grad-text">framework</span>: a ready agent or a DIY stack</h1>
+      <p class="lead">A framework gives you building blocks - graphs, nodes, tool schemas, handoffs - and you write the agent. A ready agent gives you a working loop, tools, UI, Telegram and cron on day one. Here is the honest difference, what each is good for, and why "framework starts with an empty chat, a ready agent starts with 37 tools".</p>
+      <div class="article-meta">
+        <span>Updated 26 Dec 2026</span><span aria-hidden="true">-</span><span>~8 min read</span><span aria-hidden="true">-</span><a href="/#install">Install in 4 commands</a>
+      </div>
+      <figure class="article-cover">
+        <img src="/assets/og-framework.jpg" alt="AI agent vs framework: on the left an empty framework chat and an unconnected node graph, on the right a ready agent with 37 tools" width="1280" height="720" loading="lazy" decoding="async">
+        <figcaption>Framework starts with an empty chat. A ready agent starts with 37 tools.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#short">The short answer</a>
+        <a href="#poles">Framework or ready agent</a>
+        <a href="#framework">What a framework gives you</a>
+        <a href="#ready">What a ready agent gives you</a>
+        <a href="#compare">Comparison table</a>
+        <a href="#when-framework">When a framework is the right call</a>
+        <a href="#when-ready">When a ready agent is the right call</a>
+        <a href="#middle">The middle ground: MCP and skills</a>
+        <a href="#faq">FAQ: agent vs framework</a>
+        <a href="#try">Try it yourself</a>
+        <a href="#next">What to read next</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">"AI agent" and "AI agent framework" are not competitors - they are different layers. A framework (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen) is a <strong>library for building agents</strong>: you get the primitives and write the rest. A ready agent is the <strong>working product</strong>: the loop, the tools, the UI and the integrations already run. AI Agent Terminal is the second kind - one Docker container on your machine with 37 built-in tools, MCP, Telegram and cron - and you can still extend it with your own tools as MCP servers, without writing an agent from scratch.</p>
+
+        <h2 id="short">The short answer</h2>
+        <p><strong>A framework starts with an empty chat. A ready agent starts with 37 tools.</strong> If you are building your own product and need custom orchestration in code, take a framework. If you need a working local agent today - files, shell, browser, git, Telegram, cron - take a ready one and extend it with MCP servers and skills instead of writing glue code.</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Criteria</th><th>Agent frameworks (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen)</th><th>AI Agent Terminal (ready agent)</th></tr></thead>
+            <tbody>
+              <tr><td>What it is</td><td>A library: building blocks to assemble an agent yourself</td><td><strong>A working agent:</strong> install and use</td></tr>
+              <tr><td>Time to first result</td><td>Hours or days: loop, tools, UI, storage, hosting</td><td><strong>4 commands</strong> and open <code>http://localhost:8020</code></td></tr>
+              <tr><td>Tool definitions</td><td>You write schemas and wrappers (or import SDK decorators)</td><td><strong>37 built-in tools</strong> - shell, files, web, memory, git, media, MCP</td></tr>
+              <tr><td>Agent loop</td><td>You implement the loop, retries and output parsing</td><td><strong>Plain JSON ReAct loop with reply repair</strong> - built in</td></tr>
+              <tr><td>Browser and MCP</td><td>Add and configure yourself</td><td><strong>Playwright MCP preinstalled</strong> + MCP stdio/HTTP and presets</td></tr>
+              <tr><td>UI and history</td><td>None - build your own</td><td><strong>Web UI (PWA)</strong>, chats, memory, history compaction</td></tr>
+              <tr><td>Telegram and cron</td><td>Custom integrations you write</td><td><strong>Telegram bot and cron reports</strong> included</td></tr>
+              <tr><td>Weak local models</td><td>Examples usually assume strong models and native tool calling</td><td><strong>Tuned for 7-8B Ollama models:</strong> short prompt, toggleable tools, context control</td></tr>
+              <tr><td>Security</td><td>Depends on your code</td><td><strong>Workspace isolation + sandbox user</strong> by default</td></tr>
+              <tr><td>Data</td><td>Wherever you deploy it</td><td><strong>Your machine:</strong> one container, SQLite, three volumes</td></tr>
+              <tr><td>Extensibility</td><td>Unlimited - it is code</td><td><strong>MCP servers and skills</strong> (markdown recipes) + prompt rules</td></tr>
+              <tr><td>Maintenance</td><td>You own the glue code and its updates</td><td>One project, one container, self-update in the UI</td></tr>
+              <tr><td>License</td><td>MIT / Apache-2.0 (per project)</td><td><strong>AGPL-3.0</strong>, free</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="poles">Two poles: framework or ready agent</h2>
+        <p>Most "AI agent vs framework" confusion comes from comparing a <em>library</em> with a <em>product</em>. A framework is like an ORM: powerful, flexible, and useless until you write the application around it. A ready agent is like a finished app: you install it, open it and give it a task.</p>
+        <p>Both are legitimate choices - they just solve different problems. The mistake is picking a framework when what you actually needed was a working agent, and then spending a week on tool schemas, JSON parsing, a chat UI and a Telegram integration before the first useful result.</p>
+
+        <h2 id="framework">What a framework gives you</h2>
+        <p>Frameworks are the right tool when the agent is part of something bigger you are building:</p>
+        <ul>
+          <li><strong>Orchestration primitives.</strong> LangGraph gives stateful graphs and nodes; CrewAI organises role-based crews; OpenAI Agents SDK provides agents, handoffs and guardrails; AutoGen models multi-agent conversations. You choose the topology instead of getting a fixed loop.</li>
+          <li><strong>Everything is code.</strong> Custom branching, loops, human-in-the-loop steps, your own state machine, your own retries and streaming - you control every step.</li>
+          <li><strong>Embedding in your product.</strong> Your agent can live inside your backend, call your services and expose your API - the agent is a module, not a separate app.</li>
+          <li><strong>Experiments.</strong> New patterns, research, benchmarks - a framework lets you wire anything to anything.</li>
+        </ul>
+        <p>The price is also real: you write tool schemas, JSON parsing and retries, the system prompt, chat storage, the UI, auth, hosting and the security model. A framework gives you primitives - not a working terminal. For a single personal agent that is often days of work before the first result.</p>
+
+        <h2 id="ready">What a ready agent gives you</h2>
+        <p>A ready agent ships the whole loop, already wired and hardened:</p>
+        <ul>
+          <li><strong>37 built-in tools</strong> - <code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>, <code>file_info</code>, web fetch and search, memory and chat history, git, media, crypto (BTC Observer), MCP, skills, cron and browser tools.</li>
+          <li><strong>A loop that works with weak models.</strong> Plain JSON ReAct loop with reply repair: truncated JSON, plain-text answers and model-specific tool-call markup are handled - so 7-8B Ollama models on CPU can still use tools.</li>
+          <li><strong>Web UI and history.</strong> PWA interface, chats stored in SQLite, memory, prompt rules, history compaction, model picker with context window per model.</li>
+          <li><strong>Telegram bot and cron reports.</strong> Text, photos, voice messages and scheduled tasks with reports in Telegram - no extra service to write.</li>
+          <li><strong>MCP and browser.</strong> Playwright MCP preinstalled, stdio and streamable HTTP MCP servers with presets, plus a CDP browser that drives a real Chrome window on your computer through the host bridge.</li>
+          <li><strong>Code mode.</strong> A coding mode: read files first, patch with <code>edit_file</code>, run tests in the shell, fix errors, show the diff (temperature 0.1).</li>
+          <li><strong>Safe defaults and one container.</strong> Workspace-only file access, shell as the sandbox user, one Python process + SQLite, three Docker volumes, install in 4 commands.</li>
+        </ul>
+
+        <h2 id="compare">Comparison table</h2>
+        <p>Same comparison, criterion by criterion - what you get on day one and what you have to build:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Question</th><th>Framework</th><th>Ready agent</th></tr></thead>
+            <tbody>
+              <tr><td>Who writes the agent loop?</td><td>You</td><td>The project</td></tr>
+              <tr><td>Who writes the tools?</td><td>You (or SDK wrappers)</td><td>37 tools included</td></tr>
+              <tr><td>Where is the UI?</td><td>You build it</td><td>Web UI (PWA) included</td></tr>
+              <tr><td>Telegram / cron?</td><td>Your integration</td><td>Included</td></tr>
+              <tr><td>Browser?</td><td>Your setup</td><td>Playwright MCP preinstalled + CDP bridge</td></tr>
+              <tr><td>Weak local model support?</td><td>As good as your parsing code</td><td>Repair, retries, toggleable tools, short prompt</td></tr>
+              <tr><td>Where data lives?</td><td>Wherever you deploy</td><td>Your machine, Docker volumes</td></tr>
+              <tr><td>License?</td><td>MIT / Apache-2.0 (per project)</td><td>AGPL-3.0</td></tr>
+              <tr><td>Best for</td><td>Custom products and orchestration</td><td>A working local agent you can use and extend</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="when-framework">When a framework is the right call</h2>
+        <p>Being honest: sometimes a framework is exactly what you need.</p>
+        <ul>
+          <li><strong>You are building a product, not using an agent.</strong> The agent must be embedded in your code, call your services and ship as part of your app.</li>
+          <li><strong>You need custom orchestration.</strong> Branching graphs, role-based multi-agent crews, handoffs, human-in-the-loop checkpoints, your own state machine.</li>
+          <li><strong>You need integrations that are not tools.</strong> Direct provider APIs, streaming, custom retries, your own storage and monitoring.</li>
+          <li><strong>You have developers and time.</strong> You are ready to own glue code, tests and dependency updates.</li>
+          <li><strong>You are experimenting.</strong> New patterns, benchmarks, research - a framework lets you wire anything to anything.</li>
+        </ul>
+        <p>If that is your case, a framework is the right tool. The mistake is choosing one only because it is what everyone talks about - and then rebuilding a terminal inside it.</p>
+
+        <h2 id="when-ready">When a ready agent is the right call</h2>
+        <ul>
+          <li><strong>You need a working agent today.</strong> Files, shell, browser, git, web, Telegram, cron - not a framework skeleton to build on.</li>
+          <li><strong>You are one person or a small team.</strong> No time to build a UI, storage, auth and integrations first.</li>
+          <li><strong>You run local models.</strong> You want tool calling to work with 7-8B models on a 16 GB mini-PC, or a 4 GB GPU and Qwen 3.5 4B - not just with the biggest cloud model.</li>
+          <li><strong>You care about where data lives.</strong> Chats, keys, files and memory stay in Docker volumes on your machine; with Ollama even the model calls stay on your network.</li>
+          <li><strong>You want to extend, not rebuild.</strong> Add a tool as an MCP server (stdio or HTTP, any language) or a skill (a markdown recipe) - no fork of the agent required.</li>
+        </ul>
+
+        <h2 id="middle">The middle ground: MCP and skills instead of glue code</h2>
+        <p>You rarely need to pick a pure framework just to add one special capability. A ready agent plus MCP is the practical middle:</p>
+        <ul>
+          <li><strong>MCP servers</strong> - a standard way to add tools without changing the agent. Write a small stdio or HTTP server (Python, Node, anything), point the agent at it in Settings - MCP, and the tool appears in the loop. Presets for playwright, filesystem, memory, sequential-thinking and everything are already there.</li>
+          <li><strong>Skills</strong> - markdown recipes the agent loads for repeatable work: a report format, a checklist, a project convention.</li>
+          <li><strong>Prompt rules</strong> - global rules in <code>data/rules/*.md</code> that sit at the top of the system prompt.</li>
+          <li><strong>Shell and scripts</strong> - when something is not worth an MCP server, the agent can run your script in the sandbox with the <code>shell</code> tool.</li>
+        </ul>
+        <p>So the honest conclusion: use a framework when the agent is <em>your product</em>; use a ready agent when the agent is <em>your tool</em>. Extend the tool with MCP and skills, and keep the framework for the case where you really need code-level orchestration.</p>
+
+        <h2 id="faq">FAQ: agent vs framework</h2>
+        <details class="faq">
+          <summary>Is LangGraph or CrewAI an AI agent?</summary>
+          <div class="faq-a">No. LangGraph, CrewAI, OpenAI Agents SDK and AutoGen are frameworks (libraries) for building agents: they give you primitives like graphs, crews, handoffs and tool wrappers. You still write the agent logic, tools, UI, storage and hosting. An AI agent is the working loop: a prompt, a model, tool calls and results.</div>
+        </details>
+        <details class="faq">
+          <summary>Do I need a framework to run a local AI agent?</summary>
+          <div class="faq-a">No. AI Agent Terminal runs in one Docker container with 37 tools, MCP, Playwright, a web UI, a Telegram bot and cron. You install it in 4 commands and pick a model: a local Ollama model or any OpenAI-compatible provider. A framework is optional - it is needed only when you build your own agent as part of a product.</div>
+        </details>
+        <details class="faq">
+          <summary>What is the difference between an AI agent framework and a ready AI agent?</summary>
+          <div class="faq-a">A framework gives you building blocks - you assemble the loop, tools, UI and integrations. A ready agent is a finished product: the loop and 37 tools work right after install. A framework starts with an empty chat; a ready agent starts with 37 tools.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I add my own tools without a framework?</summary>
+          <div class="faq-a">Yes. Connect your own MCP server (stdio or streamable HTTP, in any language) in Settings - MCP, or write a skill as a markdown recipe. The new tool or skill appears in the agent loop without changing the agent code.</div>
+        </details>
+        <details class="faq">
+          <summary>Which is cheaper, a framework or a ready agent?</summary>
+          <div class="faq-a">Both are open source. A framework is free as a library, but you pay in developer time: tool schemas, parsing, UI, storage and maintenance. AI Agent Terminal is free under AGPL-3.0, and with Ollama on your own hardware the model costs $0 too.</div>
+        </details>
+        <details class="faq">
+          <summary>Can a ready agent work with weak local models?</summary>
+          <div class="faq-a">Yes - that is what it is tuned for. The loop is plain JSON ReAct with reply repair: truncated JSON, plain-text answers and model-specific tool-call markup are handled, tools can be toggled off and the prompt stays short. 7-8B Ollama models run on 16 GB RAM and a CPU; a 4 GB GPU fits Qwen 3.5 4B.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I use a framework and the terminal together?</summary>
+          <div class="faq-a">Yes. They do not conflict: a framework can power custom orchestration in your own product while the terminal stays your everyday agent on the machine. And anything the terminal exposes via MCP or shell is available to your own code.</div>
+        </details>
+
+        <h2 id="try">Try it yourself</h2>
+        <p>Four commands, then pick a model - local or cloud:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/vs-cloud/">Local vs cloud agent</a>
+          <a class="btn btn-ghost" href="/how-it-works/">How it works</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">What to read next</h2>
+        <ul>
+          <li><a href="/vs-cloud/">Local AI agent vs cloud agent</a> - where your data lives, what it costs, and when cloud is still better.</li>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> - the agent loop, tools, MCP and security under the hood.</li>
+          <li><a href="/mcp/">MCP server guide</a> - add your own tools without a framework: stdio and HTTP MCP servers.</li>
+          <li><a href="/coding/">Code mode: a local AI coding agent in Docker</a> - read files first, patch with edit_file, run tests, show the diff.</li>
+          <li><a href="/ollama/">Ollama + local AI agent in Docker</a> - step-by-step local model setup.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/"><span class="arr" aria-hidden="true">&lt;-</span> Back to home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Guides</div>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/mcp/">MCP server guide</a>
+          <a href="/telegram/">Telegram bot guide</a>
+          <a href="/coding/">AI coding agent (Code mode)</a>
+          <a href="/windows/">Install on Windows</a>
+          <a href="/vs-cloud/">Local vs cloud agent</a>
+          <a href="/ai-agent-vs-framework/">AI agent vs framework</a>
+          <a href="/cron/">Cron tasks guide</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/api/">Public API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#short">The short answer</a>
+          <a href="#compare">Comparison table</a>
+          <a href="#when-framework">When a framework</a>
+          <a href="#middle">MCP and skills</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "AI agent vs framework: a ready agent or a DIY stack",
+      "description": "An honest comparison of an AI agent framework (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen) and a ready self-hosted AI agent: what each gives you, day-one tools, weak local model support, and when a framework is really the right call.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/ai-agent-vs-framework/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ai-agent-vs-framework/",
+      "image": "https://aiagentterminal.space/assets/og-framework.jpg",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Docker (Linux, macOS, Windows)"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aiagentterminal.space/"},
+        {"@type": "ListItem", "position": 2, "name": "AI agent vs framework", "item": "https://aiagentterminal.space/ai-agent-vs-framework/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is LangGraph or CrewAI an AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. LangGraph, CrewAI, OpenAI Agents SDK and AutoGen are frameworks (libraries) for building agents: they give you primitives like graphs, crews, handoffs and tool wrappers. You still write the agent logic, tools, UI, storage and hosting. An AI agent is the working loop: a prompt, a model, tool calls and results."}},
+        {"@type": "Question", "name": "Do I need a framework to run a local AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. AI Agent Terminal runs in one Docker container with 37 tools, MCP, Playwright, a web UI, a Telegram bot and cron. You install it in 4 commands and pick a model: a local Ollama model or any OpenAI-compatible provider. A framework is optional - it is needed only when you build your own agent as part of a product."}},
+        {"@type": "Question", "name": "What is the difference between an AI agent framework and a ready AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "A framework gives you building blocks - you assemble the loop, tools, UI and integrations. A ready agent is a finished product: the loop and 37 tools work right after install. A framework starts with an empty chat; a ready agent starts with 37 tools."}},
+        {"@type": "Question", "name": "Can I add my own tools without a framework?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect your own MCP server (stdio or streamable HTTP, in any language) in Settings - MCP, or write a skill as a markdown recipe. The new tool or skill appears in the agent loop without changing the agent code."}},
+        {"@type": "Question", "name": "Which is cheaper, a framework or a ready agent?", "acceptedAnswer": {"@type": "Answer", "text": "Both are open source. A framework is free as a library, but you pay in developer time: tool schemas, parsing, UI, storage and maintenance. AI Agent Terminal is free under AGPL-3.0, and with Ollama on your own hardware the model costs $0 too."}},
+        {"@type": "Question", "name": "Can a ready agent work with weak local models?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - that is what it is tuned for. The loop is plain JSON ReAct with reply repair: truncated JSON, plain-text answers and model-specific tool-call markup are handled, tools can be toggled off and the prompt stays short. 7-8B Ollama models run on 16 GB RAM and a CPU; a 4 GB GPU fits Qwen 3.5 4B."}},
+        {"@type": "Question", "name": "Can I use a framework and the terminal together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They do not conflict: a framework can power custom orchestration in your own product while the terminal stays your everyday agent on the machine. And anything the terminal exposes via MCP or shell is available to your own code."}}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261226b"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>

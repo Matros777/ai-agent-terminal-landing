@@ -33,7 +33,7 @@
     "Any OpenAI-compatible provider",
     "Workspace isolation + sandbox user by default",
     "PWA + English / Russian interface",
-    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot, cron, code mode, Windows, local vs cloud and public API (EN/RU)"
+    "Guides: Ollama, MCP servers, Ollama on HiveOS, Telegram bot, cron, code mode, Windows, local vs cloud, AI agent vs framework and public API (EN/RU)"
   ],
   "tools": {
     "total": 37,
@@ -208,6 +208,13 @@
       "ru": "https://aiagentterminal.space/ru/vs-cloud/",
       "title_en": "Local AI agent vs cloud agent: data, cost, tools",
       "title_ru": "Локальный ИИ-агент или облако: данные, цена, инструменты"
+    },
+    {
+      "slug": "ai-agent-vs-framework",
+      "en": "https://aiagentterminal.space/ai-agent-vs-framework/",
+      "ru": "https://aiagentterminal.space/ru/ai-agent-vs-framework/",
+      "title_en": "AI agent vs framework: a ready agent or a DIY stack",
+      "title_ru": "ИИ-агент или фреймворк: готовый агент или своя сборка"
     }
   ],
   "pages": [
@@ -236,7 +243,9 @@
     "https://aiagentterminal.space/local-llm/",
     "https://aiagentterminal.space/ru/local-llm/",
     "https://aiagentterminal.space/hiveos-nvtool/",
-    "https://aiagentterminal.space/ru/hiveos-nvtool/"
+    "https://aiagentterminal.space/ru/hiveos-nvtool/",
+    "https://aiagentterminal.space/ai-agent-vs-framework/",
+    "https://aiagentterminal.space/ru/ai-agent-vs-framework/"
   ],
   "api_page": {
     "en": "https://aiagentterminal.space/api/",

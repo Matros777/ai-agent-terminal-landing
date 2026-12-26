@@ -58,6 +58,8 @@
 - Windows guide (RU): https://aiagentterminal.space/ru/windows/
 - Local vs cloud agent - where data lives, cost, tools, when cloud is still better (EN): https://aiagentterminal.space/vs-cloud/
 - Local vs cloud agent (RU): https://aiagentterminal.space/ru/vs-cloud/
+- AI agent vs framework - a ready agent vs a DIY stack: LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, what a ready agent gives you on day one, MCP and skills instead of glue code (EN): https://aiagentterminal.space/ai-agent-vs-framework/
+- AI agent vs framework (RU): https://aiagentterminal.space/ru/ai-agent-vs-framework/
 - Public API and machine-readable data — JSON endpoints, OpenAPI 3.1, llms.txt, sitemap (EN): https://aiagentterminal.space/api/
 - Public API (RU): https://aiagentterminal.space/ru/api/
 
