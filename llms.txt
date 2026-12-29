@@ -58,6 +58,8 @@
 - Windows guide (RU): https://aiagentterminal.space/ru/windows/
 - Self-hosted AI agent in Docker - setup in 15 minutes: install Docker, 4 commands, connect a model (Ollama or a cloud key), first task (EN): https://aiagentterminal.space/docker/
 - Self-hosted AI agent in Docker - setup in 15 minutes (RU): https://aiagentterminal.space/ru/docker/
+- Best local AI agents 2026 - how to choose: 8 criteria, four categories (closed desktop, cloud, frameworks, self-hosted open source), where AI Agent Terminal fits (EN): https://aiagentterminal.space/best-local-ai-agents/
+- Лучшие локальные ИИ-агенты 2026: как выбрать и скачать (RU): https://aiagentterminal.space/ru/best-local-ai-agents/
 - Download page - free AI agent download for PC: no subscription, open source; Windows Setup.exe, Linux one-liner, macOS via Docker, system requirements, checksum check (EN): https://aiagentterminal.space/download/
 - Скачать ИИ-агент на ПК бесплатно, без подписки, open source (RU): https://aiagentterminal.space/ru/download/
 - Install guide - how to install a local AI agent on your PC: Setup.exe for Windows, 4 Docker commands for Linux/macOS, first model key, update, common errors (EN): https://aiagentterminal.space/install/

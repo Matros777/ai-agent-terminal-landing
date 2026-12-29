@@ -187,6 +187,7 @@
         <p>For a fully local setup, point the agent at Ollama with any model you have pulled — for example <code>qwen3.5:4b</code> on a 4 GB GPU or <code>qwen2.5:7b</code> with 16 GB of RAM. If Ollama runs on the same machine as Docker, use <code>http://host.docker.internal:11434/v1</code>; if it runs on another computer or a HiveOS rig, use that machine's LAN IP — for example <code>http://192.168.0.100:11434/v1</code>. On a modern CPU with 16 GB of RAM 7–8B models are usable, and smaller 3–4B models respond noticeably faster; a GPU speeds things up a lot but is not required. The dialog context setting (<code>ctx</code> in the input field) controls how much history is sent: 0, 2 messages, 16, 64, or full history. Shorter context and fewer steps make small models far more reliable. The full step-by-step flow (Providers → Ollama → base URL → Save → Fetch models → Add → Use) is in the <a href="/download/">Download: Windows, Linux, macOS</a>
           <a href="/install/">Install on your PC</a>
           <a href="/personal-ai-agent/">Personal AI agent without the cloud</a>
+          <a href="/best-local-ai-agents/">Best local AI agents 2026</a>
           <a href="/docker/">Self-hosted setup in 15 min</a>
           <a href="/ollama/">Ollama guide</a>.</p>
         <p>If no model is reachable, the agent does not crash: it falls back to a built-in planner for simple actions and tells you that the LLM is unavailable.</p>

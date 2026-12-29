@@ -97,6 +97,9 @@
         <a href="#where">Where to run it</a>
         <a href="#what">What it does</a>
         <a href="#safe">Privacy and safety</a>
+        <a href="#home">For home use</a>
+        <a href="#auto">Automation</a>
+        <a href="#compare">How it compares</a>
         <a href="#start">Start in 4 commands</a>
         <a href="#faq">FAQ</a>
         <a href="#try">Try it</a>
@@ -121,7 +124,7 @@
             <tbody>
               <tr><td>Windows PC</td><td>Setup.exe installs Docker Desktop, starts the container and opens <code>http://localhost:8020</code>.</td></tr>
               <tr><td>macOS</td><td>Docker Desktop and the same 4 commands.</td></tr>
-              <tr><td>Linux home server, mini-PC, old laptop</td><td>Docker Engine; measured on an Intel N97 mini-PC (~314 s full install) and an AMD A4-3300M laptop with 2 GB RAM (image build ~14 min, all 37 tools worked with a free cloud key).</td></tr>
+              <tr><td>Linux home server, mini-PC, old laptop</td><td>Docker Engine; measured on an Intel N97 mini-PC (~314 s full install on our test hardware) and an AMD A4-3300M laptop with 2 GB RAM (image build ~14 min on our test hardware, all 37 tools worked with a free cloud key).</td></tr>
               <tr><td>VPS / own server</td><td>Same docker compose file; useful for cron tasks and the Telegram bot 24/7.</td></tr>
               <tr><td>Mining rig with HiveOS</td><td>Run Ollama on the rig and connect the agent to it over LAN - see the <a href="/hiveos/">HiveOS guide</a>.</td></tr>
             </tbody>
@@ -144,6 +147,15 @@
           <li>The Telegram bot answers only your chat ID.</li>
           <li>It is a single-user personal agent, not a multi-tenant platform - see the <a href="/docker/#limits">honest limits</a>.</li>
         </ul>
+
+        <h2 id="home">For home and personal use</h2>
+        <p>This is not a corporate platform - it is a personal assistant for one person and one machine. Typical home tasks: find a file in a pile of documents and summarise it; check disk space and the 5 largest files every Friday; open a site in the browser, take a screenshot and tell you what changed; keep notes in memory; remind you about a deadline in Telegram.</p>
+
+        <h2 id="auto">Automation without the cloud</h2>
+        <p>Cron runs standard 5-field schedules and sends reports to a dedicated chat and to Telegram; skills keep your saved strategies as files in the workspace. Examples: a morning digest of sites, a weekly backup report, a price check with a Telegram alert - all on your own hardware, without a single cloud automation service. More: <a href="/cron/">cron tasks</a> and <a href="/telegram/">Telegram bot</a>.</p>
+
+        <h2 id="compare">How it compares</h2>
+        <p>Four categories of local AI agents - closed desktop apps, cloud services, frameworks and self-hosted open-source agents - are compared in <a href="/best-local-ai-agents/">Best local AI agents 2026: how to choose</a>.</p>
 
         <h2 id="start">Start in 4 commands</h2>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
@@ -226,6 +238,7 @@ docker compose up -d --build</code></pre></div>
           <a href="/download/">Download for Windows / Linux / macOS</a>
           <a href="/install/">Install on your PC</a>
           <a href="/personal-ai-agent/">Personal AI agent without the cloud</a>
+          <a href="/best-local-ai-agents/">Best local AI agents 2026</a>
           <a href="/docker/">Self-hosted setup in 15 min</a>
           <a href="/ollama/">Ollama guide</a>
           <a href="/mcp/">MCP server guide</a>

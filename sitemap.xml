@@ -325,4 +325,22 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/personal-ai-agent/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/personal-ai-agent/"/>
   </url>
+  <url>
+    <loc>https://aiagentterminal.space/best-local-ai-agents/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/best-local-ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/best-local-ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/best-local-ai-agents/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/best-local-ai-agents/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/best-local-ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/best-local-ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/best-local-ai-agents/"/>
+  </url>
 </urlset>
