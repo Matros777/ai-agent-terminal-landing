@@ -59,3 +59,7 @@
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/.well-known/a29987cbb8594135bcd1fe4a75f74bdb.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
