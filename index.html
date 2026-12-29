@@ -87,7 +87,7 @@
     <div class="wrap">
       <div class="kicker">FREE DOWNLOAD · SELF-HOSTED · WINDOWS · LINUX · DOCKER</div>
       <h1>Download a <span class="grad-text">free local AI agent</span> for Windows, Linux and macOS</h1>
-      <p class="lead">Download AI Agent Terminal — a free self-hosted AI agent in one Docker container for Windows, macOS and Linux. Not a framework to assemble: 37 real tools out of the box — MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. Runs on Ollama and weak local models, no GPU required — keys, chats and data stay on your machine.</p>
+      <p class="lead">Download AI Agent Terminal — a free self-hosted AI agent in one Docker container for Windows, macOS and Linux. Not a framework to assemble: 37 real tools out of the box — MCP servers, a Playwright browser, a Telegram bot and scheduled tasks. One model provider is all you configure — a free ASI1 key for simple tasks, a paid API (OpenRouter, DeepSeek, Groq) for serious work, or Ollama on a powerful GPU — and the agent works out of the box. Keys, chats and data stay on your machine.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/Matros777/ai-agent-terminal/releases/latest/download/AI-Agent-Terminal-Setup.exe" target="_blank" rel="noopener">Download for Windows <span class="arrow">↓</span></a>
         <a class="btn btn-ghost" href="#install">Install in 4 commands</a>
@@ -428,7 +428,7 @@
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
           <div class="idx">03</div>
           <h3>Runs on modest hardware</h3>
-          <p>Reference point: the whole install, image build included, took about 314 seconds on a mini-PC with an Intel N97 and 16 GB of RAM. 7–8B Ollama models work on CPU; a GPU is optional.</p>
+          <p>Reference point: the whole install, image build included, took about 314 seconds on a mini-PC with an Intel N97 and 16 GB of RAM. 7–8B Ollama models also run on CPU — slower, and complex tasks are not their strength; for those use a paid provider API or a GPU (4 GB VRAM fits qwen3.5:4b).</p>
         </article>
       </div>
 
@@ -809,7 +809,7 @@ docker compose up -d --build</code>
         </details>
         <details class="faq reveal">
           <summary>Will it run on a weak PC without a GPU?</summary>
-          <div class="faq-a">Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b are usable; 3–4B models answer noticeably faster. A GPU is optional. Tested on an old laptop — AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM, no GPU, Linux Mint 21.1: the image built in 833.6 s and the agent ran all 37 tools, file tools and shell with one free ASI1 key (no local model). Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable.</div>
+          <div class="faq-a">Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b run, but slowly — complex tasks are better on a paid provider API or a GPU. 3–4B models answer noticeably faster. A GPU is recommended (4 GB VRAM fits qwen3.5:4b), not required. Tested on an old laptop — AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM, no GPU, Linux Mint 21.1: the image built in 833.6 s and the agent ran all 37 tools, file tools and shell with one free ASI1 key (no local model). Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable.</div>
         </details>
         <details class="faq reveal">
           <summary>Do I have to assemble anything by hand?</summary>
@@ -1048,7 +1048,7 @@ docker compose up -d --build</code>
           "name": "Will it run on a weak PC without a GPU?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b are usable; 3–4B models answer noticeably faster. A GPU is optional. Tested on an old laptop — AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM, no GPU, Linux Mint 21.1: the image built in 833.6 s and the agent ran all 37 tools, file tools and shell with one free ASI1 key (no local model). Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable."
+            "text": "Yes. An idle container uses almost nothing, and with Ollama on a CPU and 16 GB of RAM 7–8B models such as qwen2.5:7b run, but slowly — complex tasks are better on a paid provider API or a GPU. 3–4B models answer noticeably faster. A GPU is recommended (4 GB VRAM fits qwen3.5:4b), not required. Tested on an old laptop — AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM, no GPU, Linux Mint 21.1: the image built in 833.6 s and the agent ran all 37 tools, file tools and shell with one free ASI1 key (no local model). Short context (ctx 2–16), fewer steps and a smaller tool set make small models much more reliable."
           }
         },
         {

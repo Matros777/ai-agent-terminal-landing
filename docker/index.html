@@ -116,7 +116,7 @@
         <h2 id="requirements">What you need</h2>
         <ul>
           <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop on Windows or macOS, the docker package on Linux.</li>
-          <li><strong>4 GB RAM</strong> minimum; 8 GB or more if you plan to run 7&ndash;8B local models (7&ndash;8B via Ollama fits 16 GB RAM on CPU).</li>
+          <li><strong>4 GB RAM</strong> minimum; 8 GB or more if you plan to run 7&ndash;8B local models (7&ndash;8B via Ollama fits 16 GB RAM; on CPU they run, but slower).</li>
           <li><strong>Git</strong> to clone the repository (or download the ZIP from GitHub).</li>
           <li><strong>A model</strong>: Ollama on the same machine, or any OpenAI-compatible API key (ASI1, OpenRouter, DeepSeek, Groq and others).</li>
           <li><strong>Port 8020</strong> free on the host; 64-bit Linux, Windows 10/11 or macOS.</li>
@@ -169,7 +169,7 @@ ollama pull qwen2.5:7b</code></pre></div>
             <tbody>
               <tr><td>Base URL</td><td><code>http://host.docker.internal:11434/v1</code> (Windows / macOS; on Linux add <code>extra_hosts: host.docker.internal:host-gateway</code> to <code>docker-compose.yml</code>)</td></tr>
               <tr><td>API key</td><td><code>ollama</code></td></tr>
-              <tr><td>Model</td><td><code>qwen3.5:4b</code> (fits a 4 GB GPU) or <code>qwen2.5:7b</code> (16 GB RAM, CPU is fine)</td></tr>
+              <tr><td>Model</td><td><code>qwen3.5:4b</code> (fits a 4 GB GPU) or <code>qwen2.5:7b</code> (16 GB RAM; on CPU slower — complex tasks are better via a paid provider)</td></tr>
             </tbody>
           </table>
         </div>
@@ -246,7 +246,7 @@ volumes:
           <li><strong>37 tools out of the box</strong> &mdash; shell and files, web and search, browser (Playwright + CDP), Telegram, cron, memory, crypto (BTC Observer), images.</li>
           <li><strong>Open source, AGPL-3.0</strong> &mdash; the code is on <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>.</li>
           <li><strong>Signed updates without reinstall</strong> &mdash; the arrow next to ONLINE downloads the release, verifies SHA-256 and the SSH signature offline, backs up and restarts.</li>
-          <li><strong>Works on weak hardware</strong> &mdash; 7&ndash;8B local models on 16 GB RAM and CPU; qwen3.5:4b even fits a 4 GB laptop GPU.</li>
+          <li><strong>Works on weak hardware</strong> &mdash; 7&ndash;8B local models on 16 GB RAM and CPU (slower; complex tasks are better via a paid provider); qwen3.5:4b even fits a 4 GB laptop GPU.</li>
         </ul>
         <p>Not sure about the trade-offs? Read <a href="/vs-cloud/">local agent vs cloud agent</a> and <a href="/how-it-works/">how the agent works</a>.</p>
 
@@ -264,7 +264,7 @@ volumes:
         </details>
         <details class="faq">
           <summary>Do I need a GPU or a paid API key?</summary>
-          <div class="faq-a">No. With Ollama the agent runs on local models: qwen3.5:4b fits a 4 GB GPU, qwen2.5:7b works on 16 GB RAM even without a GPU. A free cloud key (for example ASI1) is enough for all 37 tools on weak hardware.</div>
+          <div class="faq-a">Not required, but recommended for comfortable local work: qwen3.5:4b fits a 4 GB GPU; on CPU Ollama runs slower and complex tasks are unlikely to be handled well. A free ASI1 key is enough for all 37 tools on weak hardware; for serious work use a paid provider API.</div>
         </details>
         <details class="faq">
           <summary>Which port does the agent use?</summary>
@@ -442,7 +442,7 @@ volumes:
       "name": "Do I need a GPU or a paid API key?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. With Ollama the agent runs on local models: qwen3.5:4b fits a 4 GB GPU, qwen2.5:7b works on 16 GB RAM even without a GPU. A free cloud key (for example ASI1) is enough for all 37 tools on weak hardware."
+        "text": "Not required, but recommended for comfortable local work: qwen3.5:4b fits a 4 GB GPU; on CPU Ollama runs slower and complex tasks are unlikely to be handled well. A free ASI1 key is enough for all 37 tools on weak hardware; for serious work use a paid provider API."
       }
     },
     {

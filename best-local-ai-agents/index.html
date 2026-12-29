@@ -136,7 +136,7 @@
           <li><strong>Open source, AGPL-3.0</strong> - the code is on <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>; no telemetry, no account, no subscription.</li>
           <li><strong>One Docker container</strong> - web UI at <code>http://localhost:8020</code>, three volumes for data, workspace and generated media.</li>
           <li><strong>37 tools out of the box</strong> - shell and files, web search, Playwright browser, Telegram bot, cron, memory and skills, MCP servers, crypto data, images.</li>
-          <li><strong>Your model</strong> - Ollama on the same machine (qwen3.5:4b fits a 4 GB GPU; qwen2.5:7b runs on 16 GB RAM on CPU) or any cloud key.</li>
+          <li><strong>Your model</strong> - you add one provider and the agent works out of the box: a free ASI1 key for simple tasks, a paid provider (OpenRouter, DeepSeek, Groq) for serious work, or Ollama on a powerful GPU (qwen3.5:4b fits 4 GB VRAM; on CPU it runs, but complex tasks are not its strength).</li>
           <li><strong>Windows, Linux, macOS</strong> - Setup.exe for Windows or four Docker commands; works on an old laptop with 2 GB RAM (cloud key) and on an Intel N97 mini-PC (full install about 314 s on our test hardware).</li>
           <li><strong>Signed updates</strong> - the arrow next to ONLINE verifies SHA-256 and the SSH signature offline before restarting.</li>
         </ul>
@@ -182,11 +182,11 @@
         </details>
         <details class="faq">
           <summary>Do local AI agents need a subscription?</summary>
-          <div class="faq-a">Not necessarily. AI Agent Terminal is free and open source (AGPL-3.0), no subscription or account. You pay only for a model API if you choose a paid cloud model; a local Ollama model is free.</div>
+          <div class="faq-a">Not necessarily. AI Agent Terminal is free and open source (AGPL-3.0), no subscription or account. Out of the box you add one model provider: a free ASI1 key fits simple tasks, a paid API is the best choice for serious work; a local Ollama model is free.</div>
         </details>
         <details class="faq">
           <summary>Can a local AI agent run without a GPU?</summary>
-          <div class="faq-a">Yes. 7B-8B models run on 16 GB RAM on CPU; a 4 GB GPU fits qwen3.5:4b. The agent itself (without a local model) runs even on an old laptop with 2 GB RAM and a free cloud key.</div>
+          <div class="faq-a">Ollama on CPU runs, but complex tasks are unlikely to be handled well; for comfortable work yes - a 4 GB GPU fits qwen3.5:4b, 8+ GB covers bigger models. The agent itself (without a local model) runs even on an old laptop with 2 GB RAM and a free ASI1 key.</div>
         </details>
         <details class="faq">
           <summary>Which models are supported?</summary>
@@ -334,7 +334,7 @@
       "name": "Do local AI agents need a subscription?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not necessarily. AI Agent Terminal is free and open source (AGPL-3.0), no subscription or account. You pay only for a model API if you choose a paid cloud model; a local Ollama model is free."
+        "text": "Not necessarily. AI Agent Terminal is free and open source (AGPL-3.0), no subscription or account. Out of the box you add one model provider: a free ASI1 key fits simple tasks, a paid API is the best choice for serious work; a local Ollama model is free."
       }
     },
     {
@@ -342,7 +342,7 @@
       "name": "Can a local AI agent run without a GPU?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. 7B-8B models run on 16 GB RAM on CPU; a 4 GB GPU fits qwen3.5:4b. The agent itself (without a local model) runs even on an old laptop with 2 GB RAM and a free cloud key."
+        "text": "Ollama on CPU runs, but complex tasks are unlikely to be handled well; for comfortable work yes - a 4 GB GPU fits qwen3.5:4b, 8+ GB covers bigger models. The agent itself (without a local model) runs even on an old laptop with 2 GB RAM and a free ASI1 key."
       }
     },
     {

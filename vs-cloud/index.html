@@ -200,7 +200,7 @@
         </details>
         <details class="faq">
           <summary>How much hardware does a local AI agent need?</summary>
-          <div class="faq-a">16 GB RAM and a CPU are enough for 7-8B Ollama models, and a mini-PC or an old laptop works; a GPU is optional. A 4 GB GPU fits Qwen 3.5 4B. For hard tasks you can use a free cloud key instead of local models.</div>
+          <div class="faq-a">16 GB RAM and a CPU work for 7-8B Ollama models, and a mini-PC or an old laptop is enough - but on CPU it is slower and complex tasks are unlikely to be handled well; a GPU is recommended (4 GB VRAM fits Qwen 3.5 4B). For hard tasks use a paid provider API (a free ASI1 key fits simple tasks).</div>
         </details>
         <details class="faq">
           <summary>Can I use both local and cloud models?</summary>
@@ -322,7 +322,7 @@ docker compose up -d --build</code></pre></div>
         {"@type": "Question", "name": "Is a local AI agent different from Claude or ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Claude and ChatGPT are cloud chat assistants: the model lives on their servers. AI Agent Terminal is an agent with tools on your machine - shell, files, git, browser, Telegram, cron - and you pick the model: local Ollama or a cloud API. You can even connect a cloud key for hard tasks while the data and tools stay local."}},
         {"@type": "Question", "name": "Does a local AI agent work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a local Ollama model: chats, file tools, shell, code mode and memory work offline. Only the tools that need the network - web search, some MCP servers, Telegram, cloud model APIs - require internet access."}},
         {"@type": "Question", "name": "Where is my data sent?", "acceptedAnswer": {"@type": "Answer", "text": "Only to the model provider you configured and the tools you enabled. Chats, keys and the workspace stay in Docker volumes on your machine; there is no telemetry and no account. With Ollama the model calls stay on your network."}},
-        {"@type": "Question", "name": "How much hardware does a local AI agent need?", "acceptedAnswer": {"@type": "Answer", "text": "16 GB RAM and a CPU are enough for 7-8B Ollama models, and a mini-PC or an old laptop works; a GPU is optional. A 4 GB GPU fits Qwen 3.5 4B. For hard tasks you can use a free cloud key instead of local models."}},
+        {"@type": "Question", "name": "How much hardware does a local AI agent need?", "acceptedAnswer": {"@type": "Answer", "text": "16 GB RAM and a CPU work for 7-8B Ollama models, and a mini-PC or an old laptop is enough - but on CPU it is slower and complex tasks are unlikely to be handled well; a GPU is recommended (4 GB VRAM fits Qwen 3.5 4B). For hard tasks use a paid provider API (a free ASI1 key fits simple tasks)."}},
         {"@type": "Question", "name": "Can I use both local and cloud models?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add any OpenAI-compatible provider in Settings - Providers, then switch models in the picker. The chat and the workspace stay the same; only the brain changes."}}
       ]
     }

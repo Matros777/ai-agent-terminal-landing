@@ -194,10 +194,10 @@
         <p>To pull a local model on the host machine:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen2.5:7b</code></pre></div>
 
-        <h3 id="hardware">Works on weak hardware — no GPU required</h3>
+        <h3 id="hardware">Works on modest hardware — a GPU is recommended, a provider key is the easy way</h3>
         <ul>
           <li><strong>Idle cost is near zero.</strong> The container is one Python process plus static files; headless Chromium starts only when the agent actually calls a Playwright tool.</li>
-          <li><strong>16 GB RAM and a CPU are enough</strong> for 7–8B models via Ollama (for example <code>qwen2.5:7b</code>); 3–4B models answer faster. A GPU speeds things up but is optional.</li>
+          <li><strong>16 GB RAM and a CPU work</strong> for 7–8B models via Ollama (for example <code>qwen2.5:7b</code>); 3–4B models answer faster. On CPU it is slower and complex tasks are not its strength — a 4 GB GPU (qwen3.5:4b) or a paid provider API is the comfortable way.</li>
           <li><strong>Small models stay reliable</strong> with short context (<code>ctx 2–16</code>), a lower step limit and fewer enabled tools — all switchable in the UI.</li>
           <li><strong>Reference point:</strong> on a mini PC with an Intel N97 and 16 GB of RAM the whole install, image build included, took about 314 seconds.</li>
           <li><strong>Extreme test — an old laptop:</strong> Linux Mint 21.1, AMD A4-3300M (2 cores, 0.8–1.9 GHz), 2.2 GB RAM (785 MB free, 2 GB swap), GPU disabled. The image built in 833.6 s (~14 min); the agent then ran all 37 tools, file tools and shell with one free ASI1 key. Local Ollama models do not fit in 2.2 GB RAM — that is the cloud-key scenario; 7–8B local models need about 16 GB RAM.</li>

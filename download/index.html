@@ -132,7 +132,7 @@ docker compose up -d --build</code></pre></div>
         <ul>
           <li><strong>37 built-in tools</strong> - shell and files, web and search, the Playwright browser, Telegram, cron, memory and skills, crypto (BTC Observer), images.</li>
           <li><strong>One Docker container</strong> - one Python process and SQLite, no Redis, no Postgres; three volumes for data, workspace and generated media.</li>
-          <li><strong>Your own model or a cloud key</strong> - Ollama on the same machine (qwen3.5:4b fits a 4 GB GPU; qwen2.5:7b runs on 16 GB RAM, CPU is fine) or any OpenAI-compatible key (ASI1, OpenRouter, DeepSeek, Groq).</li>
+          <li><strong>Your own model or a provider key</strong> - you configure one provider and the agent works out of the box: a free ASI1 key for simple tasks, a paid provider (OpenRouter, DeepSeek, Groq) for serious work, or Ollama on a powerful GPU (qwen3.5:4b fits a 4 GB GPU; on CPU it runs, but complex tasks are not its strength).</li>
           <li><strong>Signed updates</strong> - the arrow next to ONLINE downloads the release, verifies SHA-256 and the SSH signature offline, backs up and restarts.</li>
           <li><strong>Web UI, PWA and a Telegram bot</strong> - the same agent at localhost:8020 and in your messenger.</li>
         </ul>
@@ -160,7 +160,7 @@ docker compose up -d --build</code></pre></div>
             <tbody>
               <tr><td>Docker</td><td>Docker Engine 24+ (Linux) or Docker Desktop (Windows, macOS)</td></tr>
               <tr><td>RAM</td><td>4 GB minimum; 16 GB to run 7B-8B local models on CPU</td></tr>
-              <tr><td>GPU</td><td>optional - a 4 GB GPU (for example RTX 3050 Laptop) fits qwen3.5:4b</td></tr>
+              <tr><td>GPU</td><td>recommended for comfortable local models - a 4 GB GPU (for example RTX 3050 Laptop) fits qwen3.5:4b; without a GPU Ollama runs on CPU, but slowly</td></tr>
               <tr><td>Disk</td><td>a few GB for the image and the model</td></tr>
               <tr><td>Port</td><td><code>8020</code> free on the host</td></tr>
             </tbody>
@@ -199,7 +199,7 @@ docker compose up -d --build</code></pre></div>
         <h2 id="faq">FAQ</h2>
         <details class="faq">
           <summary>Is this AI agent really free?</summary>
-          <div class="faq-a">Yes. AI Agent Terminal is open source under AGPL-3.0: no subscription, no paid tiers, no trial. You pay only for a model API if you choose a paid cloud model; Ollama on your own machine is free.</div>
+          <div class="faq-a">Yes. AI Agent Terminal is open source under AGPL-3.0: no subscription, no paid tiers, no trial. Out of the box you only add a model provider: a free ASI1 key fits simple tasks, a paid API is the best choice for serious work; Ollama on your own machine is free.</div>
         </details>
         <details class="faq">
           <summary>Do I need an account or a subscription?</summary>
@@ -215,7 +215,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Do I need a GPU?</summary>
-          <div class="faq-a">No. 7B-8B models run on 16 GB RAM on CPU; a 4 GB GPU fits qwen3.5:4b. Without local models the agent uses almost no resources.</div>
+          <div class="faq-a">For comfortable work - yes: 4 GB VRAM covers qwen3.5:4b, 8+ GB covers bigger models. Ollama on CPU runs, but complex tasks are unlikely to be handled well - use a paid provider API (OpenRouter, DeepSeek) in that case. The agent itself uses almost no resources.</div>
         </details>
         <details class="faq">
           <summary>Is it safe to give the agent shell access?</summary>
@@ -347,7 +347,7 @@ docker compose up -d --build</code></pre></div>
       "name": "Is this AI agent really free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. AI Agent Terminal is open source under AGPL-3.0: no subscription, no paid tiers, no trial. You pay only for a model API if you choose a paid cloud model; Ollama on your own machine is free."
+        "text": "Yes. AI Agent Terminal is open source under AGPL-3.0: no subscription, no paid tiers, no trial. Out of the box you only add a model provider: a free ASI1 key fits simple tasks, a paid API is the best choice for serious work; Ollama on your own machine is free."
       }
     },
     {
@@ -379,7 +379,7 @@ docker compose up -d --build</code></pre></div>
       "name": "Do I need a GPU?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. 7B-8B models run on 16 GB RAM on CPU; a 4 GB GPU fits qwen3.5:4b. Without local models the agent uses almost no resources."
+        "text": "For comfortable work - yes: 4 GB VRAM covers qwen3.5:4b, 8+ GB covers bigger models. Ollama on CPU runs, but complex tasks are unlikely to be handled well - use a paid provider API (OpenRouter, DeepSeek) in that case. The agent itself uses almost no resources."
       }
     },
     {
