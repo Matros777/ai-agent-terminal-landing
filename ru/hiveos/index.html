@@ -244,7 +244,8 @@ FARM_API_KEY=ollama
 FARM_MODELS=qwen3.5:9b,qwen3.5:4b</code></pre></div>
         <p>После правки <code>.env</code> выполните <code>docker compose up -d</code>. Быстрая проверка доступности из контейнера агента (подставьте IP своей фермы):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="docker compose exec -T ai-agent curl -s http://192.168.0.105:11434/api/tags">Копировать</button><pre><code>docker compose exec -T ai-agent curl -s http://192.168.0.105:11434/api/tags</code></pre></div>
-        <p>Подробнее о подключении и настройке моделей: <a href="/ru/ollama/">гайд по Ollama в Docker</a>. Всё про локальные модели агента: <a href="/ru/#models">Модели</a>.</p>
+        <p>Подробнее о подключении и настройке моделей: <a href="/ru/docker/">Self-hosted установка за 15 минут</a>
+ <a href="/ru/ollama/">гайд по Ollama в Docker</a>. Всё про локальные модели агента: <a href="/ru/#models">Модели</a>.</p>
 
         <h2 id="mining">6. Переключение между майнингом и Ollama</h2>
         <p>Ферма либо майнит, либо отдаёт Ollama — никогда обе роли одновременно. Два набора команд, держать рядом:</p>

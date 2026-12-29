@@ -100,7 +100,10 @@
         <a href="#model">Шаг 3: модель</a>
         <a href="#first-task">Шаг 4: первая задача</a>
         <a href="#customize">Шаг 5: донастройка</a>
+        <a href="#inside">Что внутри контейнера</a>
+        <a href="#problems">Частые проблемы</a>
         <a href="#why">Зачем self-hosted</a>
+        <a href="#limits">Когда self-hosted не нужен</a>
         <a href="#faq">FAQ</a>
         <a href="#try">Попробовать</a>
         <a href="#next">Что почитать дальше</a>
@@ -143,13 +146,14 @@ docker compose version</code></pre></div>
 
         <h2 id="start">Шаг 2 &mdash; Запустить агента в 4 команды</h2>
         <ol>
-          <li>Склонировать репозиторий.</li>
+          <li>Склонировать репозиторий и создать файл окружения из шаблона: <code>cp .env.example .env</code> (значения по умолчанию подходят).</li>
           <li>Запустить контейнер через compose.</li>
           <li>Открыть веб-интерфейс <code>http://localhost:8020</code>.</li>
           <li>В <strong>Настройки &rarr; Провайдеры</strong> выбрать пресет или ввести свой base URL и ключ, получить список моделей, нажать <strong>Добавить</strong> и <strong>Использовать</strong>.</li>
         </ol>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
+cp .env.example .env
 docker compose up -d --build</code></pre></div>
         <p>Затем откройте <code>http://localhost:8020</code>. Конфиги создавать не нужно: всё настраивается в веб-интерфейсе, и одного ключа модели хватает для чата и всех 37 инструментов. Статус контейнера: <code>docker compose ps</code>; логи: <code>docker compose logs -f</code>.</p>
         <p>Контейнер агента закрыт по умолчанию: файловые инструменты не выходят за пределы workspace, shell работает от непривилегированного пользователя <code>sandbox</code> с урезанным окружением и таймаутами, опасные команды блокируют approvals.</p>
@@ -194,6 +198,47 @@ ollama pull qwen2.5:7b</code></pre></div>
           <li><strong>HiveOS / риги</strong> &mdash; Ollama на риге: <a href="/ru/hiveos/">гайд по HiveOS</a>.</li>
         </ul>
 
+        <h2 id="inside">Что внутри контейнера</h2>
+        <p>Один сервис в <code>docker-compose.yml</code> &mdash; вот и вся архитектура: без сайдкаров, без контейнера базы данных, без очереди сообщений.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="services:&#10;  agent:&#10;    build: .&#10;    image: ai-agent-terminal:latest&#10;    container_name: ai-agent-terminal&#10;    ports:&#10;      - &quot;8020:8020&quot;&#10;    env_file:&#10;      - .env&#10;    volumes:&#10;      - aat-data:/app/data&#10;      - aat-workspace:/app/workspace&#10;      - aat-generated:/app/generated&#10;    restart: unless-stopped&#10;&#10;volumes:&#10;  aat-data:&#10;  aat-workspace:&#10;  aat-generated:&#10;">Copy</button><pre><code>services:
+  agent:
+    build: .
+    image: ai-agent-terminal:latest
+    container_name: ai-agent-terminal
+    ports:
+      - "8020:8020"
+    env_file:
+      - .env
+    volumes:
+      - aat-data:/app/data
+      - aat-workspace:/app/workspace
+      - aat-generated:/app/generated
+    restart: unless-stopped
+
+volumes:
+  aat-data:
+  aat-workspace:
+  aat-generated:
+</code></pre></div>
+        <p>Порт <code>8020</code> &mdash; веб-интерфейс. Три именованных тома хранят чаты, настройки и ключи (<code>aat-data</code>), файлы и скиллы агента (<code>aat-workspace</code>) и сгенерированные медиа (<code>aat-generated</code>) &mdash; удалите или пересоберите контейнер, они останутся. <code>restart: unless-stopped</code> поднимает агента после перезагрузки, а <code>env_file: .env</code> создаётся из <code>.env.example</code> на шаге 2.</p>
+
+        <h2 id="problems">Частые проблемы и решения</h2>
+        <p>Семь проблем покрывают почти любую неудачную первую установку:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Симптом</th><th>Решение</th></tr></thead>
+            <tbody>
+              <tr><td><code>docker compose</code> не является командой</td><td>Нет плагина compose: на Linux поставьте <code>docker-compose-plugin</code>, на Windows/macOS обновите Docker Desktop. Проверка: <code>docker compose version</code>.</td></tr>
+              <tr><td><code>permission denied</code> на <code>/var/run/docker.sock</code></td><td>На Linux добавьте пользователя в группу docker: <code>sudo usermod -aG docker $USER</code>, затем выйдите и войдите заново (или запускайте команду через sudo).</td></tr>
+              <tr><td>Порт 8020 уже занят</td><td>Поменяйте порт хоста в <code>docker-compose.yml</code> на <code>"8080:8020"</code>, выполните <code>docker compose up -d</code> и откройте <code>http://localhost:8080</code>.</td></tr>
+              <tr><td>Модель отвечает, но не вызывает инструменты</td><td>Модель слишком мала или не держит JSON-вызовы: скачайте <code>qwen3.5:4b</code> или <code>qwen2.5:7b</code> либо возьмите облачный ключ. См. <a href="/ru/ollama/">гайд по Ollama</a>.</td></tr>
+              <tr><td>Ollama недоступна из контейнера</td><td>На Linux добавьте <code>extra_hosts: - "host.docker.internal:host-gateway"</code> в сервис и пересоздайте контейнер (<code>docker compose up -d</code>). Если Ollama на другой машине — запустите её с <code>OLLAMA_HOST=0.0.0.0:11434</code> и укажите <code>http://&lt;IP&gt;:11434/v1</code>.</td></tr>
+              <tr><td>Первая сборка падает на медленной сети</td><td>Запустите <code>docker compose up -d --build</code> ещё раз: уже скачанные слои берутся из кэша.</td></tr>
+              <tr><td>Не запускается инструмент браузера</td><td>Headless Chromium стартует по требованию и ему нужно около 1 ГБ свободной RAM. Смотрите лог: <code>docker compose logs -f</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2 id="why">Зачем self-hosted в Docker</h2>
         <ul>
           <li><strong>Данные у вас</strong> &mdash; чаты, ключи, скиллы и файлы лежат в трёх томах Docker (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>); телеметрии нет, подписки нет.</li>
@@ -204,6 +249,9 @@ ollama pull qwen2.5:7b</code></pre></div>
           <li><strong>Работает на слабом железе</strong> &mdash; локальные модели 7&ndash;8B на 16 ГБ RAM и CPU; qwen3.5:4b помещается даже в 4 ГБ ноутбучной видеокарты.</li>
         </ul>
         <p>Сомневаетесь в компромиссах? Читайте <a href="/ru/vs-cloud/">локальный агент или облако</a> и <a href="/ru/how-it-works/">как работает агент</a>.</p>
+
+        <h2 id="limits">Когда self-hosted агент — не лучший выбор</h2>
+        <p>Честные ограничения: модель уровня 70B ноутбук не потянет &mdash; возьмите облачный API-ключ в том же контейнере или <a href="/ru/hiveos/">майнинг-риг</a> под Ollama. Если не хотите вообще обслуживать машину, проще хостинг-сервис. AI Agent Terminal — однопользовательский агент на вашем железе, а не мультиарендная платформа. Для приватного ассистента с shell, файлами, браузером, Telegram и cron четырёх команд достаточно.</p>
 
         <h2 id="faq">FAQ: self-hosted ИИ-агент в Docker</h2>
         <details class="faq">

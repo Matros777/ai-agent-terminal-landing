@@ -100,7 +100,10 @@
         <a href="#model">Step 3: connect a model</a>
         <a href="#first-task">Step 4: first task</a>
         <a href="#customize">Step 5: make it yours</a>
+        <a href="#inside">What is inside the container</a>
+        <a href="#problems">Common problems</a>
         <a href="#why">Why self-hosted</a>
+        <a href="#limits">When self-hosting is not the answer</a>
         <a href="#faq">FAQ</a>
         <a href="#try">Try it yourself</a>
         <a href="#next">What to read next</a>
@@ -143,13 +146,14 @@ docker compose version</code></pre></div>
 
         <h2 id="start">Step 2 &mdash; Start the agent with 4 commands</h2>
         <ol>
-          <li>Clone the repository.</li>
+          <li>Clone the repository and copy the env template: <code>cp .env.example .env</code> (the defaults are fine).</li>
           <li>Start the container with compose.</li>
           <li>Open the web UI at <code>http://localhost:8020</code>.</li>
           <li>In <strong>Settings &rarr; Providers</strong> pick a preset or enter your own base URL and key, fetch models, click <strong>Add</strong> and press <strong>Use</strong>.</li>
         </ol>
-<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
+cp .env.example .env
 docker compose up -d --build</code></pre></div>
         <p>Then open <code>http://localhost:8020</code>. No config files to create: everything is set up in the web UI, and one model key is enough for the chat and all 37 tools. Container status: <code>docker compose ps</code>; logs: <code>docker compose logs -f</code>.</p>
         <p>The agent container is locked down by default: file tools stay inside the workspace, shell runs as the unprivileged <code>sandbox</code> user with a stripped environment and timeouts, and dangerous commands are blocked by approvals.</p>
@@ -194,6 +198,47 @@ ollama pull qwen2.5:7b</code></pre></div>
           <li><strong>HiveOS / mining rigs</strong> &mdash; Ollama on a rig: <a href="/hiveos/">HiveOS guide</a>.</li>
         </ul>
 
+        <h2 id="inside">What is inside the container</h2>
+        <p>One service in <code>docker-compose.yml</code> &mdash; that is the whole architecture: no sidecars, no database container, no message queue.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="services:&#10;  agent:&#10;    build: .&#10;    image: ai-agent-terminal:latest&#10;    container_name: ai-agent-terminal&#10;    ports:&#10;      - &quot;8020:8020&quot;&#10;    env_file:&#10;      - .env&#10;    volumes:&#10;      - aat-data:/app/data&#10;      - aat-workspace:/app/workspace&#10;      - aat-generated:/app/generated&#10;    restart: unless-stopped&#10;&#10;volumes:&#10;  aat-data:&#10;  aat-workspace:&#10;  aat-generated:&#10;">Copy</button><pre><code>services:
+  agent:
+    build: .
+    image: ai-agent-terminal:latest
+    container_name: ai-agent-terminal
+    ports:
+      - "8020:8020"
+    env_file:
+      - .env
+    volumes:
+      - aat-data:/app/data
+      - aat-workspace:/app/workspace
+      - aat-generated:/app/generated
+    restart: unless-stopped
+
+volumes:
+  aat-data:
+  aat-workspace:
+  aat-generated:
+</code></pre></div>
+        <p>Port <code>8020</code> is the web UI. The three named volumes keep chats, settings and keys (<code>aat-data</code>), agent files and skills (<code>aat-workspace</code>) and generated media (<code>aat-generated</code>) &mdash; remove or rebuild the container and they survive. <code>restart: unless-stopped</code> brings the agent back after a reboot, and <code>env_file: .env</code> is created from <code>.env.example</code> in step 2.</p>
+
+        <h2 id="problems">Common problems and fixes</h2>
+        <p>Seven issues cover almost every failed first install:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td><code>docker compose</code> is not a command</td><td>The compose plugin is missing: on Linux install <code>docker-compose-plugin</code>, on Windows/macOS update Docker Desktop. Check with <code>docker compose version</code>.</td></tr>
+              <tr><td><code>permission denied</code> on <code>/var/run/docker.sock</code></td><td>On Linux add your user to the docker group: <code>sudo usermod -aG docker $USER</code>, then sign out and back in (or run the command with sudo).</td></tr>
+              <tr><td>Port 8020 is already in use</td><td>Change the host port in <code>docker-compose.yml</code> to <code>"8080:8020"</code>, run <code>docker compose up -d</code> and open <code>http://localhost:8080</code>.</td></tr>
+              <tr><td>The model answers, but never calls tools</td><td>The model is too small or does not follow JSON tool calls: pull <code>qwen3.5:4b</code> or <code>qwen2.5:7b</code>, or use a cloud key. See the <a href="/ollama/">Ollama guide</a>.</td></tr>
+              <tr><td>Ollama is not reachable from the container</td><td>On Linux add <code>extra_hosts: - "host.docker.internal:host-gateway"</code> to the service and recreate it (<code>docker compose up -d</code>). If Ollama runs on another machine, start it with <code>OLLAMA_HOST=0.0.0.0:11434</code> and use <code>http://&lt;IP&gt;:11434/v1</code>.</td></tr>
+              <tr><td>The first build fails on a slow network</td><td>Run <code>docker compose up -d --build</code> again: layers that were already downloaded are cached.</td></tr>
+              <tr><td>Browser tool does not start</td><td>Headless Chromium starts on demand and needs about 1 GB of free RAM. Check the log: <code>docker compose logs -f</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2 id="why">Why self-hosted in Docker</h2>
         <ul>
           <li><strong>Data stays yours</strong> &mdash; chats, keys, skills and files live in three Docker volumes (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>); no telemetry, no subscription.</li>
@@ -204,6 +249,9 @@ ollama pull qwen2.5:7b</code></pre></div>
           <li><strong>Works on weak hardware</strong> &mdash; 7&ndash;8B local models on 16 GB RAM and CPU; qwen3.5:4b even fits a 4 GB laptop GPU.</li>
         </ul>
         <p>Not sure about the trade-offs? Read <a href="/vs-cloud/">local agent vs cloud agent</a> and <a href="/how-it-works/">how the agent works</a>.</p>
+
+        <h2 id="limits">When a self-hosted agent is not the answer</h2>
+        <p>Honest limits: if you need a 70B-class model, a laptop will not run it &mdash; use a cloud API key with the same container, or a <a href="/hiveos/">mining rig</a> for Ollama. If you do not want to maintain a machine at all, a hosted service is simpler. AI Agent Terminal is a single-user agent on your own hardware, not a multi-tenant platform. For a private assistant with shell, files, browser, Telegram and cron &mdash; four commands are enough.</p>
 
         <h2 id="faq">FAQ: self-hosted AI agent in Docker</h2>
         <details class="faq">
