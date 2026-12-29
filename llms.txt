@@ -56,6 +56,8 @@
 - Code mode guide (RU): https://aiagentterminal.space/ru/coding/
 - Windows guide - local AI agent for Windows: Setup.exe, Docker Desktop, PowerShell, Ollama via host.docker.internal, Chrome bridge (EN): https://aiagentterminal.space/windows/
 - Windows guide (RU): https://aiagentterminal.space/ru/windows/
+- Self-hosted AI agent in Docker - setup in 15 minutes: install Docker, 4 commands, connect a model (Ollama or a cloud key), first task (EN): https://aiagentterminal.space/docker/
+- Self-hosted AI agent in Docker - setup in 15 minutes (RU): https://aiagentterminal.space/ru/docker/
 - Local vs cloud agent - where data lives, cost, tools, when cloud is still better (EN): https://aiagentterminal.space/vs-cloud/
 - Local vs cloud agent (RU): https://aiagentterminal.space/ru/vs-cloud/
 - AI agent vs framework - a ready agent vs a DIY stack: LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, what a ready agent gives you on day one, MCP and skills instead of glue code (EN): https://aiagentterminal.space/ai-agent-vs-framework/

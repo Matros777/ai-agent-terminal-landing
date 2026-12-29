@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/style.css?v=20261229a">
 </head>
 <body>
 
@@ -286,6 +286,15 @@ docker compose up -d --build</code></pre></div>
         <p>Подходит за NAT или на домашнем ПК: исходящее соединение публикует HTTPS-адрес.</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="cloudflared tunnel --url http://localhost:8020">Копировать</button><pre><code>cloudflared tunnel --url http://localhost:8020</code></pre></div>
         <p>Для постоянного адреса на своём домене настройте named tunnel в Cloudflare Zero Trust или останьтесь на варианте A. Затем откройте адрес на телефоне и добавьте на главный экран: тот же чат, история и инструменты остаются под защитой логина.</p>
+        <section class="faq-section" id="faq" aria-label="FAQ">
+          <h2>Частые вопросы о том, как работает агент</h2>
+          <div class="faq-list">
+            <details class="faq"><summary>Что такое локальный ИИ-агент?</summary><div class="faq-a">Локальный ИИ-агент — программа на вашей машине, которая выполняет задачи с помощью языковой модели и инструментов: читает и пишет файлы, запускает команды, открывает сайты в браузере, ищет в интернете и хранит память. Модель и инструменты работают рядом с вами, данные и ключи остаются на вашем ПК. AI Agent Terminal — self-hosted ИИ-агент в одном Docker-контейнере.</div></details>
+            <details class="faq"><summary>Как работает AI Agent Terminal?</summary><div class="faq-a">Агент работает циклом ReAct: модель получает системный промпт и задачу, отвечает одним JSON-вызовом инструмента ({"tool": "имя", "args": {...}}), инструмент выполняется локально, результат возвращается модели — пока она не вернёт {"final": "..."}. Нативный function calling не нужен, поэтому слабые локальные модели тоже справляются.</div></details>
+            <details class="faq"><summary>Где хранятся чаты, ключи и файлы?</summary><div class="faq-a">В трёх томах Docker внутри контейнера: data (настройки, чаты, API-ключи, cron, MCP), workspace (файлы, загрузки, скиллы) и generated (медиа). Наружу ничего не уходит, телеметрии нет.</div></details>
+            <details class="faq"><summary>Безопасно ли давать агенту доступ к shell?</summary><div class="faq-a">По умолчанию файловые инструменты ограничены workspace, shell работает от непривилегированного пользователя sandbox с урезанным окружением и таймаутами, опасные команды блокирует approvals. Все переключатели — в Настройки → Общие.</div></details>
+          </div>
+        </section>
         <div class="article-back">
           <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">←</span> Вернуться на главную</a>
         </div>
@@ -375,5 +384,47 @@ docker compose up -d --build</code></pre></div>
   <script src="/assets/metrika.js?v=1" async></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://aiagentterminal.space/ru/how-it-works/",
+  "inLanguage": "ru",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что такое локальный ИИ-агент?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Локальный ИИ-агент — программа на вашей машине, которая выполняет задачи с помощью языковой модели и инструментов: читает и пишет файлы, запускает команды, открывает сайты в браузере, ищет в интернете и хранит память. Модель и инструменты работают рядом с вами, данные и ключи остаются на вашем ПК. AI Agent Terminal — self-hosted ИИ-агент в одном Docker-контейнере."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как работает AI Agent Terminal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Агент работает циклом ReAct: модель получает системный промпт и задачу, отвечает одним JSON-вызовом инструмента ({\"tool\": \"имя\", \"args\": {...}}), инструмент выполняется локально, результат возвращается модели — пока она не вернёт {\"final\": \"...\"}. Нативный function calling не нужен, поэтому слабые локальные модели тоже справляются."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где хранятся чаты, ключи и файлы?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В трёх томах Docker внутри контейнера: data (настройки, чаты, API-ключи, cron, MCP), workspace (файлы, загрузки, скиллы) и generated (медиа). Наружу ничего не уходит, телеметрии нет."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Безопасно ли давать агенту доступ к shell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "По умолчанию файловые инструменты ограничены workspace, shell работает от непривилегированного пользователя sandbox с урезанным окружением и таймаутами, опасные команды блокирует approvals. Все переключатели — в Настройки → Общие."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

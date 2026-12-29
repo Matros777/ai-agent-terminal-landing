@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/style.css?v=20261229a">
 </head>
 <body>
 
@@ -280,6 +280,15 @@ docker compose up -d --build</code></pre></div>
         <p>Works behind NAT or on a home PC: an outbound connection publishes a public HTTPS address.</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="cloudflared tunnel --url http://localhost:8020">Copy</button><pre><code>cloudflared tunnel --url http://localhost:8020</code></pre></div>
         <p>For a permanent hostname on your own domain, configure a named Cloudflare Tunnel in Zero Trust, or stay with Option A. Then open the address on your phone and add it to the home screen: the same chat, history and tools remain protected by the login.</p>
+        <section class="faq-section" id="faq" aria-label="FAQ">
+          <h2>Frequently asked questions about how the agent works</h2>
+          <div class="faq-list">
+            <details class="faq"><summary>What is a local AI agent?</summary><div class="faq-a">A local AI agent is a program on your machine that performs tasks with a language model and tools: reads and writes files, runs shell commands, opens websites in a browser, searches the web and keeps memory. The model and the tools run next to you, so data and keys stay on your machine. AI Agent Terminal is a self-hosted AI agent in one Docker container.</div></details>
+            <details class="faq"><summary>How does AI Agent Terminal work?</summary><div class="faq-a">The agent runs a ReAct loop. The model receives a system prompt and your task, answers with a single JSON tool call ({"tool": "name", "args": {...}}), the tool runs locally and its result goes back to the model - until the model returns {"final": "..."}. No native function calling is required, so small local models keep up.</div></details>
+            <details class="faq"><summary>Where are chats, keys and files stored?</summary><div class="faq-a">In three Docker volumes inside the container: data (settings, chats, API keys, cron, MCP config), workspace (files, uploads, skills) and generated media. Nothing is sent anywhere else and there is no telemetry.</div></details>
+            <details class="faq"><summary>Is it safe to give the agent shell access?</summary><div class="faq-a">By default file tools are pinned to workspace, shell runs as an unprivileged sandbox user with a stripped environment and timeouts, and dangerous commands are blocked by approvals. All switches are in Settings -&gt; General.</div></details>
+          </div>
+        </section>
         <div class="article-back">
           <a class="back-home" href="/"><span class="arr" aria-hidden="true">←</span> Back to home</a>
         </div>
@@ -369,5 +378,47 @@ docker compose up -d --build</code></pre></div>
   <script src="/assets/metrika.js?v=1" async></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://aiagentterminal.space/how-it-works/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a local AI agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A local AI agent is a program on your machine that performs tasks with a language model and tools: reads and writes files, runs shell commands, opens websites in a browser, searches the web and keeps memory. The model and the tools run next to you, so data and keys stay on your machine. AI Agent Terminal is a self-hosted AI agent in one Docker container."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does AI Agent Terminal work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The agent runs a ReAct loop. The model receives a system prompt and your task, answers with a single JSON tool call ({\"tool\": \"name\", \"args\": {...}}), the tool runs locally and its result goes back to the model - until the model returns {\"final\": \"...\"}. No native function calling is required, so small local models keep up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are chats, keys and files stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In three Docker volumes inside the container: data (settings, chats, API keys, cron, MCP config), workspace (files, uploads, skills) and generated media. Nothing is sent anywhere else and there is no telemetry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to give the agent shell access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default file tools are pinned to workspace, shell runs as an unprivileged sandbox user with a stripped environment and timeouts, and dangerous commands are blocked by approvals. All switches are in Settings -> General."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

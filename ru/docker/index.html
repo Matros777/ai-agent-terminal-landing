@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-hosted ИИ-агент в Docker: установка за 15 минут</title>
+  <meta name="description" content="Self-hosted ИИ-агент в Docker за 15 минут: установить Docker, 4 команды, подключить Ollama или облачный ключ, первая задача. 37 инструментов, AGPL-3.0, без телеметрии.">
+  <meta name="keywords" content="self-hosted ии агент, self-hosted ии агент docker, ии агент в docker, ии агент docker compose, локальный ии агент docker, установка ии агента docker, open source ии агент, ollama docker агент, self-hosted ассистент docker">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/ru/docker/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/docker/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/docker/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/docker/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://aiagentterminal.space/ru/docker/">
+  <meta property="og:title" content="Self-hosted ИИ-агент в Docker: установка за 15 минут">
+  <meta property="og:description" content="Self-hosted ИИ-агент в Docker за 15 минут: установить Docker, 4 команды, подключить Ollama или облачный ключ, первая задача. 37 инструментов, AGPL-3.0, без телеметрии.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-docker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="AI Agent Terminal - self-hosted ИИ-агент в Docker, установка за 15 минут">
+  <meta property="article:published_time" content="2026-12-29T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-29T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-hosted ИИ-агент в Docker: установка за 15 минут">
+  <meta name="twitter:description" content="Self-hosted ИИ-агент в Docker за 15 минут: установить Docker, 4 команды, подключить Ollama или облачный ключ, первая задача. 37 инструментов, AGPL-3.0, без телеметрии.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-docker.jpg">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - self-hosted ИИ-агент в Docker, установка за 15 минут">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261229a">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/" aria-label="AI Agent Terminal — на главную">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/ru/#features">Зачем self-hosted</a>
+      <a href="/ru/#tools">Инструменты</a>
+      <a href="/ru/#models">Локальные модели</a>
+      <a href="/ru/how-it-works/">Как это работает</a>
+      <a href="/ru/#install">Установка</a>
+      <a href="/ru/#compare">Сравнение</a>
+      <a href="/ru/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/docker/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/ru/">Главная</a><span aria-hidden="true">/</span><span>Self-hosted установка в Docker</span>
+      </nav>
+      <div class="kicker">SELF-HOSTED ГАЙД</div>
+      <h1><span class="grad-text">Self-hosted ИИ-агент в Docker</span> &mdash; запуск за 15 минут</h1>
+      <p class="lead">Один контейнер, четыре команды и один ключ модели &mdash; вот и вся установка. Этот гайд проводит <strong>AI Agent Terminal</strong> (self-hosted ИИ-агент в Docker) от пустой машины до первой настоящей задачи по минутам: Docker, <code>docker compose up</code>, локальная модель Ollama или облачный ключ, затем shell, файлы, браузер и cron.</p>
+      <div class="article-meta">
+        <span>Обновлено 29 дек 2026</span><span aria-hidden="true">-</span><span>~8 мин чтения</span><span aria-hidden="true">-</span><a href="/ru/#install">Установка в 4 команды</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="На этой странице">
+        <div class="toc-title">На этой странице</div>
+        <a href="#requirements">Что нужно</a>
+        <a href="#budget">Тайминг 15 минут</a>
+        <a href="#docker">Шаг 1: Docker</a>
+        <a href="#start">Шаг 2: 4 команды</a>
+        <a href="#model">Шаг 3: модель</a>
+        <a href="#first-task">Шаг 4: первая задача</a>
+        <a href="#customize">Шаг 5: донастройка</a>
+        <a href="#why">Зачем self-hosted</a>
+        <a href="#faq">FAQ</a>
+        <a href="#try">Попробовать</a>
+        <a href="#next">Что почитать дальше</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro"><strong>Self-hosted ИИ-агент</strong> живёт на вашей машине: файлы, ключи и история чатов никуда не уходят. AI Agent Terminal упаковывает всё это в <strong>один Docker-контейнер</strong> &mdash; цикл агента, 37 встроенных инструментов, браузер Playwright, Telegram-бот, MCP-серверы и cron. Ни Redis, ни Postgres, ни очереди сообщений: один процесс Python и SQLite, установка в четыре команды.</p>
+
+        <h2 id="requirements">Что нужно</h2>
+        <ul>
+          <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop на Windows/macOS или пакет docker на Linux.</li>
+          <li><strong>4 ГБ RAM</strong> минимум; 8 ГБ и больше, если собираетесь запускать локальные модели 7&ndash;8B (7&ndash;8B через Ollama идут на 16 ГБ RAM на CPU).</li>
+          <li><strong>Git</strong>, чтобы склонировать репозиторий (или ZIP с GitHub).</li>
+          <li><strong>Модель</strong>: Ollama на той же машине или любой OpenAI-совместимый API-ключ (ASI1, OpenRouter, DeepSeek, Groq и другие).</li>
+          <li><strong>Порт 8020</strong> свободен на хосте; 64-битный Linux, Windows 10/11 или macOS.</li>
+        </ul>
+
+        <h2 id="budget">Тайминг: 15 минут</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Время</th><th>Шаг</th></tr></thead>
+            <tbody>
+              <tr><td>0:00 &ndash; 0:03</td><td>Установить Docker (пропустить, если уже есть)</td></tr>
+              <tr><td>0:03 &ndash; 0:06</td><td>Клонировать репозиторий, <code>docker compose up -d --build</code></td></tr>
+              <tr><td>0:06 &ndash; 0:09</td><td>Добавить модель в Настройки &rarr; Провайдеры (Ollama или облачный ключ)</td></tr>
+              <tr><td>0:09 &ndash; 0:13</td><td>Первая задача: агент читает файлы, запускает shell и пишет отчёт</td></tr>
+              <tr><td>0:13 &ndash; 0:15</td><td>Опционально: Telegram-бот, MCP-сервер, одна cron-задача</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Первая сборка образа идёт несколько минут, потому что в контейнере уже всё есть. На <strong>мини-ПК Intel N97 с 16 ГБ RAM</strong> полная установка заняла около 314 секунд; дальше контейнер стартует за секунды.</p>
+
+        <h2 id="docker">Шаг 1 &mdash; Установить Docker (пропустить, если есть)</h2>
+        <p>Проверьте, что уже стоит:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker --version&#10;docker compose version">Copy</button><pre><code>docker --version
+docker compose version</code></pre></div>
+        <p>На Windows и macOS поставьте <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a> (на Windows его может поставить <a href="/ru/windows/">Setup.exe</a> в один клик). На Linux &mdash; Docker Engine и плагин compose из пакетов дистрибутива или официальным скриптом:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://get.docker.com | sh">Copy</button><pre><code>curl -fsSL https://get.docker.com | sh</code></pre></div>
+
+        <h2 id="start">Шаг 2 &mdash; Запустить агента в 4 команды</h2>
+        <ol>
+          <li>Склонировать репозиторий.</li>
+          <li>Запустить контейнер через compose.</li>
+          <li>Открыть веб-интерфейс <code>http://localhost:8020</code>.</li>
+          <li>В <strong>Настройки &rarr; Провайдеры</strong> выбрать пресет или ввести свой base URL и ключ, получить список моделей, нажать <strong>Добавить</strong> и <strong>Использовать</strong>.</li>
+        </ol>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <p>Затем откройте <code>http://localhost:8020</code>. Конфиги создавать не нужно: всё настраивается в веб-интерфейсе, и одного ключа модели хватает для чата и всех 37 инструментов. Статус контейнера: <code>docker compose ps</code>; логи: <code>docker compose logs -f</code>.</p>
+        <p>Контейнер агента закрыт по умолчанию: файловые инструменты не выходят за пределы workspace, shell работает от непривилегированного пользователя <code>sandbox</code> с урезанным окружением и таймаутами, опасные команды блокируют approvals.</p>
+
+        <h2 id="model">Шаг 3 &mdash; Подключить модель (Ollama или облачный ключ)</h2>
+        <p>Откройте <strong>Настройки &rarr; Провайдеры</strong>. Встроенные пресеты: Ollama, LM Studio, OpenRouter, DeepSeek, Groq, ASI1, OpenCode &mdash; или свой base URL + API-ключ. Нажмите <strong>Получить модели</strong>, добавьте нужные и нажмите <strong>Использовать</strong>.</p>
+        <p>Для локальной модели поставьте <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> на хост и скачайте модель:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:4b&#10;ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen3.5:4b
+ollama pull qwen2.5:7b</code></pre></div>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Поле</th><th>Значение</th></tr></thead>
+            <tbody>
+              <tr><td>Base URL</td><td><code>http://host.docker.internal:11434/v1</code> (Windows / macOS; на Linux добавьте <code>extra_hosts: host.docker.internal:host-gateway</code> в <code>docker-compose.yml</code>)</td></tr>
+              <tr><td>API key</td><td><code>ollama</code></td></tr>
+              <tr><td>Модель</td><td><code>qwen3.5:4b</code> (влезает в 4 ГБ VRAM) или <code>qwen2.5:7b</code> (16 ГБ RAM, CPU подходит)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ollama на другом компьютере или на HiveOS-риге в локальной сети: <code>http://&lt;IP&gt;:11434/v1</code> и запуск Ollama с <code>OLLAMA_HOST=0.0.0.0:11434</code>. Выбор модели, tool calling и тюнинг под слабое железо &mdash; в <a href="/ru/ollama/">гайде по Ollama</a> и <a href="/ru/local-llm/">гайде по локальным LLM</a>.</p>
+
+        <h2 id="first-task">Шаг 4 &mdash; Первая задача</h2>
+        <p>Напишите в чат настоящую задачу, а не «привет». Например:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Вы пишете</th><th>Что происходит</th></tr></thead>
+            <tbody>
+              <tr><td>&laquo;Создай <code>backup-checklist.md</code> в workspace с чек-листом еженедельного бэкапа из 5 пунктов и покажи файл.&raquo;</td><td><code>write_file</code> создаёт файл в workspace, затем <code>read_file</code> показывает его</td></tr>
+              <tr><td>&laquo;Проверь занятое место на диске и 5 самых больших файлов, сохрани короткий отчёт.&raquo;</td><td>shell работает от пользователя sandbox, вывод ограничен, агент кладёт сводку в файл</td></tr>
+              <tr><td>&laquo;Открой example.com в браузере и сделай скриншот.&raquo;</td><td>Playwright по требованию запускает headless Chromium и отдаёт скриншот в чат</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Агент работает простым циклом ReAct: модель отвечает JSON-вызовом инструмента, инструмент выполняется локально, результат возвращается модели &mdash; пока она не вернёт финальный ответ. Нативный function calling не нужен, поэтому слабые локальные модели тоже справляются. У каждого вызова есть лимит времени (180 с, 600 с для картинок) и общий лимит шагов &mdash; зависание не роняет агента.</p>
+
+        <h2 id="customize">Шаг 5 &mdash; Донастройка (опционально, последние 2 минуты)</h2>
+        <ul>
+          <li><strong>Telegram-бот</strong> &mdash; создайте бота через @BotFather, вставьте токен в Настройки и нажмите <em>Определить chat ID</em>: тот же агент отвечает в телефоне. Гайд: <a href="/ru/telegram/">Telegram-бот</a>.</li>
+          <li><strong>MCP-серверы</strong> &mdash; пресеты Playwright, filesystem, memory, sequential-thinking, btc-observer или любой stdio / streamable HTTP сервер. Гайд: <a href="/ru/mcp/">MCP-гайд</a>.</li>
+          <li><strong>Cron-задачи</strong> &mdash; стандартный cron из 5 полей, отчёты сохраняются в чат и уходят в Telegram. Гайд: <a href="/ru/cron/">Cron-задачи</a>.</li>
+          <li><strong>Code mode</strong> &mdash; Настройки &rarr; Общие &rarr; Режим агента &rarr; Code: сначала читает файлы, правит через <code>edit_file</code>, запускает тесты и показывает diff. Гайд: <a href="/ru/coding/">Code mode</a>.</li>
+          <li><strong>HiveOS / риги</strong> &mdash; Ollama на риге: <a href="/ru/hiveos/">гайд по HiveOS</a>.</li>
+        </ul>
+
+        <h2 id="why">Зачем self-hosted в Docker</h2>
+        <ul>
+          <li><strong>Данные у вас</strong> &mdash; чаты, ключи, скиллы и файлы лежат в трёх томах Docker (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>); телеметрии нет, подписки нет.</li>
+          <li><strong>Один контейнер</strong> &mdash; один процесс Python и SQLite, без Redis, Postgres и очередей; три тома и один файл <code>docker compose</code>.</li>
+          <li><strong>37 инструментов из коробки</strong> &mdash; shell и файлы, веб и поиск, браузер (Playwright + CDP), Telegram, cron, память, крипта (BTC Observer), картинки.</li>
+          <li><strong>Open source, AGPL-3.0</strong> &mdash; код на <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>.</li>
+          <li><strong>Подписанные обновления без переустановки</strong> &mdash; стрелка рядом с ONLINE скачивает релиз, проверяет SHA-256 и SSH-подпись офлайн, делает бэкап и перезапускает контейнер.</li>
+          <li><strong>Работает на слабом железе</strong> &mdash; локальные модели 7&ndash;8B на 16 ГБ RAM и CPU; qwen3.5:4b помещается даже в 4 ГБ ноутбучной видеокарты.</li>
+        </ul>
+        <p>Сомневаетесь в компромиссах? Читайте <a href="/ru/vs-cloud/">локальный агент или облако</a> и <a href="/ru/how-it-works/">как работает агент</a>.</p>
+
+        <h2 id="faq">FAQ: self-hosted ИИ-агент в Docker</h2>
+        <details class="faq">
+          <summary>Что такое self-hosted ИИ-агент в Docker?</summary>
+          <div class="faq-a">Это ИИ-агент, который целиком работает на вашей машине внутри Docker-контейнера: цикл агента, 37 инструментов, браузер, Telegram-бот и cron-задачи живут в одном контейнере, а модель работает локально через Ollama или через выбранный вами API-ключ. AI Agent Terminal — как раз такой агент: open source (AGPL-3.0), без телеметрии, панель управления на http://localhost:8020.</div>
+        </details>
+        <details class="faq">
+          <summary>Сколько времени занимает установка?</summary>
+          <div class="faq-a">Около 15 минут: 3 минуты на Docker (если его нет), 3 минуты на git clone и docker compose up -d --build, 3 минуты на подключение модели, 4 минуты на первую задачу и 2 необязательные минуты на Telegram, MCP или cron. Первая сборка образа идёт несколько минут; на мини-ПК Intel N97 полная установка заняла около 314 секунд.</div>
+        </details>
+        <details class="faq">
+          <summary>Нужна ли видеокарта или платный API-ключ?</summary>
+          <div class="faq-a">Нет. С Ollama агент работает на локальных моделях: qwen3.5:4b помещается в 4 ГБ VRAM, qwen2.5:7b идёт на 16 ГБ RAM даже без видеокарты. Бесплатного облачного ключа (например ASI1) хватает для всех 37 инструментов на слабом железе.</div>
+        </details>
+        <details class="faq">
+          <summary>Какой порт использует агент?</summary>
+          <div class="faq-a">8020: после старта контейнера откройте http://localhost:8020. Порт на хосте можно поменять в docker-compose.yml в разделе ports (например 8080:8020).</div>
+        </details>
+        <details class="faq">
+          <summary>Где хранятся чаты, ключи и файлы?</summary>
+          <div class="faq-a">В трёх томах Docker: aat-data (настройки, чаты, API-ключи, конфиги MCP и cron), aat-workspace (файлы агента, загрузки, скиллы) и aat-generated (сгенерированные медиа). Они переживают обновления и пересборку контейнера, наружу ничего не уходит.</div>
+        </details>
+        <details class="faq">
+          <summary>Как обновить self-hosted установку?</summary>
+          <div class="faq-a">Нажмите стрелку обновления рядом с ONLINE в приложении: она скачает подписанный релиз, проверит SHA-256 и SSH-подпись (SHA256SUMS.txt.sig) офлайн, сделает бэкап и перезапустит контейнер. Или вручную: cd ai-agent-terminal; git pull; docker compose up -d --build.</div>
+        </details>
+        <details class="faq">
+          <summary>Это бесплатно и открыто?</summary>
+          <div class="faq-a">Да. Код на GitHub под AGPL-3.0: github.com/Matros777/ai-agent-terminal. За сам агент платить не нужно — только за модель, если выберете платный API, или ничего с локальной Ollama.</div>
+        </details>
+
+        <h2 id="try">Попробовать</h2>
+        <p>Запустите контейнер, откройте <code>http://localhost:8020</code> и дайте агенту первую задачу:</p>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/ru/#install">Установка в 4 команды <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/ru/windows/">Setup.exe для Windows</a>
+          <a class="btn btn-ghost" href="/ru/ollama/">Ollama-гайд</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Исходники на GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">Что почитать дальше</h2>
+        <ul>
+          <li><a href="/ru/how-it-works/">Как работает AI Agent Terminal</a> &mdash; цикл ReAct, JSON-вызовы инструментов, sandbox и переключатели безопасности.</li>
+          <li><a href="/ru/ollama/">Ollama + локальный ИИ-агент в Docker</a> &mdash; установка, выбор модели, LAN и HiveOS.</li>
+          <li><a href="/ru/mcp/">MCP-гайд</a> &mdash; что такое MCP и как подключить сервер.</li>
+          <li><a href="/ru/coding/">Code mode</a> &mdash; локальный ИИ-агент для кода в Docker.</li>
+          <li><a href="/ru/windows/">Установка на Windows</a> &mdash; Setup.exe, Docker Desktop и мост для Chrome.</li>
+          <li><a href="/ru/vs-cloud/">Локальный агент или облако</a> &mdash; данные, цена и когда облако всё ещё лучше.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/ru/"><span class="arr" aria-hidden="true">&lt;-</span> На главную</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>Локальный ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram-бот и cron. Open source под AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Проект</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · скилл</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Гайды</div>
+          <a href="/ru/docker/">Self-hosted установка за 15 минут</a>
+          <a href="/ru/ollama/">Ollama-гайд</a>
+          <a href="/ru/mcp/">MCP-гайд</a>
+          <a href="/ru/telegram/">Telegram-бот</a>
+          <a href="/ru/coding/">ИИ-агент для кода (Code mode)</a>
+          <a href="/ru/windows/">Установка на Windows</a>
+          <a href="/ru/vs-cloud/">Локальный агент или облако</a>
+          <a href="/ru/ai-agent-vs-framework/">Агент или фреймворк</a>
+          <a href="/ru/cron/">Cron-задачи</a>
+          <a href="/ru/how-it-works/">Как это работает</a>
+          <a href="/ru/api/">Публичный API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">На этой странице</div>
+          <a href="#docker">Docker</a>
+          <a href="#start">4 команды</a>
+          <a href="#model">Модель</a>
+          <a href="#first-task">Первая задача</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · без телеметрии</span>
+      <span>Локальный ИИ-агент в Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Self-hosted ИИ-агент в Docker - запуск за 15 минут",
+      "description": "Как запустить self-hosted ИИ-агента в Docker: установить Docker, git clone и docker compose up -d --build, подключить Ollama или облачный ключ, первая задача, Telegram, MCP и cron.",
+      "inLanguage": "ru",
+      "url": "https://aiagentterminal.space/ru/docker/",
+      "mainEntityOfPage": "https://aiagentterminal.space/ru/docker/",
+      "image": "https://aiagentterminal.space/assets/og-docker.jpg",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://aiagentterminal.space/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Self-hosted установка в Docker",
+          "item": "https://aiagentterminal.space/ru/docker/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://aiagentterminal.space/ru/docker/",
+  "inLanguage": "ru",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что такое self-hosted ИИ-агент в Docker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Это ИИ-агент, который целиком работает на вашей машине внутри Docker-контейнера: цикл агента, 37 инструментов, браузер, Telegram-бот и cron-задачи живут в одном контейнере, а модель работает локально через Ollama или через выбранный вами API-ключ. AI Agent Terminal — как раз такой агент: open source (AGPL-3.0), без телеметрии, панель управления на http://localhost:8020."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько времени занимает установка?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Около 15 минут: 3 минуты на Docker (если его нет), 3 минуты на git clone и docker compose up -d --build, 3 минуты на подключение модели, 4 минуты на первую задачу и 2 необязательные минуты на Telegram, MCP или cron. Первая сборка образа идёт несколько минут; на мини-ПК Intel N97 полная установка заняла около 314 секунд."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужна ли видеокарта или платный API-ключ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. С Ollama агент работает на локальных моделях: qwen3.5:4b помещается в 4 ГБ VRAM, qwen2.5:7b идёт на 16 ГБ RAM даже без видеокарты. Бесплатного облачного ключа (например ASI1) хватает для всех 37 инструментов на слабом железе."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какой порт использует агент?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "8020: после старта контейнера откройте http://localhost:8020. Порт на хосте можно поменять в docker-compose.yml в разделе ports (например 8080:8020)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где хранятся чаты, ключи и файлы?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В трёх томах Docker: aat-data (настройки, чаты, API-ключи, конфиги MCP и cron), aat-workspace (файлы агента, загрузки, скиллы) и aat-generated (сгенерированные медиа). Они переживают обновления и пересборку контейнера, наружу ничего не уходит."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как обновить self-hosted установку?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нажмите стрелку обновления рядом с ONLINE в приложении: она скачает подписанный релиз, проверит SHA-256 и SSH-подпись (SHA256SUMS.txt.sig) офлайн, сделает бэкап и перезапустит контейнер. Или вручную: cd ai-agent-terminal; git pull; docker compose up -d --build."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Это бесплатно и открыто?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Код на GitHub под AGPL-3.0: github.com/Matros777/ai-agent-terminal. За сам агент платить не нужно — только за модель, если выберете платный API, или ничего с локальной Ollama."
+      }
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261226b"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>

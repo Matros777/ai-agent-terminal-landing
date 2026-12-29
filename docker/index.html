@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Hosted AI Agent in Docker: Setup in 15 Minutes</title>
+  <meta name="description" content="Self-hosted AI agent in Docker in 15 minutes: install Docker, 4 commands, connect Ollama or a cloud key, run the first task. 37 tools, AGPL-3.0, no telemetry.">
+  <meta name="keywords" content="self-hosted ai agent, self-hosted ai agent docker, ai agent docker compose, self-hosted ai agent setup, local ai agent docker, open source ai agent self hosted, docker ai agent, ollama docker agent, self-hosted assistant docker">
+  <meta name="author" content="Matros777">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://aiagentterminal.space/docker/">
+  <link rel="alternate" hreflang="en" href="https://aiagentterminal.space/docker/">
+  <link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/docker/">
+  <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/docker/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Agent Terminal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://aiagentterminal.space/docker/">
+  <meta property="og:title" content="Self-Hosted AI Agent in Docker: Setup in 15 Minutes">
+  <meta property="og:description" content="Self-hosted AI agent in Docker in 15 minutes: install Docker, 4 commands, connect Ollama or a cloud key, run the first task. 37 tools, AGPL-3.0, no telemetry.">
+  <meta property="og:image" content="https://aiagentterminal.space/assets/og-docker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="AI Agent Terminal - self-hosted AI agent in Docker, setup in 15 minutes">
+  <meta property="article:published_time" content="2026-12-29T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-29T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Hosted AI Agent in Docker: Setup in 15 Minutes">
+  <meta name="twitter:description" content="Self-hosted AI agent in Docker in 15 minutes: install Docker, 4 commands, connect Ollama or a cloud key, run the first task. 37 tools, AGPL-3.0, no telemetry.">
+  <meta name="twitter:image" content="https://aiagentterminal.space/assets/og-docker.jpg">
+  <meta name="twitter:image:alt" content="AI Agent Terminal - self-hosted AI agent in Docker, setup in 15 minutes">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=20261229a">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="AI Agent Terminal — home">
+      <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+      <span class="word">AI AGENT <span>TERMINAL</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#features">Why self-hosted</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#models">Local models</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-badge"><i></i>OPEN SOURCE · AGPL-3.0</span>
+      <a class="lang-link" href="/ru/docker/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">
+        GitHub <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="https://aiagentterminal.space/">Home</a><span aria-hidden="true">/</span><span>Self-hosted setup in Docker</span>
+      </nav>
+      <div class="kicker">SELF-HOSTED GUIDE</div>
+      <h1>A <span class="grad-text">self-hosted AI agent in Docker</span> &mdash; running in 15 minutes</h1>
+      <p class="lead">One container, four commands and one model key &mdash; that is the whole setup. This guide walks <strong>AI Agent Terminal</strong>, a self-hosted AI agent in Docker, from an empty machine to the first real task with a minute-by-minute budget: Docker, <code>docker compose up</code>, a local Ollama model or a cloud key, then shell, files, browser and cron.</p>
+      <div class="article-meta">
+        <span>Updated 29 Dec 2026</span><span aria-hidden="true">-</span><span>~8 min read</span><span aria-hidden="true">-</span><a href="/#install">Install in 4 commands</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div class="wrap article-grid">
+      <aside class="article-toc" aria-label="On this page">
+        <div class="toc-title">On this page</div>
+        <a href="#requirements">What you need</a>
+        <a href="#budget">15-minute time budget</a>
+        <a href="#docker">Step 1: install Docker</a>
+        <a href="#start">Step 2: 4 commands</a>
+        <a href="#model">Step 3: connect a model</a>
+        <a href="#first-task">Step 4: first task</a>
+        <a href="#customize">Step 5: make it yours</a>
+        <a href="#why">Why self-hosted</a>
+        <a href="#faq">FAQ</a>
+        <a href="#try">Try it yourself</a>
+        <a href="#next">What to read next</a>
+      </aside>
+
+      <article class="article">
+
+        <p class="article-intro">A <strong>self-hosted AI agent</strong> lives on your own machine: your files, your keys and your chat history never leave it. AI Agent Terminal packs all of that into <strong>one Docker container</strong> &mdash; the agent loop, 37 built-in tools, a Playwright browser, a Telegram bot, MCP servers and cron. There is no Redis, no Postgres and no message queue: one Python process and SQLite, installed in four commands.</p>
+
+        <h2 id="requirements">What you need</h2>
+        <ul>
+          <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop on Windows or macOS, the docker package on Linux.</li>
+          <li><strong>4 GB RAM</strong> minimum; 8 GB or more if you plan to run 7&ndash;8B local models (7&ndash;8B via Ollama fits 16 GB RAM on CPU).</li>
+          <li><strong>Git</strong> to clone the repository (or download the ZIP from GitHub).</li>
+          <li><strong>A model</strong>: Ollama on the same machine, or any OpenAI-compatible API key (ASI1, OpenRouter, DeepSeek, Groq and others).</li>
+          <li><strong>Port 8020</strong> free on the host; 64-bit Linux, Windows 10/11 or macOS.</li>
+        </ul>
+
+        <h2 id="budget">15-minute time budget</h2>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Time</th><th>Step</th></tr></thead>
+            <tbody>
+              <tr><td>0:00 &ndash; 0:03</td><td>Install Docker (skip if you already have it)</td></tr>
+              <tr><td>0:03 &ndash; 0:06</td><td>Clone the repository, <code>docker compose up -d --build</code></td></tr>
+              <tr><td>0:06 &ndash; 0:09</td><td>Add a model in Settings &rarr; Providers (Ollama or a cloud key)</td></tr>
+              <tr><td>0:09 &ndash; 0:13</td><td>First task: the agent reads files, runs shell and writes a report</td></tr>
+              <tr><td>0:13 &ndash; 0:15</td><td>Optional: Telegram bot, an MCP server, one cron task</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The first image build takes a few minutes because the container ships everything. Measured on an <strong>Intel N97 mini-PC with 16 GB RAM</strong>, the full install took about 314 seconds; after that the container starts in seconds.</p>
+
+        <h2 id="docker">Step 1 &mdash; Install Docker (skip if you have it)</h2>
+        <p>Check what is already there:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker --version&#10;docker compose version">Copy</button><pre><code>docker --version
+docker compose version</code></pre></div>
+        <p>On Windows or macOS install <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a> (on Windows the one-click <a href="/windows/">Setup.exe</a> can install it for you). On Linux install Docker Engine and the compose plugin from your distribution packages, or with the official script:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://get.docker.com | sh">Copy</button><pre><code>curl -fsSL https://get.docker.com | sh</code></pre></div>
+
+        <h2 id="start">Step 2 &mdash; Start the agent with 4 commands</h2>
+        <ol>
+          <li>Clone the repository.</li>
+          <li>Start the container with compose.</li>
+          <li>Open the web UI at <code>http://localhost:8020</code>.</li>
+          <li>In <strong>Settings &rarr; Providers</strong> pick a preset or enter your own base URL and key, fetch models, click <strong>Add</strong> and press <strong>Use</strong>.</li>
+        </ol>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+docker compose up -d --build</code></pre></div>
+        <p>Then open <code>http://localhost:8020</code>. No config files to create: everything is set up in the web UI, and one model key is enough for the chat and all 37 tools. Container status: <code>docker compose ps</code>; logs: <code>docker compose logs -f</code>.</p>
+        <p>The agent container is locked down by default: file tools stay inside the workspace, shell runs as the unprivileged <code>sandbox</code> user with a stripped environment and timeouts, and dangerous commands are blocked by approvals.</p>
+
+        <h2 id="model">Step 3 &mdash; Connect a model (Ollama or a cloud key)</h2>
+        <p>Open <strong>Settings &rarr; Providers</strong>. Built-in presets: Ollama, LM Studio, OpenRouter, DeepSeek, Groq, ASI1, OpenCode &mdash; or a custom base URL + API key. Press <strong>Fetch models</strong>, add the ones you need and press <strong>Use</strong>.</p>
+        <p>For a local model, install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> on the host and pull a model:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:4b&#10;ollama pull qwen2.5:7b">Copy</button><pre><code>ollama pull qwen3.5:4b
+ollama pull qwen2.5:7b</code></pre></div>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Base URL</td><td><code>http://host.docker.internal:11434/v1</code> (Windows / macOS; on Linux add <code>extra_hosts: host.docker.internal:host-gateway</code> to <code>docker-compose.yml</code>)</td></tr>
+              <tr><td>API key</td><td><code>ollama</code></td></tr>
+              <tr><td>Model</td><td><code>qwen3.5:4b</code> (fits a 4 GB GPU) or <code>qwen2.5:7b</code> (16 GB RAM, CPU is fine)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ollama on another computer or a HiveOS rig on your LAN: use <code>http://&lt;IP&gt;:11434/v1</code> and start Ollama with <code>OLLAMA_HOST=0.0.0.0:11434</code>. Model choice, tool calling and weak-hardware tuning are covered in the <a href="/ollama/">Ollama guide</a> and the <a href="/local-llm/">local LLM guide</a>.</p>
+
+        <h2 id="first-task">Step 4 &mdash; First task</h2>
+        <p>Type a real task in the chat, not a hello. For example:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead><tr><th>You write</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td>&laquo;Create <code>backup-checklist.md</code> in the workspace with a 5-point weekly backup checklist and show me the file.&raquo;</td><td><code>write_file</code> creates the file inside the workspace, then <code>read_file</code> shows it back</td></tr>
+              <tr><td>&laquo;Check disk usage and the 5 largest files, then save a short report.&raquo;</td><td>shell runs as the sandbox user, output is capped, the agent summarises it into a file</td></tr>
+              <tr><td>&laquo;Open example.com in the browser and take a screenshot.&raquo;</td><td>Playwright starts headless Chromium on demand and returns a screenshot into the chat</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The agent runs a plain ReAct loop: the model answers with a JSON tool call, the tool runs locally, the result goes back to the model until it returns a final answer. No native function calling is required, so small local models keep up. Each tool call has a time limit (180 s, 600 s for images) and a global step cap &mdash; a hang does not take the agent down.</p>
+
+        <h2 id="customize">Step 5 &mdash; Make it yours (optional, last 2 minutes)</h2>
+        <ul>
+          <li><strong>Telegram bot</strong> &mdash; create a bot with @BotFather, paste the token in Settings and press <em>Detect chat ID</em>: the same agent answers on your phone. Guide: <a href="/telegram/">Telegram bot</a>.</li>
+          <li><strong>MCP servers</strong> &mdash; Playwright, filesystem, memory, sequential-thinking, btc-observer presets, or any stdio / streamable HTTP server. Guide: <a href="/mcp/">MCP server guide</a>.</li>
+          <li><strong>Cron tasks</strong> &mdash; standard 5-field cron, reports saved to a chat and sent to Telegram. Guide: <a href="/cron/">Cron tasks</a>.</li>
+          <li><strong>Code mode</strong> &mdash; Settings &rarr; General &rarr; Agent mode &rarr; Code: read files first, patch with <code>edit_file</code>, run tests, show the diff. Guide: <a href="/coding/">Code mode</a>.</li>
+          <li><strong>HiveOS / mining rigs</strong> &mdash; Ollama on a rig: <a href="/hiveos/">HiveOS guide</a>.</li>
+        </ul>
+
+        <h2 id="why">Why self-hosted in Docker</h2>
+        <ul>
+          <li><strong>Data stays yours</strong> &mdash; chats, keys, skills and files live in three Docker volumes (<code>aat-data</code>, <code>aat-workspace</code>, <code>aat-generated</code>); no telemetry, no subscription.</li>
+          <li><strong>One container</strong> &mdash; one Python process and SQLite, no Redis, Postgres or queue; three volumes and a single <code>docker compose</code> file.</li>
+          <li><strong>37 tools out of the box</strong> &mdash; shell and files, web and search, browser (Playwright + CDP), Telegram, cron, memory, crypto (BTC Observer), images.</li>
+          <li><strong>Open source, AGPL-3.0</strong> &mdash; the code is on <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>.</li>
+          <li><strong>Signed updates without reinstall</strong> &mdash; the arrow next to ONLINE downloads the release, verifies SHA-256 and the SSH signature offline, backs up and restarts.</li>
+          <li><strong>Works on weak hardware</strong> &mdash; 7&ndash;8B local models on 16 GB RAM and CPU; qwen3.5:4b even fits a 4 GB laptop GPU.</li>
+        </ul>
+        <p>Not sure about the trade-offs? Read <a href="/vs-cloud/">local agent vs cloud agent</a> and <a href="/how-it-works/">how the agent works</a>.</p>
+
+        <h2 id="faq">FAQ: self-hosted AI agent in Docker</h2>
+        <details class="faq">
+          <summary>What is a self-hosted AI agent in Docker?</summary>
+          <div class="faq-a">It is an AI agent that runs entirely on your own machine inside a Docker container: the agent loop, 37 tools, a browser, a Telegram bot and cron jobs all live in one container, while the model runs locally through Ollama or through an API key you choose. AI Agent Terminal is such an agent: open source (AGPL-3.0), no telemetry, control panel at http://localhost:8020.</div>
+        </details>
+        <details class="faq">
+          <summary>How long does the setup take?</summary>
+          <div class="faq-a">About 15 minutes: 3 minutes for Docker (if it is missing), 3 minutes for git clone and docker compose up -d --build, 3 minutes to add a model, 4 minutes for the first task and 2 optional minutes for Telegram, MCP or cron. The first image build takes a few minutes; on an Intel N97 mini-PC the full install took about 314 seconds.</div>
+        </details>
+        <details class="faq">
+          <summary>Do I need a GPU or a paid API key?</summary>
+          <div class="faq-a">No. With Ollama the agent runs on local models: qwen3.5:4b fits a 4 GB GPU, qwen2.5:7b works on 16 GB RAM even without a GPU. A free cloud key (for example ASI1) is enough for all 37 tools on weak hardware.</div>
+        </details>
+        <details class="faq">
+          <summary>Which port does the agent use?</summary>
+          <div class="faq-a">8020: open http://localhost:8020 after the container starts. You can change the host port in docker-compose.yml under ports (for example 8080:8020).</div>
+        </details>
+        <details class="faq">
+          <summary>Where are chats, keys and files stored?</summary>
+          <div class="faq-a">In three Docker volumes: aat-data (settings, chats, API keys, MCP and cron configs), aat-workspace (agent files, uploads, skills) and aat-generated (generated media). They survive updates and container rebuilds, and nothing leaves your machine.</div>
+        </details>
+        <details class="faq">
+          <summary>How do I update a self-hosted install?</summary>
+          <div class="faq-a">Press the update arrow next to ONLINE in the app: it downloads the signed release, verifies SHA-256 and the SSH signature (SHA256SUMS.txt.sig) offline, makes a backup and restarts the container. Or by hand: cd ai-agent-terminal; git pull; docker compose up -d --build.</div>
+        </details>
+        <details class="faq">
+          <summary>Is it free and open source?</summary>
+          <div class="faq-a">Yes. The code is on GitHub under AGPL-3.0: github.com/Matros777/ai-agent-terminal. You pay nothing for the agent itself - only for the model if you choose a paid API, or nothing at all with local Ollama.</div>
+        </details>
+
+        <h2 id="try">Try it yourself</h2>
+        <p>Start the container, open <code>http://localhost:8020</code> and give the agent its first task:</p>
+        <div class="article-cta">
+          <a class="btn btn-primary" href="/#install">Install in 4 commands <span class="arrow">-&gt;</span></a>
+          <a class="btn btn-ghost" href="/windows/">Windows Setup.exe</a>
+          <a class="btn btn-ghost" href="/ollama/">Ollama guide</a>
+          <a class="btn btn-ghost" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">Source on GitHub <span class="arrow">-&gt;</span></a>
+        </div>
+
+        <h2 id="next">What to read next</h2>
+        <ul>
+          <li><a href="/how-it-works/">How AI Agent Terminal works</a> &mdash; the ReAct loop, JSON tool calls, the sandbox and security switches.</li>
+          <li><a href="/ollama/">Ollama + local AI agent in Docker</a> &mdash; install, model choice, LAN and HiveOS connection.</li>
+          <li><a href="/mcp/">MCP server guide</a> &mdash; what MCP is and how to connect a server.</li>
+          <li><a href="/coding/">Code mode</a> &mdash; a local AI coding agent in Docker.</li>
+          <li><a href="/windows/">Install on Windows</a> &mdash; Setup.exe, Docker Desktop and the Chrome bridge.</li>
+          <li><a href="/vs-cloud/">Local agent vs cloud</a> &mdash; data, cost and when the cloud is still better.</li>
+        </ul>
+        <div class="article-back">
+          <a class="back-home" href="/"><span class="arr" aria-hidden="true">&lt;-</span> Back to home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="/assets/logo-mark.png?v=192" alt="AI Agent Terminal" width="34" height="34">
+          <span class="word">AI AGENT <span>TERMINAL</span></span>
+        </div>
+        <p>A local AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram bot and cron. Open source under AGPL-3.0.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="t">Project</div>
+          <a href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.md" target="_blank" rel="noopener">README EN</a>
+          <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener">README RU</a>
+          <a href="https://clawhub.ai/matros777/ai-agent-terminal" target="_blank" rel="noopener">ClawHub · skill</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">Guides</div>
+          <a href="/docker/">Self-hosted setup in 15 min</a>
+          <a href="/ollama/">Ollama guide</a>
+          <a href="/mcp/">MCP server guide</a>
+          <a href="/telegram/">Telegram bot guide</a>
+          <a href="/coding/">AI coding agent (Code mode)</a>
+          <a href="/windows/">Install on Windows</a>
+          <a href="/vs-cloud/">Local vs cloud agent</a>
+          <a href="/ai-agent-vs-framework/">AI agent vs framework</a>
+          <a href="/cron/">Cron tasks guide</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/api/">Public API</a>
+        </div>
+        <div class="footer-col">
+          <div class="t">On this page</div>
+          <a href="#docker">Install Docker</a>
+          <a href="#start">4 commands</a>
+          <a href="#model">Connect a model</a>
+          <a href="#first-task">First task</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Agent Terminal · AGPL-3.0 · no telemetry</span>
+      <span>Local AI agent in Docker · self-hosted · open source</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "A self-hosted AI agent in Docker - running in 15 minutes",
+      "description": "How to run a self-hosted AI agent in Docker: install Docker, git clone and docker compose up -d --build, connect Ollama or a cloud key, first task, Telegram, MCP and cron.",
+      "inLanguage": "en",
+      "url": "https://aiagentterminal.space/docker/",
+      "mainEntityOfPage": "https://aiagentterminal.space/docker/",
+      "image": "https://aiagentterminal.space/assets/og-docker.jpg",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Agent Terminal",
+        "url": "https://aiagentterminal.space/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "AI Agent Terminal",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aiagentterminal.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Self-hosted setup in Docker",
+          "item": "https://aiagentterminal.space/docker/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://aiagentterminal.space/docker/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a self-hosted AI agent in Docker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an AI agent that runs entirely on your own machine inside a Docker container: the agent loop, 37 tools, a browser, a Telegram bot and cron jobs all live in one container, while the model runs locally through Ollama or through an API key you choose. AI Agent Terminal is such an agent: open source (AGPL-3.0), no telemetry, control panel at http://localhost:8020."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the setup take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 15 minutes: 3 minutes for Docker (if it is missing), 3 minutes for git clone and docker compose up -d --build, 3 minutes to add a model, 4 minutes for the first task and 2 optional minutes for Telegram, MCP or cron. The first image build takes a few minutes; on an Intel N97 mini-PC the full install took about 314 seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a GPU or a paid API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. With Ollama the agent runs on local models: qwen3.5:4b fits a 4 GB GPU, qwen2.5:7b works on 16 GB RAM even without a GPU. A free cloud key (for example ASI1) is enough for all 37 tools on weak hardware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which port does the agent use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "8020: open http://localhost:8020 after the container starts. You can change the host port in docker-compose.yml under ports (for example 8080:8020)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are chats, keys and files stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In three Docker volumes: aat-data (settings, chats, API keys, MCP and cron configs), aat-workspace (agent files, uploads, skills) and aat-generated (generated media). They survive updates and container rebuilds, and nothing leaves your machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update a self-hosted install?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press the update arrow next to ONLINE in the app: it downloads the signed release, verifies SHA-256 and the SSH signature (SHA256SUMS.txt.sig) offline, makes a backup and restarts the container. Or by hand: cd ai-agent-terminal; git pull; docker compose up -d --build."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free and open source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The code is on GitHub under AGPL-3.0: github.com/Matros777/ai-agent-terminal. You pay nothing for the agent itself - only for the model if you choose a paid API, or nothing at all with local Ollama."
+      }
+    }
+  ]
+}
+</script>
+<script src="/assets/app.js?v=20261226b"></script>
+  <!-- Yandex.Metrika counter (shared loader; Webvisor on) -->
+  <script src="/assets/metrika.js?v=1" async></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115216436" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</body>
+</html>
