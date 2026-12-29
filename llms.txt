@@ -58,6 +58,12 @@
 - Windows guide (RU): https://aiagentterminal.space/ru/windows/
 - Self-hosted AI agent in Docker - setup in 15 minutes: install Docker, 4 commands, connect a model (Ollama or a cloud key), first task (EN): https://aiagentterminal.space/docker/
 - Self-hosted AI agent in Docker - setup in 15 minutes (RU): https://aiagentterminal.space/ru/docker/
+- Download page - free AI agent download for PC: no subscription, open source; Windows Setup.exe, Linux one-liner, macOS via Docker, system requirements, checksum check (EN): https://aiagentterminal.space/download/
+- Скачать ИИ-агент на ПК бесплатно, без подписки, open source (RU): https://aiagentterminal.space/ru/download/
+- Install guide - how to install a local AI agent on your PC: Setup.exe for Windows, 4 Docker commands for Linux/macOS, first model key, update, common errors (EN): https://aiagentterminal.space/install/
+- Установка ИИ-агента на ПК: Docker, 4 команды, 15 минут (RU): https://aiagentterminal.space/ru/install/
+- Personal AI agent without the cloud - self-hosted on a PC, home server, Linux or VPS; offline with Ollama (EN): https://aiagentterminal.space/personal-ai-agent/
+- Личный ИИ-агент без облака: свой сервер, ПК или Linux (RU): https://aiagentterminal.space/ru/personal-ai-agent/
 - Local vs cloud agent - where data lives, cost, tools, when cloud is still better (EN): https://aiagentterminal.space/vs-cloud/
 - Local vs cloud agent (RU): https://aiagentterminal.space/ru/vs-cloud/
 - AI agent vs framework - a ready agent vs a DIY stack: LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, what a ready agent gives you on day one, MCP and skills instead of glue code (EN): https://aiagentterminal.space/ai-agent-vs-framework/

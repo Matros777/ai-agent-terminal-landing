@@ -271,4 +271,58 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/docker/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/docker/"/>
   </url>
+  <url>
+    <loc>https://aiagentterminal.space/download/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/download/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/download/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/download/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/download/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/download/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/install/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/install/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/install/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/install/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/install/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/install/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/personal-ai-agent/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/personal-ai-agent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/personal-ai-agent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/personal-ai-agent/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/personal-ai-agent/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/personal-ai-agent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/personal-ai-agent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/personal-ai-agent/"/>
+  </url>
 </urlset>
