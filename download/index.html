@@ -81,7 +81,7 @@
       </nav>
       <div class="kicker">FREE DOWNLOAD</div>
       <h1>Download a <span class="grad-text">free AI agent</span> for your PC &mdash; no subscription, open source</h1>
-      <p class="lead">AI Agent Terminal is a free, open-source (AGPL-3.0) AI agent that runs on your machine: no subscription, no account, no telemetry. Download the Windows installer or run four commands with Docker on Linux and macOS - the agent, 37 tools, a Playwright browser, the Telegram bot and cron start on localhost:8020.</p>
+      <p class="lead">AI Agent Terminal is a free, open-source (AGPL-3.0) AI agent that runs on your machine: no subscription, no account, no telemetry. Download the Windows installer or run four commands with Docker on Linux, macOS or WSL 2 (Windows) - the agent, 37 tools, a Playwright browser, the Telegram bot and cron start on localhost:8020.</p>
       <div class="article-meta">
         <span>Updated 29 Dec 2026</span><span aria-hidden="true">-</span><span>~6 min read</span><span aria-hidden="true">-</span><a href="/#install">Install in 4 commands</a>
       </div>
@@ -104,7 +104,7 @@
       </aside>
 
       <article class="article">
-        <p class="article-intro">AI Agent Terminal is a <strong>free, open-source (AGPL-3.0) AI agent</strong> that runs on your own machine. No subscription, no account, no telemetry: download the Windows installer or run four commands with Docker on Linux and macOS - the agent, 37 tools, the Playwright browser, the Telegram bot and cron start on localhost:8020.</p>
+        <p class="article-intro">AI Agent Terminal is a <strong>free, open-source (AGPL-3.0) AI agent</strong> that runs on your own machine. No subscription, no account, no telemetry: download the Windows installer or run four commands with Docker on Linux, macOS or WSL 2 (Windows) - the agent, 37 tools, the Playwright browser, the Telegram bot and cron start on localhost:8020.</p>
 
                 <p id="install-guide-line" class="article-note">Need step-by-step instructions? <a href="/install/">How to install a local AI agent on your PC -&gt;</a></p>
 
@@ -120,7 +120,7 @@
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash</code></pre></div>
         <p>With automatic Docker Engine install (Ubuntu / Debian):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker</code></pre></div>
-        <h3 id="any-docker">macOS, Windows without the EXE or any Docker host - 4 commands</h3>
+        <h3 id="any-docker">macOS, WSL 2 on Windows, Windows without the EXE or any Docker host - 4 commands</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 cp .env.example .env
@@ -144,7 +144,7 @@ docker compose up -d --build</code></pre></div>
               <tr><td>Monthly subscription</td><td>Free under AGPL-3.0, no subscription</td></tr>
               <tr><td>An account and cloud sync</td><td>No account: runs on your PC or server</td></tr>
               <tr><td>Closed source code</td><td>Source code is on GitHub</td></tr>
-              <tr><td>Windows and macOS only</td><td>Windows, Linux, macOS - an old laptop or a mini-PC is enough</td></tr>
+              <tr><td>Windows and macOS only</td><td>Windows, Linux, macOS, WSL 2 on Windows - an old laptop or a mini-PC is enough</td></tr>
               <tr><td>A chat window</td><td>Shell, files, browser, cron, Telegram and MCP - 37 tools</td></tr>
               <tr><td>Your data in someone&rsquo;s cloud</td><td>Data in three Docker volumes on your disk, no telemetry</td></tr>
             </tbody>
@@ -157,7 +157,7 @@ docker compose up -d --build</code></pre></div>
           <table class="article-table">
             <thead><tr><th>Component</th><th>Minimum</th></tr></thead>
             <tbody>
-              <tr><td>Docker</td><td>Docker Engine 24+ (Linux) or Docker Desktop (Windows, macOS)</td></tr>
+              <tr><td>Docker</td><td>Docker Engine 24+ (Linux or WSL 2) or Docker Desktop (Windows, macOS)</td></tr>
               <tr><td>RAM</td><td>4 GB minimum; 16 GB to run 7B-8B local models on CPU</td></tr>
               <tr><td>GPU</td><td>recommended for comfortable local models - a 4 GB GPU (for example RTX 3050 Laptop) fits qwen3.5:4b; without a GPU Ollama runs on CPU, but slowly</td></tr>
               <tr><td>Disk</td><td>a few GB for the image and the model</td></tr>
@@ -206,7 +206,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Which operating systems are supported?</summary>
-          <div class="faq-a">Windows 10/11 (Setup.exe + Docker Desktop, or the PowerShell one-liner), Linux (install.sh or four Docker commands) and macOS (Docker). The agent itself always runs in one Docker container.</div>
+          <div class="faq-a">Windows 10/11 (Setup.exe + Docker Desktop, the PowerShell one-liner, or WSL 2 with Ubuntu and Docker), Linux (install.sh or four Docker commands) and macOS (Docker). The agent itself always runs in one Docker container.</div>
         </details>
         <details class="faq">
           <summary>Can it work without the internet?</summary>
@@ -311,7 +311,7 @@ docker compose up -d --build</code></pre></div>
         "@type": "SoftwareApplication",
         "name": "AI Agent Terminal",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop or WSL 2), macOS, Docker"
       }
     },
     {
@@ -362,7 +362,7 @@ docker compose up -d --build</code></pre></div>
       "name": "Which operating systems are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Windows 10/11 (Setup.exe + Docker Desktop, or the PowerShell one-liner), Linux (install.sh or four Docker commands) and macOS (Docker). The agent itself always runs in one Docker container."
+        "text": "Windows 10/11 (Setup.exe + Docker Desktop, the PowerShell one-liner, or WSL 2 with Ubuntu and Docker), Linux (install.sh or four Docker commands) and macOS (Docker). The agent itself always runs in one Docker container."
       }
     },
     {

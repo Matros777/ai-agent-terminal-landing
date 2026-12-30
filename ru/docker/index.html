@@ -115,11 +115,11 @@
 
         <h2 id="requirements">Что нужно</h2>
         <ul>
-          <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop на Windows/macOS или пакет docker на Linux.</li>
+          <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop на Windows/macOS или пакет docker на Linux (на Windows подойдёт и Docker Engine внутри WSL 2).</li>
           <li><strong>4 ГБ RAM</strong> минимум; 8 ГБ и больше, если собираетесь запускать локальные модели 7&ndash;8B (7&ndash;8B через Ollama идут на 16 ГБ RAM, на CPU медленнее).</li>
           <li><strong>Git</strong>, чтобы склонировать репозиторий (или ZIP с GitHub).</li>
           <li><strong>Модель</strong>: Ollama на той же машине или любой OpenAI-совместимый API-ключ (ASI1, OpenRouter, DeepSeek, Groq и другие).</li>
-          <li><strong>Порт 8020</strong> свободен на хосте; 64-битный Linux, Windows 10/11 или macOS.</li>
+          <li><strong>Порт 8020</strong> свободен на хосте; 64-битный Linux, Windows 10/11 (включая WSL 2) или macOS.</li>
         </ul>
 
         <h2 id="budget">Тайминг: 15 минут</h2>
@@ -391,7 +391,7 @@ volumes:
         "@type": "SoftwareApplication",
         "name": "AI Agent Terminal",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop or WSL 2), macOS, Docker"
       }
     },
     {

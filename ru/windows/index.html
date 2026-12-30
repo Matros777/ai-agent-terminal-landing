@@ -116,6 +116,7 @@
           <li><strong>Модель</strong>: бесплатный облачный API-ключ (например, ASI1) или локальная модель Ollama на этом же ПК.</li>
           <li>Права администратора для установки Docker Desktop (только если Docker ещё не стоит).</li>
         </ul>
+        <p>Хотите Linux внутри Windows? Поставьте <strong>WSL 2 с Ubuntu</strong> (<code>wsl --install -d Ubuntu</code>), включите интеграцию WSL в Docker Desktop для этого дистрибутива (Settings - Resources - WSL Integration) или поставьте Docker Engine внутри WSL — и выполните те же четыре команды для Linux в терминале WSL, дальше всё так же.</p>
 
         <h2 id="setup">Setup.exe в один клик</h2>
         <p>Скачайте установщик со страницы релизов на GitHub и запустите двойным кликом:</p>
@@ -303,7 +304,7 @@ docker compose up -d --build</code></pre></div>
       "dateModified": "2026-12-30",
       "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
       "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
-      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10/11, Docker Desktop"}
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10/11, Docker Desktop or WSL 2"}
     },
     {
       "@type": "BreadcrumbList",

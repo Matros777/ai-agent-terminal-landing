@@ -94,7 +94,7 @@
         <div class="toc-title">On this page</div>
         <a href="#need">What you need</a>
         <a href="#win">Windows: Setup.exe</a>
-        <a href="#linux">Linux and macOS</a>
+        <a href="#linux">Linux, macOS and WSL</a>
         <a href="#first">First start</a>
         <a href="#check">Check it works</a>
         <a href="#update">Update</a>
@@ -111,7 +111,7 @@
 
         <h2 id="need">What you need</h2>
         <ul>
-          <li><strong>Docker</strong> Engine 24+ on Linux, or Docker Desktop on Windows / macOS.</li>
+          <li><strong>Docker</strong> Engine 24+ on Linux, or Docker Desktop on Windows / macOS. On Windows you can also use <strong>WSL 2 (Ubuntu)</strong>: turn on Docker Desktop WSL integration for that distro (or install Docker Engine inside WSL) and run the Linux commands below.</li>
           <li><strong>RAM</strong>: 4 GB minimum, 16 GB for 7B-8B local models on CPU.</li>
           <li><strong>A model</strong>: Ollama on the same machine, or a free cloud key (ASI1) or any OpenAI-compatible key.</li>
           <li><strong>Port 8020</strong> free on the host.</li>
@@ -129,10 +129,10 @@
         <p>Prefer the terminal? Docker Desktop must already be installed:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.ps1 | iex">Copy</button><pre><code>irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.ps1 | iex</code></pre></div>
 
-        <h2 id="linux">Linux and macOS: four commands</h2>
+        <h2 id="linux">Linux, macOS and WSL: four commands</h2>
         <p>On Ubuntu / Debian you can let the script install Docker too:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker</code></pre></div>
-        <p>Or do it by hand - this works on any Docker host (Linux, macOS, Windows without the EXE):</p>
+        <p>Or do it by hand - this works on any Docker host (Linux, macOS, WSL 2 on Windows, or Windows without the EXE):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Copy</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 cp .env.example .env
@@ -262,7 +262,7 @@ docker compose logs -f --tail=50</code></pre></div>
         <div class="footer-col">
           <div class="t">On this page</div>
           <a href="#win">Windows: Setup.exe</a>
-          <a href="#linux">Linux and macOS</a>
+          <a href="#linux">Linux, macOS and WSL</a>
           <a href="#first">First start</a>
           <a href="#check">Check it works</a>
           <a href="#update">Update</a>
@@ -304,7 +304,7 @@ docker compose logs -f --tail=50</code></pre></div>
         "@type": "SoftwareApplication",
         "name": "AI Agent Terminal",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop or WSL 2), macOS, Docker"
       }
     },
     {

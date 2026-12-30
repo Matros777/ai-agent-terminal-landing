@@ -115,6 +115,7 @@
           <li><strong>A model</strong>: a free cloud API key (for example ASI1) or a local Ollama model on the same PC.</li>
           <li>Admin rights for the Docker Desktop installation (only if Docker is not installed yet).</li>
         </ul>
+        <p>Prefer Linux inside Windows? Install <strong>WSL 2 with Ubuntu</strong> (<code>wsl --install -d Ubuntu</code>), enable Docker Desktop WSL integration for that distro (Settings - Resources - WSL Integration) or install Docker Engine inside WSL, and run the same four Linux commands in the WSL terminal - everything else is identical.</p>
 
         <h2 id="setup">One-click Setup.exe</h2>
         <p>Download the installer from GitHub Releases and double-click it:</p>
@@ -302,7 +303,7 @@ docker compose up -d --build</code></pre></div>
       "dateModified": "2026-12-29",
       "author": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
       "publisher": {"@type": "Organization", "name": "AI Agent Terminal", "url": "https://aiagentterminal.space/"},
-      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10/11, Docker Desktop"}
+      "about": {"@type": "SoftwareApplication", "name": "AI Agent Terminal", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10/11, Docker Desktop or WSL 2"}
     },
     {
       "@type": "BreadcrumbList",

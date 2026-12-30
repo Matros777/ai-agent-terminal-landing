@@ -82,7 +82,7 @@
       </nav>
       <div class="kicker">СКАЧАТЬ</div>
       <h1>Скачать ИИ-агент на ПК <span class="grad-text">бесплатно и без подписки</span></h1>
-      <p class="lead">AI Agent Terminal — бесплатный ИИ-агент с открытым кодом (AGPL-3.0), который работает на вашей машине: без подписки, без аккаунта, без телеметрии. Скачайте установщик для Windows или выполните четыре команды с Docker на Linux и macOS — агент, 37 инструментов, браузер Playwright, Telegram-бот и cron запустятся на localhost:8020.</p>
+      <p class="lead">AI Agent Terminal — бесплатный ИИ-агент с открытым кодом (AGPL-3.0), который работает на вашей машине: без подписки, без аккаунта, без телеметрии. Скачайте установщик для Windows или выполните четыре команды с Docker на Linux, macOS или в WSL 2 (Windows) — агент, 37 инструментов, браузер Playwright, Telegram-бот и cron запустятся на localhost:8020.</p>
       <div class="article-meta">
         <span>Обновлено 29 дек 2026</span><span aria-hidden="true">-</span><span>~6 мин чтения</span><span aria-hidden="true">-</span><a href="/ru/#install">Установка в 4 команды</a>
       </div>
@@ -105,7 +105,7 @@
       </aside>
 
       <article class="article">
-        <p class="article-intro">AI Agent Terminal — <strong>бесплатный ИИ-агент с открытым кодом (AGPL-3.0)</strong>, который работает на вашей машине. Без подписки, без аккаунта, без телеметрии: скачайте установщик для Windows или выполните четыре команды с Docker на Linux и macOS — агент, 37 инструментов, браузер Playwright, Telegram-бот и cron запустятся на localhost:8020.</p>
+        <p class="article-intro">AI Agent Terminal — <strong>бесплатный ИИ-агент с открытым кодом (AGPL-3.0)</strong>, который работает на вашей машине. Без подписки, без аккаунта, без телеметрии: скачайте установщик для Windows или выполните четыре команды с Docker на Linux, macOS или в WSL 2 (Windows) — агент, 37 инструментов, браузер Playwright, Telegram-бот и cron запустятся на localhost:8020.</p>
 
                 <p id="install-guide-line" class="article-note">Нужна пошаговая инструкция? <a href="/ru/install/">Как установить ИИ-агента на ПК -&gt;</a></p>
 
@@ -121,7 +121,7 @@
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash">Копировать</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash</code></pre></div>
         <p>С автоматической установкой Docker Engine (Ubuntu / Debian):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker">Копировать</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker</code></pre></div>
-        <h3 id="any-docker">macOS, Windows без EXE или любой Docker-хост — 4 команды</h3>
+        <h3 id="any-docker">macOS, WSL 2 в Windows, Windows без EXE или любой Docker-хост — 4 команды</h3>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 cp .env.example .env
@@ -145,7 +145,7 @@ docker compose up -d --build</code></pre></div>
               <tr><td>Ежемесячная подписка</td><td>Бесплатно под AGPL-3.0, без подписки</td></tr>
               <tr><td>Аккаунт и облачная синхронизация</td><td>Без аккаунта: работает на вашем ПК или сервере</td></tr>
               <tr><td>Закрытый исходный код</td><td>Исходники на GitHub</td></tr>
-              <tr><td>Только Windows и macOS</td><td>Windows, Linux, macOS — хватит старого ноутбука или мини-ПК</td></tr>
+              <tr><td>Только Windows и macOS</td><td>Windows, Linux, macOS, WSL 2 в Windows — хватит старого ноутбука или мини-ПК</td></tr>
               <tr><td>Окно чата</td><td>Shell, файлы, браузер, cron, Telegram и MCP — 37 инструментов</td></tr>
               <tr><td>Ваши данные в чужом облаке</td><td>Данные в трёх томах Docker на вашем диске, без телеметрии</td></tr>
             </tbody>
@@ -158,7 +158,7 @@ docker compose up -d --build</code></pre></div>
           <table class="article-table">
             <thead><tr><th>Компонент</th><th>Минимум</th></tr></thead>
             <tbody>
-              <tr><td>Docker</td><td>Docker Engine 24+ (Linux) или Docker Desktop (Windows, macOS)</td></tr>
+              <tr><td>Docker</td><td>Docker Engine 24+ (Linux или WSL 2) или Docker Desktop (Windows, macOS)</td></tr>
               <tr><td>RAM</td><td>4 ГБ минимум; 16 ГБ для локальных моделей 7–8B на CPU</td></tr>
               <tr><td>GPU</td><td>желательно для комфортных локальных моделей — в 4 ГБ VRAM помещается qwen3.5:4b (например RTX 3050 Laptop); без видеокарты Ollama работает на CPU, но медленно</td></tr>
               <tr><td>Диск</td><td>несколько ГБ под образ и модель</td></tr>
@@ -208,7 +208,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Какие системы поддерживаются?</summary>
-          <div class="faq-a">Windows 10/11 (Setup.exe + Docker Desktop или однострочник PowerShell), Linux (install.sh или четыре команды Docker) и macOS (Docker). Сам агент всегда работает в одном Docker-контейнере.</div>
+          <div class="faq-a">Windows 10/11 (Setup.exe + Docker Desktop, однострочник PowerShell или WSL 2 с Ubuntu и Docker), Linux (install.sh или четыре команды Docker) и macOS (Docker). Сам агент всегда работает в одном Docker-контейнере.</div>
         </details>
         <details class="faq">
           <summary>Работает ли агент без интернета?</summary>
@@ -312,7 +312,7 @@ docker compose up -d --build</code></pre></div>
         "@type": "SoftwareApplication",
         "name": "AI Agent Terminal",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop or WSL 2), macOS, Docker"
       }
     },
     {
@@ -363,7 +363,7 @@ docker compose up -d --build</code></pre></div>
       "name": "Какие системы поддерживаются?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Windows 10/11 (Setup.exe + Docker Desktop или однострочник PowerShell), Linux (install.sh или четыре команды Docker) и macOS (Docker). Сам агент всегда работает в одном Docker-контейнере."
+        "text": "Windows 10/11 (Setup.exe + Docker Desktop, однострочник PowerShell или WSL 2 с Ubuntu и Docker), Linux (install.sh или четыре команды Docker) и macOS (Docker). Сам агент всегда работает в одном Docker-контейнере."
       }
     },
     {

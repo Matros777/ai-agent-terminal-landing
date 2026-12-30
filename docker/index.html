@@ -114,11 +114,11 @@
 
         <h2 id="requirements">What you need</h2>
         <ul>
-          <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop on Windows or macOS, the docker package on Linux.</li>
+          <li><strong>Docker</strong> Engine 24+ &mdash; Docker Desktop on Windows or macOS, the docker package on Linux (on Windows, Docker Engine inside WSL 2 works too).</li>
           <li><strong>4 GB RAM</strong> minimum; 8 GB or more if you plan to run 7&ndash;8B local models (7&ndash;8B via Ollama fits 16 GB RAM; on CPU they run, but slower).</li>
           <li><strong>Git</strong> to clone the repository (or download the ZIP from GitHub).</li>
           <li><strong>A model</strong>: Ollama on the same machine, or any OpenAI-compatible API key (ASI1, OpenRouter, DeepSeek, Groq and others).</li>
-          <li><strong>Port 8020</strong> free on the host; 64-bit Linux, Windows 10/11 or macOS.</li>
+          <li><strong>Port 8020</strong> free on the host; 64-bit Linux, Windows 10/11 (including WSL 2), or macOS.</li>
         </ul>
 
         <h2 id="budget">15-minute time budget</h2>
@@ -390,7 +390,7 @@ volumes:
         "@type": "SoftwareApplication",
         "name": "AI Agent Terminal",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop or WSL 2), macOS, Docker"
       }
     },
     {

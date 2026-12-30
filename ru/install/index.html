@@ -95,7 +95,7 @@
         <div class="toc-title">На этой странице</div>
         <a href="#need">Что понадобится</a>
         <a href="#win">Windows: Setup.exe</a>
-        <a href="#linux">Linux и macOS</a>
+        <a href="#linux">Linux, macOS и WSL</a>
         <a href="#first">Первый запуск</a>
         <a href="#check">Проверка</a>
         <a href="#update">Обновление</a>
@@ -112,7 +112,7 @@
 
         <h2 id="need">Что понадобится</h2>
         <ul>
-          <li><strong>Docker</strong> Engine 24+ на Linux или Docker Desktop на Windows / macOS.</li>
+          <li><strong>Docker</strong> Engine 24+ на Linux или Docker Desktop на Windows / macOS. На Windows можно и через <strong>WSL 2 (Ubuntu)</strong>: включите интеграцию WSL в Docker Desktop для этого дистрибутива (или поставьте Docker Engine внутри WSL) и выполните команды для Linux ниже.</li>
           <li><strong>RAM</strong>: 4 ГБ минимум, 16 ГБ для локальных моделей 7–8B на CPU.</li>
           <li><strong>Модель</strong>: Ollama на той же машине, бесплатный облачный ключ (ASI1) или любой OpenAI-совместимый ключ.</li>
           <li><strong>Порт 8020</strong> свободен на хосте.</li>
@@ -130,10 +130,10 @@
         <p>Любите терминал? Docker Desktop уже должен быть установлен:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.ps1 | iex">Копировать</button><pre><code>irm https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.ps1 | iex</code></pre></div>
 
-        <h2 id="linux">Linux и macOS: четыре команды</h2>
+        <h2 id="linux">Linux, macOS и WSL: четыре команды</h2>
         <p>На Ubuntu / Debian скрипт может поставить и сам Docker:</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker">Копировать</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Matros777/ai-agent-terminal/main/install.sh | bash -s -- --install-docker</code></pre></div>
-        <p>Или вручную — подходит для любого Docker-хоста (Linux, macOS, Windows без EXE):</p>
+        <p>Или вручную — подходит для любого Docker-хоста (Linux, macOS, WSL 2 на Windows или Windows без EXE):</p>
 <div class="code-block"><button class="copy-btn" type="button" data-copy="git clone https://github.com/Matros777/ai-agent-terminal.git&#10;cd ai-agent-terminal&#10;cp .env.example .env&#10;docker compose up -d --build">Копировать</button><pre><code>git clone https://github.com/Matros777/ai-agent-terminal.git
 cd ai-agent-terminal
 cp .env.example .env
@@ -263,7 +263,7 @@ docker compose logs -f --tail=50</code></pre></div>
         <div class="footer-col">
           <div class="t">На этой странице</div>
           <a href="#win">Windows: Setup.exe</a>
-          <a href="#linux">Linux и macOS</a>
+          <a href="#linux">Linux, macOS и WSL</a>
           <a href="#first">Первый запуск</a>
           <a href="#check">Проверка</a>
           <a href="#update">Обновление</a>
@@ -305,7 +305,7 @@ docker compose logs -f --tail=50</code></pre></div>
         "@type": "SoftwareApplication",
         "name": "AI Agent Terminal",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop), macOS, Docker"
+        "operatingSystem": "Linux, Windows 10/11 (Docker Desktop or WSL 2), macOS, Docker"
       }
     },
     {
