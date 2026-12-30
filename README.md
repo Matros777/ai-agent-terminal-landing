@@ -6,33 +6,47 @@ English is the default at `/`, Russian at `/ru/`. Ready to deploy to **Cloudflar
 ## Structure
 
 ```
-index.html            — English page (default), SEO/OG/Twitter/JSON-LD (SoftwareApplication + FAQPage)
-ru/index.html         — Russian page
-how-it-works/index.html — English "How it works" article (TechArticle + BreadcrumbList)
-ru/how-it-works/index.html — Russian "Как это работает" article
-telegram/index.html    — English "Telegram AI agent" guide (TechArticle + BreadcrumbList)
-ru/telegram/index.html — Russian "ИИ-агент в Telegram" guide
-api/index.html         — English human-readable public API overview
-ru/api/index.html      — Russian public API overview
-404.html              — custom 404 (via not_found_handling = "404-page")
+index.html                          - English home (default): SEO/OG/Twitter/JSON-LD (Organization + SoftwareApplication + FAQPage)
+ru/index.html                       - Russian home
+how-it-works/ + ru/how-it-works/    - how the agent works (TechArticle + BreadcrumbList + FAQPage)
+telegram/ + ru/telegram/            - Telegram bot guide
+api/ + ru/api/                      - public discovery API overview (JSON, OpenAPI 3.1, llms.txt)
+ollama/ + ru/ollama/                - Ollama + Docker agent guide
+mcp/ + ru/mcp/                      - MCP server guide
+local-llm/ + ru/local-llm/          - local LLM guide
+hiveos/ + ru/hiveos/                - Ollama on HiveOS
+hiveos-nvtool/ + ru/hiveos-nvtool/  - nvtool --setmem on P106-100
+cron/ + ru/cron/                    - scheduled tasks (cron) and Telegram reports
+coding/ + ru/coding/                - AI coding agent
+windows/ + ru/windows/              - AI agent for Windows (Setup.exe)
+vs-cloud/ + ru/vs-cloud/            - self-hosted vs cloud
+ai-agent-vs-framework/ + ru/ai-agent-vs-framework/ - agent vs frameworks (LangGraph, CrewAI)
+docker/ + ru/docker/                - Docker Compose installation
+download/ + ru/download/            - download intent
+install/ + ru/install/              - install on a PC
+personal-ai-agent/ + ru/personal-ai-agent/ - personal AI agent without the cloud
+best-local-ai-agents/ + ru/best-local-ai-agents/ - best local AI agents 2026
+404.html                            - custom 404 (via not_found_handling = "404-page")
 assets/
-  style.css           — shared CSS (Grok/xAI-style dark theme)
-  app.js              — reveal animations + copy buttons
-  logo.png            — full logo (1024)
-  logo-mark.png       — tight-cropped mark for header/footer
-  favicon.ico, favicon-16/32/48/192/512.png, apple-touch-icon.png — cropped so the robot fills ~90% of the icon
-  chat-1/2/3.webp     — UI screenshots (1600 px, WebP)
-  terminal-install.gif — install demo animation (Install section, 960×600, 51 frames)
-  og.png              — English OG cover 1200×630 (default, used by /)
-  og-ru.png           — Russian OG cover 1200×630 (used by /ru/)
-robots.txt, sitemap.xml (en + ru + hreflang), llms.txt, site.webmanifest
-api/info.json, api/tools.json — machine-readable project info and tools list (/api/info, /api/tools via _redirects)
-.well-known/ai-plugin.json — AI plugin manifest
-openapi.json — OpenAPI 3.1 description of the public discovery endpoints
-_redirects — clean URLs for /api/info and /api/tools
-wrangler.toml         — Cloudflare Workers Static Assets config
-_headers              — security headers, cache policy and content types for API endpoints
-.assetsignore         — service files not served publicly
+  style.css           - shared CSS (Grok/xAI-style dark theme)
+  app.js              - reveal animations + copy buttons
+  logo.png            - full logo (1024)
+  logo-mark.png       - tight-cropped mark for header/footer
+  favicon.ico, favicon-16/32/48/192/512.png, apple-touch-icon.png - cropped so the robot fills ~90% of the icon
+  chat-1/2/3.webp     - UI screenshots (1600 px, WebP)
+  terminal-install.gif - install demo animation (Install section, 960x600, 51 frames)
+  og.png              - English OG cover 1200x630 (default, used by /)
+  og-ru.png           - Russian OG cover 1200x630 (used by /ru/)
+  og-*.jpg            - per-page OG screenshots 1200x630 (download, install, personal, best, coding, hiveos, nvtool, how, localllm, mcp, telegram)
+robots.txt, sitemap.xml (38 URLs: 19 EN + 19 RU + hreflang), llms.txt, site.webmanifest
+api/info.json, api/tools.json - machine-readable project info and tools list (/api/info, /api/tools via _redirects)
+.well-known/ai-plugin.json - AI plugin manifest
+openapi.json - OpenAPI 3.1 description of the public discovery endpoints
+reports/ - SEO audit reports (seo-audit-before/after .json/.md, seo-fix-log.md); excluded from deploy via .assetsignore
+_redirects - clean URLs for /api/info and /api/tools
+wrangler.toml         - Cloudflare Workers Static Assets config
+_headers              - security headers, cache policy and content types for API endpoints
+.assetsignore         - service files not served publicly
 ```
 
 ## Deploy to Cloudflare
@@ -87,10 +101,10 @@ Directories and catalogues that track AI Agent Terminal:
 
 | | English (default `/`) | Russian (`/ru/`) |
 |---|---|---|
-| Title | `Self-Hosted AI Agent in Docker: 37 Tools, MCP, Telegram` (55) | `Локальный ИИ-агент в Docker — бесплатно, 37 инструментов` (56) |
-| Description | `Open-source self-hosted AI agent in one Docker container: 37 tools, MCP, Playwright, Telegram, cron. Runs on Ollama and local models. Install in 4 commands.` (156) | `Локальный ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram-бот и cron. Работает с Ollama. Open source, установка в 4 команды.` (155) |
+| Title | `Self-Hosted Local AI Agent — Free, Open Source, Docker` (54) | `Локальный ИИ-агент: скачать бесплатно на ПК и в Docker` (54) |
+| Description | `Self-hosted local AI agent in Docker: free, open source, no subscription, 37 tools, MCP, Playwright, Telegram, cron. Windows Setup.exe or 4 commands.` (149) | `Локальный ИИ-агент в Docker: скачать бесплатно, без подписки, 37 инструментов, MCP, Playwright, Telegram, cron. Windows Setup.exe или 4 команды. AGPL-3.0.` (154) |
 | OG image | `assets/og.png` | `assets/og-ru.png` |
-| H1 | Local AI Agent in One Docker Container | Локальный ИИ-агент в одном Docker-контейнере |
+| H1 | `Download a free local AI agent for Windows, Linux and macOS` | `Локальный ИИ-агент на ПК — скачать бесплатно` |
 
 - `hreflang` (en / ru / x-default) on both pages and in `sitemap.xml`.
 - JSON-LD: `SoftwareApplication` + `FAQPage` (8 Q&A per language, matching visible FAQ).
