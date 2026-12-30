@@ -103,7 +103,7 @@ Directories and catalogues that track AI Agent Terminal:
 |---|---|---|
 | Title | `Self-Hosted Local AI Agent — Free, Open Source, Docker` (54) | `Локальный ИИ-агент: скачать бесплатно на ПК и в Docker` (54) |
 | Description | `Self-hosted local AI agent in Docker: free, open source, no subscription, 37 tools, MCP, Playwright, Telegram, cron. Windows Setup.exe or 4 commands.` (149) | `Локальный ИИ-агент в Docker: скачать бесплатно, без подписки, 37 инструментов, MCP, Playwright, Telegram, cron. Windows Setup.exe или 4 команды. AGPL-3.0.` (154) |
-| OG image | `assets/og.png` | `assets/og-ru.png` |
+| OG image | `assets/og.jpg` | `assets/og-ru.jpg` |
 | H1 | `Download a free local AI agent for Windows, Linux and macOS` | `Локальный ИИ-агент на ПК — скачать бесплатно` |
 
 - `hreflang` (en / ru / x-default) on both pages and in `sitemap.xml`.
