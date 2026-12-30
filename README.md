@@ -35,8 +35,8 @@ assets/
   favicon.ico, favicon-16/32/48/192/512.png, apple-touch-icon.png - cropped so the robot fills ~90% of the icon
   chat-1/2/3.webp     - UI screenshots (1600 px, WebP)
   terminal-install.gif - install demo animation (Install section, 960x600, 51 frames)
-  og.png              - English OG cover 1200x630 (default, used by /)
-  og-ru.png           - Russian OG cover 1200x630 (used by /ru/)
+  og.jpg              - English OG cover 1200x630 JPEG (default, used by /)
+  og-ru.jpg           - Russian OG cover 1200x630 JPEG (used by /ru/)
   og-*.jpg            - per-page OG screenshots 1200x630 (download, install, personal, best, coding, hiveos, nvtool, how, localllm, mcp, telegram)
 robots.txt, sitemap.xml (38 URLs: 19 EN + 19 RU + hreflang), llms.txt, site.webmanifest
 api/info.json, api/tools.json - machine-readable project info and tools list (/api/info, /api/tools via _redirects)
