@@ -126,6 +126,12 @@
 cd ai-agent-terminal
 cp .env.example .env
 docker compose up -d --build</code></pre></div>
+                <p>Нет Docker Compose? Скачайте готовый образ из Docker Hub и запустите обычным <code>docker run</code> &mdash; без git и без сборки:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker pull matros77/ai-agent-terminal&#10;docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \&#10;  -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \&#10;  matros77/ai-agent-terminal:latest">Копировать</button><pre><code>docker pull matros77/ai-agent-terminal
+docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \
+  -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \
+  matros77/ai-agent-terminal:latest</code></pre></div>
+        <p>Образ на <a href="https://hub.docker.com/r/matros77/ai-agent-terminal">Docker Hub</a>: <code>latest</code> идёт за последним релизом, версионные теги неизменяемы. Данные остаются в томах <code>aat-data</code>, <code>aat-workspace</code> и <code>aat-generated</code>.</p>
         <p>После старта контейнера откройте <code>http://localhost:8020</code>. Пошаговая инструкция: <a href="/ru/install/">как установить</a>; подробнее про Docker: <a href="/ru/docker/">self-hosted установка за 15 минут</a>; Windows: <a href="/ru/windows/">гайд по Setup.exe</a>.</p>
 
         <h2 id="what">Что вы получаете</h2>

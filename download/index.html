@@ -125,6 +125,12 @@
 cd ai-agent-terminal
 cp .env.example .env
 docker compose up -d --build</code></pre></div>
+                <p>No Docker Compose? Pull the prebuilt image from Docker Hub and run it with a plain <code>docker run</code> &mdash; no git and no build:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker pull matros77/ai-agent-terminal&#10;docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \&#10;  -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \&#10;  matros77/ai-agent-terminal:latest">Copy</button><pre><code>docker pull matros77/ai-agent-terminal
+docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \
+  -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \
+  matros77/ai-agent-terminal:latest</code></pre></div>
+        <p>Image on <a href="https://hub.docker.com/r/matros77/ai-agent-terminal">Docker Hub</a>: <code>latest</code> follows the newest release, version tags are immutable. Data stays in the named volumes <code>aat-data</code>, <code>aat-workspace</code> and <code>aat-generated</code>.</p>
         <p>Open <code>http://localhost:8020</code> after the container starts. Step-by-step guide: <a href="/install/">how to install</a>; Docker details: <a href="/docker/">self-hosted setup in 15 minutes</a>; Windows: <a href="/windows/">Setup.exe guide</a>.</p>
 
         <h2 id="what">What you get</h2>
