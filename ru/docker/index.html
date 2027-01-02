@@ -166,7 +166,7 @@ docker compose up -d --build</code></pre></div>
 docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \
   -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \
   matros77/ai-agent-terminal:latest</code></pre></div>
-        <p>Версионные теги (<code>v0.1.172</code>) неизменяемые, <code>latest</code> следует за последним релизом; чаты, ключи и файлы лежат в именованных томах, поэтому обновление образа сохраняет данные.</p>
+        <p>Версионные теги (<code>v0.1.173</code>) неизменяемые, <code>latest</code> следует за последним релизом; чаты, ключи и файлы лежат в именованных томах, поэтому обновление образа сохраняет данные.</p>
 
         <h2 id="model">Шаг 3 &mdash; Подключить модель (Ollama или облачный ключ)</h2>
         <p>Откройте <strong>Настройки &rarr; Провайдеры</strong>. Встроенные пресеты: Ollama, LM Studio, OpenRouter, DeepSeek, Groq, ASI1, OpenCode &mdash; или свой base URL + API-ключ. Нажмите <strong>Получить модели</strong>, добавьте нужные и нажмите <strong>Использовать</strong>.</p>

@@ -165,7 +165,7 @@ docker compose up -d --build</code></pre></div>
 docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \
   -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \
   matros77/ai-agent-terminal:latest</code></pre></div>
-        <p>Version tags (<code>v0.1.172</code>) are immutable and <code>latest</code> follows the newest release; chats, keys and files live in the named volumes, so updating the image keeps your data.</p>
+        <p>Version tags (<code>v0.1.173</code>) are immutable and <code>latest</code> follows the newest release; chats, keys and files live in the named volumes, so updating the image keeps your data.</p>
 
         <h2 id="model">Step 3 &mdash; Connect a model (Ollama or a cloud key)</h2>
         <p>Open <strong>Settings &rarr; Providers</strong>. Built-in presets: Ollama, LM Studio, OpenRouter, DeepSeek, Groq, ASI1, OpenCode &mdash; or a custom base URL + API key. Press <strong>Fetch models</strong>, add the ones you need and press <strong>Use</strong>.</p>
