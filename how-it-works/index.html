@@ -130,7 +130,7 @@
           <li>The request goes to the selected provider — ASI1, OpenAI, OpenRouter, Groq, DeepSeek, a local Ollama / LM Studio / vLLM / llama.cpp endpoint, or any OpenAI-compatible API.</li>
           <li>The model answers with one JSON object: either <code>{"tool": "btc_price", "args": {}}</code> to call a tool, or <code>{"final": "..."}</code> to finish.</li>
           <li>If it is a tool call, the agent executes the tool <em>locally</em>, appends the result to the conversation and asks the model what to do next.</li>
-          <li>The loop continues until the model returns a final answer or reaches the tool-step limit (30 by default; range 30–500 in Settings → General → Max tool steps). The answer streams to the UI token by token over SSE; the Stop button cancels it, and follow-up messages sent while the agent is working are injected into the same loop.</li>
+          <li>The loop continues until the model returns a final answer or reaches the tool-step limit (250 by default; range 30–500 in Settings → General → Max tool steps). The answer streams to the UI token by token over SSE; the Stop button cancels it, and follow-up messages sent while the agent is working are injected into the same loop.</li>
         </ol>
         <div class="callout">
           <strong>No native function calling required.</strong> Because tools are described as plain JSON in the prompt — with forgiving JSON parsing and a small repair fallback — the agent works with local models that do not support OpenAI function calling at all. Simpler models can be given a shorter prompt, fewer enabled tools and fewer steps.

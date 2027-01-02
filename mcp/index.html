@@ -255,7 +255,7 @@ Arguments:
         </ul>
 
         <h2 id="tune">Keep context small, especially with local models</h2>
-        <p>Every MCP tool adds its name, description and argument hint to the system prompt. A server with dozens of tools can double the prompt size and make a small Ollama model choose the wrong tool. In <strong>Settings → MCP</strong>, open a server card and uncheck tools you do not need; disable entire servers when they are not in use. For local models also keep the dialog context short (0–2 messages) and the step limit at the minimum — 30 (the default; range 30–500) — see the <a href="/ollama/">Ollama guide</a> for tuning details.</p>
+        <p>Every MCP tool adds its name, description and argument hint to the system prompt. A server with dozens of tools can double the prompt size and make a small Ollama model choose the wrong tool. In <strong>Settings → MCP</strong>, open a server card and uncheck tools you do not need; disable entire servers when they are not in use. For local models also keep the dialog context short (0–2 messages) and, for small local models, lower the step limit to 30–50 (default 250; range 30–500) — see the <a href="/ollama/">Ollama guide</a> for tuning details.</p>
 
         <h2 id="fix">Common MCP server issues and fixes</h2>
         <div class="article-table-wrap">

@@ -148,7 +148,7 @@ ollama pull qwen3.5:9b</code></pre></div>
             </tbody>
           </table>
         </div>
-        <div class="callout"><strong>Recommended 4 GB GPU — NVIDIA RTX 3050 Laptop 4 GB.</strong> Tested configuration: local models run well on this card, and <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) is the model we recommend first — it fits in 4 GB of VRAM, follows tool calls well and is noticeably stronger than older 3B models. Models larger than 4 GB — <code>qwen2.5:7b</code>, <code>qwen3.5:9b</code> and above — still work on this card, but Ollama offloads part of the layers to system RAM: use 16 GB RAM or more, expect slower replies, and keep the context window moderate. On a 4 GB card keep dialog context at 0–2 messages, the step limit at 30 and disable unused tools. To run larger models at full speed on several GPUs, see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</div>
+        <div class="callout"><strong>Recommended 4 GB GPU — NVIDIA RTX 3050 Laptop 4 GB.</strong> Tested configuration: local models run well on this card, and <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) is the model we recommend first — it fits in 4 GB of VRAM, follows tool calls well and is noticeably stronger than older 3B models. Models larger than 4 GB — <code>qwen2.5:7b</code>, <code>qwen3.5:9b</code> and above — still work on this card, but Ollama offloads part of the layers to system RAM: use 16 GB RAM or more, expect slower replies, and keep the context window moderate. On a 4 GB card keep dialog context at 0–2 messages, the step limit at 30–50 and disable unused tools. To run larger models at full speed on several GPUs, see the <a href="/hiveos/">Ollama on HiveOS guide</a>.</div>
 
         <h2 id="connect">3. Connect Ollama to AI Agent Terminal in Docker</h2>
         <p>If you have not installed the agent yet, start with the <a href="/#install">four install commands</a>. Then open <code>http://localhost:8020</code> and connect the local model:</p>
@@ -221,7 +221,7 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
                 <h3>Step limit, context window and enabled tools</h3>
 <ul>
           <li><strong>Dialog context.</strong> Open <strong>Settings → General → Dialog context → How much history to load</strong> (or the <code>ctx</code> control in the input field) and start with 0 or 2 messages. Small models lose focus when the prompt is stuffed with history.</li>
-          <li><strong>Max tool steps.</strong> <strong>Settings → General → Max tool steps</strong>: keep it at the minimum — 30. The default is 30 and the range is 30–500; a shorter context and fewer tools prevent a weak model from looping.</li>
+          <li><strong>Max tool steps.</strong> <strong>Settings → General → Max tool steps</strong>: the default is 250 and the range is 30–500; for a weak local model lower it to 30–50; a shorter context and fewer tools prevent a weak model from looping.</li>
           <li><strong>Fewer tools.</strong> In <strong>Settings → Tools</strong> uncheck what you do not need. Every enabled tool adds lines to the system prompt; a shorter list means fewer wrong tool choices and faster answers.</li>
           <li><strong>Short custom instructions.</strong> Keep the extra instructions field in <strong>Settings → General</strong> empty or to one or two lines.</li>
           <li><strong>Model for the job.</strong> <strong>Qwen 3.5 4B</strong> (<code>qwen3.5:4b</code>) is fast and reliable for commands, file edits and tool calls on a 4 GB card. Larger 7–9B models (<code>qwen2.5:7b</code>, <code>qwen3.5:9b</code>) handle longer reasoning chains better when you have enough RAM or VRAM. Chat-tuned models follow the JSON format more reliably.</li>
@@ -244,7 +244,7 @@ FARM_MODELS=qwen3.5:4b,qwen2.5:7b,qwen3.5:9b</code></pre></div>
             <tbody>
               <tr><td>Fetch models fails / connection refused</td><td>Ollama is not running or the URL points to <code>localhost</code> inside the container</td><td>Run <code>ollama list</code>; use <code>http://host.docker.internal:11434/v1</code>; on Linux add <code>extra_hosts: host.docker.internal:host-gateway</code> and <code>docker compose up -d</code></td></tr>
               <tr><td>Model list is empty</td><td>No model has been pulled yet</td><td>Run <code>ollama pull qwen3.5:4b</code> (or another model), then press <strong>Fetch models</strong> again</td></tr>
-              <tr><td>The model answers in plain text instead of calling tools</td><td>Too much context, too many tools or a very small model</td><td>Set dialog context to 0–2, max steps to the minimum 30, disable unused tools; try <code>qwen3.5:4b</code></td></tr>
+              <tr><td>The model answers in plain text instead of calling tools</td><td>Too much context, too many tools or a very small model</td><td>Set dialog context to 0–2, max steps to 30–50, disable unused tools; try <code>qwen3.5:4b</code></td></tr>
               <tr><td>Answers are slow</td><td>7–8B model partly offloaded to CPU on a 4 GB GPU</td><td>Use <code>qwen3.5:4b</code>, close GPU-heavy apps, reduce context and tool count</td></tr>
               <tr><td>Out of memory</td><td>Model does not fit VRAM/RAM</td><td>Choose <code>qwen3.5:4b</code> or a cloud provider such as ASI1 with a free key</td></tr>
               <tr><td>Replies are cut off or the model forgets the task</td><td>Context window is too small for the prompt</td><td>Lower the dialog context and the step limit (minimum 30), or use a model with a larger context</td></tr>
@@ -282,7 +282,7 @@ docker compose up -d --build</code></pre></div>
         </details>
         <details class="faq">
           <summary>Why does my Ollama model call tools badly?</summary>
-          <div class="faq-a">Small models need a short prompt: keep dialog context at 0–2 messages, the step limit at the minimum 30, fewer enabled tools and MCP servers, and ask for one clear action at a time. Cloud providers are more reliable for long tool chains.</div>
+          <div class="faq-a">Small models need a short prompt: keep dialog context at 0–2 messages, the step limit at 30–50, fewer enabled tools and MCP servers, and ask for one clear action at a time. Cloud providers are more reliable for long tool chains.</div>
         </details>
         <details class="faq">
           <summary>Does Ollama support tool calling with an AI agent?</summary>
@@ -449,7 +449,7 @@ docker compose up -d --build</code></pre></div>
           "name": "Why does my Ollama model call tools badly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Small models need a short prompt: keep dialog context at 0–2 messages, the step limit at the minimum 30, fewer enabled tools and MCP servers, and ask for one clear action at a time. Cloud providers are more reliable for long tool chains."
+            "text": "Small models need a short prompt: keep dialog context at 0–2 messages, the step limit at 30–50, fewer enabled tools and MCP servers, and ask for one clear action at a time. Cloud providers are more reliable for long tool chains."
           }
         },
         {
