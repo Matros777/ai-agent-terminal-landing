@@ -96,6 +96,7 @@
         <a href="#budget">15-minute time budget</a>
         <a href="#docker">Step 1: install Docker</a>
         <a href="#start">Step 2: 4 commands</a>
+        <a href="#hub">Prebuilt image (Docker Hub)</a>
         <a href="#model">Step 3: connect a model</a>
         <a href="#first-task">Step 4: first task</a>
         <a href="#customize">Step 5: make it yours</a>
@@ -156,6 +157,15 @@ cp .env.example .env
 docker compose up -d --build</code></pre></div>
         <p>Then open <code>http://localhost:8020</code>. No config files to create: everything is set up in the web UI, and one model key is enough for the chat and all 37 tools. Container status: <code>docker compose ps</code>; logs: <code>docker compose logs -f</code>.</p>
         <p>The agent container is locked down by default: file tools stay inside the workspace, shell runs as the unprivileged <code>sandbox</code> user with a stripped environment and timeouts, and dangerous commands are blocked by approvals.</p>
+
+        
+        <h3 id="hub">No Docker Compose? Use the prebuilt image from Docker Hub</h3>
+        <p>The same agent is published as a ready image on <a href="https://hub.docker.com/r/matros77/ai-agent-terminal" target="_blank" rel="noopener">Docker Hub &mdash; matros77/ai-agent-terminal</a>: no git and no build, pull and run.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker pull matros77/ai-agent-terminal&#10;docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated matros77/ai-agent-terminal:latest">Copy</button><pre><code>docker pull matros77/ai-agent-terminal
+docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \
+  -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \
+  matros77/ai-agent-terminal:latest</code></pre></div>
+        <p>Version tags (<code>v0.1.172</code>) are immutable and <code>latest</code> follows the newest release; chats, keys and files live in the named volumes, so updating the image keeps your data.</p>
 
         <h2 id="model">Step 3 &mdash; Connect a model (Ollama or a cloud key)</h2>
         <p>Open <strong>Settings &rarr; Providers</strong>. Built-in presets: Ollama, LM Studio, OpenRouter, DeepSeek, Groq, ASI1, OpenCode &mdash; or a custom base URL + API key. Press <strong>Fetch models</strong>, add the ones you need and press <strong>Use</strong>.</p>

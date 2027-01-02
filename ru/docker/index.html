@@ -97,6 +97,7 @@
         <a href="#budget">Тайминг 15 минут</a>
         <a href="#docker">Шаг 1: Docker</a>
         <a href="#start">Шаг 2: 4 команды</a>
+        <a href="#hub">Готовый образ с Docker Hub</a>
         <a href="#model">Шаг 3: модель</a>
         <a href="#first-task">Шаг 4: первая задача</a>
         <a href="#customize">Шаг 5: донастройка</a>
@@ -157,6 +158,15 @@ cp .env.example .env
 docker compose up -d --build</code></pre></div>
         <p>Затем откройте <code>http://localhost:8020</code>. Конфиги создавать не нужно: всё настраивается в веб-интерфейсе, и одного ключа модели хватает для чата и всех 37 инструментов. Статус контейнера: <code>docker compose ps</code>; логи: <code>docker compose logs -f</code>.</p>
         <p>Контейнер агента закрыт по умолчанию: файловые инструменты не выходят за пределы workspace, shell работает от непривилегированного пользователя <code>sandbox</code> с урезанным окружением и таймаутами, опасные команды блокируют approvals.</p>
+
+        
+        <h3 id="hub">Без Docker Compose? Готовый образ с Docker Hub</h3>
+        <p>Тот же агент опубликован готовым образом на <a href="https://hub.docker.com/r/matros77/ai-agent-terminal" target="_blank" rel="noopener">Docker Hub &mdash; matros77/ai-agent-terminal</a>: без git и без сборки, только pull и run.</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy="docker pull matros77/ai-agent-terminal&#10;docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated matros77/ai-agent-terminal:latest">Copy</button><pre><code>docker pull matros77/ai-agent-terminal
+docker run -d --name ai-agent-terminal --restart unless-stopped -p 8020:8020 \
+  -v aat-data:/app/data -v aat-workspace:/app/workspace -v aat-generated:/app/generated \
+  matros77/ai-agent-terminal:latest</code></pre></div>
+        <p>Версионные теги (<code>v0.1.172</code>) неизменяемые, <code>latest</code> следует за последним релизом; чаты, ключи и файлы лежат в именованных томах, поэтому обновление образа сохраняет данные.</p>
 
         <h2 id="model">Шаг 3 &mdash; Подключить модель (Ollama или облачный ключ)</h2>
         <p>Откройте <strong>Настройки &rarr; Провайдеры</strong>. Встроенные пресеты: Ollama, LM Studio, OpenRouter, DeepSeek, Groq, ASI1, OpenCode &mdash; или свой base URL + API-ключ. Нажмите <strong>Получить модели</strong>, добавьте нужные и нажмите <strong>Использовать</strong>.</p>
